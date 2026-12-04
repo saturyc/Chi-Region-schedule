@@ -146,6 +146,8 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 .macts{margin-left:auto;display:inline-flex;gap:4px;align-items:center}
 .macts button{border:0;background:transparent;padding:2px 8px;font-size:12px;color:var(--text2);min-height:28px}
 .mtx{margin:4px 0 0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.admfold{display:flex;justify-content:flex-end;margin:10px 0 0}
+.admfold button{min-height:30px;padding:2px 18px;font-size:12px;line-height:1.2;color:var(--text2)}
 .adm{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin:0 0 12px}
 .sec{margin:0 0 14px}
 .sec>.lbl{display:block;margin:0 0 6px;font-weight:600;color:var(--text)}
@@ -210,6 +212,13 @@ details p{margin:8px 0 0}
 .hqc{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .hqc .hqin{flex:1 1 96px;min-width:0;width:auto}
 .hqc .hqjob{flex:0 0 auto;min-height:32px;padding:3px 6px;max-width:100%;font-size:13px}
+.hqm{table-layout:fixed}
+.hqm th:first-child,.hqm td:first-child{width:30px;text-align:center;padding-left:2px;padding-right:2px}
+.hqm.c3{min-width:340px}.hqm.c4{min-width:450px}.hqm.c5{min-width:560px}
+.hqm.c4 .hqc .hqin{flex-basis:80px}
+.hqm.c5 .hqc{flex-direction:column;align-items:stretch;gap:3px}
+.hqm.c5 .hqc .hqin{flex:none;width:100%;min-width:0;font-size:13px;padding:4px 5px}
+.hqm.c5 .hqc .hqjob{width:100%;font-size:12px}
 @media (max-width:640px){.hqc{flex-direction:column;align-items:stretch;gap:3px}.hqc .hqin{flex:none;width:100%;min-width:0;font-size:13px;padding:4px 5px}.hqc .hqjob{width:100%;font-size:12px}.hqt td{padding:3px}}
 .jp{display:inline-block;padding:1px 8px;border-radius:8px;color:#fff;font-size:12px;background:var(--text3)}
 .jp[data-j="검성"]{background:rgba(34,137,155,.9)}
@@ -371,6 +380,7 @@ details p{margin:8px 0 0}
         <summary>참여자 관리 (로그인한 캐릭터)</summary>
         <div id="mgr-body" style="margin-top:10px"></div>
       </details>
+      <div class="admfold"><button type="button" id="admfold" title="관리자 창 접기" aria-label="관리자 창 접기">▲</button></div>
     </div>
 
     <div id="gridwrap">
@@ -396,7 +406,7 @@ details p{margin:8px 0 0}
         <div class="pbar" id="pv-btns"></div>
       </div>
       <div id="pv-msgwrap" class="pmsg" style="margin:0 0 8px"></div>
-      <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-copy">복사하기</button></div>
+      <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-lock" data-pa="lock" hidden>확정</button><button id="pv-copy">복사하기</button></div>
       <div class="cbx" id="cbx" hidden role="dialog" aria-modal="true" aria-label="편성 복사"><div class="cbx-in"><p id="cbx-p">이 환경에서는 자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.</p><textarea id="cbx-t" readonly rows="9"></textarea><div class="cbx-b"><button id="cbx-sel">전체 선택</button><button id="cbx-x">닫기</button></div></div></div>
       <div class="parties" id="pv-cards"></div>
       <div class="wait" id="pv-wait"></div>
@@ -2268,7 +2278,7 @@ function hqmInputHTML(){
   const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!(plan&&plan.hqm&&plan.hqm.res);
   const btns='<button id="hq-go" data-hq="mgo">포스 편성</button>'+(has?(pendHqClear==='hqm'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hq="mclear-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="mclear">결과 지우기</button>'):'')+(pendHqClear==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hq="mrows-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="mrows">입력 지우기</button>');
-  return `<div class="pv-sec"><h3>직접 구성 <span>사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요 · 첫 칸이 본캐 · 닉네임을 비우고 직업만 고르면 '1번-캐릭터1'처럼 이름이 자동으로 붙습니다 · 둘 다 비우면 캐릭터가 없는 것으로 봅니다</span></h3><div class="hqtw"><table class="hqt"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div>${dl}<p class="hintline" style="margin:8px 0 0">입력은 자동 저장되고 모든 기기에서 같이 보입니다. 캐릭터가 ${NC}개보다 적은 사람은 그만큼 포스를 쉬고 최대한 채웁니다.</p></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>직접 구성 <span>사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요 · 첫 칸이 본캐 · 닉네임을 비우고 직업만 고르면 '1번-캐릭터1'처럼 이름이 자동으로 붙습니다 · 둘 다 비우면 캐릭터가 없는 것으로 봅니다</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div>${dl}<p class="hintline" style="margin:8px 0 0">입력은 자동 저장되고 모든 기기에서 같이 보입니다. 캐릭터가 ${NC}개보다 적은 사람은 그만큼 포스를 쉬고 최대한 채웁니다.</p></div><div class="pbar">${btns}</div>`;
 }
 function hqmOutHTML(){
   const m=plan&&plan.hqm,r=m&&m.res;
@@ -2534,13 +2544,21 @@ function renderPartyBtns(){
   const w=$('pv-btns');if(!w)return;
   const has=!!(plan&&plan.parties);
   let h='<button id="pv-go">포스 편성</button>';
-  if(has)h+=plan.confirmed?'<button data-pa="unlock">확정 해제</button>':'<button data-pa="lock">확정</button>';
   if(has){
     h+=pendClearPlan
       ?'<span class="askt">편성을 지울까요?</span><button class="danger" data-pa="clear-yes">지우기</button><button data-pa="clear-no">취소</button>'
       :'<button data-pa="clear">편성 지우기</button>';
   }
   w.innerHTML=h;
+  renderLockBtn();
+}
+function renderLockBtn(){
+  const b=$('pv-lock');if(!b)return;
+  const show=!!(admin&&plan&&plan.parties);
+  b.hidden=!show;
+  if(!show)return;
+  b.dataset.pa=plan.confirmed?'unlock':'lock';
+  b.textContent=plan.confirmed?'확정 해제':'확정';
 }
 $('pv-d0').addEventListener('change',e=>setOverride(0,e.target.value));
 $('pv-d1').addEventListener('change',e=>setOverride(1,e.target.value));
@@ -2567,12 +2585,16 @@ $('pv-leaders').addEventListener('change',e=>{
   pvMsg('포스장을 바꿨습니다. "포스 편성"을 누르면 반영됩니다.');
   renderPartyLeaders();renderParty();
 });
+$('pv-lock').addEventListener('click',()=>{
+  if(!admin||!plan||!plan.parties)return;
+  if(plan.confirmed){plan.confirmed=false;savePlanSoon();pvMsg('확정을 해제했습니다.')}
+  else{plan.confirmed=true;savePlanSoon();selMove=null;pvMsg('확정했습니다.')}
+  renderParty();renderPartyBtns();
+});
 $('pv-btns').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='pv-go'){doCompose();return}
   const a=b.dataset.pa;
-  if(a==='lock'){plan.confirmed=true;savePlanSoon();selMove=null;pvMsg('확정했습니다.');renderParty();renderPartyBtns();return}
-  if(a==='unlock'){plan.confirmed=false;savePlanSoon();pvMsg('확정을 해제했습니다.');renderParty();renderPartyBtns();return}
   if(a==='clear'){pendClearPlan=true;renderPartyBtns();return}
   if(a==='clear-no'){pendClearPlan=false;renderPartyBtns();return}
   if(a==='clear-yes'){
@@ -2750,6 +2772,7 @@ function renderParty(){
   const days=activeDays();
   const editable=canEdit();
   $('pv-copybar').hidden=!composed;
+  renderLockBtn();
   if(!admin){
     $('pv-top').innerHTML='';
     $('pv-wait').hidden=true;$('pv-wait').innerHTML='';$('pv-nov').hidden=true;$('pv-nov').innerHTML='';$('pv-hint').hidden=true;$('pv-msgwrap').textContent='';
@@ -3022,6 +3045,10 @@ function renderAdmin(){
 $('admbtn').addEventListener('click',()=>{
   const w=$('adm');w.hidden=!w.hidden;
   if(!w.hidden)renderAdmin();
+});
+$('admfold').addEventListener('click',()=>{
+  $('adm').hidden=true;
+  try{$('admbtn').scrollIntoView({block:'nearest'})}catch(_){}
 });
 $('adm').addEventListener('input',e=>{if(e.target.id==='tn')tnVal=e.target.value});
 $('adm').addEventListener('change',e=>{
