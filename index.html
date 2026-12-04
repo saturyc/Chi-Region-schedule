@@ -407,7 +407,7 @@ details p{margin:8px 0 0}
     <section class="memosec" id="memosec">
       <h2><span id="memo-title" style="margin:0;font-size:16px;color:var(--text);font-weight:600">일정 메모</span><span id="memo-count"></span></h2>
       <div class="mform">
-        <div class="lbl">작성 캐릭터: <b id="memo-as" style="color:var(--text)"></b> · 캐릭터마다 이 탭에 메모 1개를 남길 수 있고, 다시 저장하면 바뀝니다.</div>
+        <div class="lbl">작성 캐릭터: <b id="memo-as" style="color:var(--text)"></b> · 같은 사람은 이 탭에 메모 1개를 함께 쓰고, 다시 저장하면 바뀝니다.</div>
         <textarea id="memo-in" maxlength="100" placeholder="가능한 일정이나 전달할 내용을 남겨 주세요 (100자 이내)"></textarea>
         <div class="mrow"><button id="memo-save" style="font-weight:600">메모 남기기</button><span class="lbl" id="memo-cnt">0/100</span><span id="memo-msg" class="lbl"></span></div>
       </div>
@@ -968,7 +968,7 @@ let adResolve,adReject;
 const adReady=new Promise((a,b)=>{adResolve=a;adReject=b});
 adReady.catch(()=>{});
 let tabs=[],tabId=null,ents=new Map(),unsubE=null,unsubM=null,unsubP=null;
-let memos=[],memoDraft=false,pendMemoDel=null;
+let memos=[],memosTab=null,memoDraft=false,pendMemoDel=null;
 let tabChars={};try{tabChars=JSON.parse(ls.get('regi_tc','{}'))||{}}catch(e){tabChars={}}
 let tabCi={};try{tabCi=JSON.parse(ls.get('regi_tci','{}'))||{}}catch(e){tabCi={}}
 const known=new Set();try{(JSON.parse(ls.get('regi_known','[]'))||[]).forEach(n=>known.add(n))}catch(e){}
@@ -1016,12 +1016,12 @@ const bump=()=>{dataVer++;recCache=null};
 const jobOf=n=>{const p=profiles.get(n);return p?p.job:null};
 const dn=n=>{const j=jobOf(n);return j?`${n}(${jshort(j)})`:n};
 /* ---------- 본부 투표: 사람(같은 기기의 캐릭터 묶음)과 본캐 ---------- */
-const hqNPOf=t=>t&&t.kind==='hq'&&t.hp===4?4:3;
+const hqNPOf=t=>t&&t.kind==='hq'&&(t.hp===4||t.hp===5)?t.hp:3;
 const hqNP=()=>hqNPOf(curTab());
 let mainSet=new Set(),offSet=new Set(),peopleCache=null;
-/* 본부 투표: 한 사람이 등록할 수 있는 캐릭터는 4개, 활성화(편성에 쓰는) 캐릭터는 모드별 3개(본1·부2) 또는 4개(본1·부3) */
-const HQ_REG=4;
-const hqModeName=np=>np===4?'본1·부3':'본1·부2';
+/* 본부 투표: 한 사람이 등록할 수 있는 캐릭터는 5개, 활성화(편성에 쓰는) 캐릭터는 모드별 3개(본1·부2)·4개(본1·부3)·5개(본1·부4) */
+const HQ_REG=5;
+const hqModeName=np=>np===5?'본1·부4':np===4?'본1·부3':'본1·부2';
 const maxChars=()=>isHq()?HQ_REG:MAXC;
 function people(){
   if(peopleCache&&peopleCache.ver===dataVer)return peopleCache.list;
@@ -1042,7 +1042,7 @@ function people(){
     /* 활성 캐릭터: off 표시가 없는 캐릭터. 활성 본캐가 하나도 없으면 첫 본캐를 켠 것으로 본다 */
     const on=names.filter(n=>!offSet.has(n));
     if(!on.some(isM))on.push(mainsAll[0]);
-    /* 모드 한도(3 또는 4)를 넘으면 첫 본캐 → 부캐(이름순) → 나머지 본캐 순으로 남긴다 */
+    /* 모드 한도(3·4·5)를 넘으면 첫 본캐 → 부캐(이름순) → 나머지 본캐 순으로 남긴다 */
     const m1=on.find(isM);
     const prio=[m1].concat(on.filter(n=>!isM(n))).concat(on.filter(n=>isM(n)&&n!==m1));
     const keep=new Set(prio.slice(0,cap));
@@ -1112,7 +1112,7 @@ async function hqToggle(i){
   bump();
   if(on){if(!want.has(chars[ci])){const a=chars.filter(c=>want.has(c));ci=chars.indexOf(a[a.length-1])}}else ci=i;
   saveChars();renderChars();renderMyReset();rerender();
-  if(chars[ci]!==prev)syncMemoUI();
+  memoPersonSync();
   try{await Promise.all(changes.map(c=>ad.saveMember(tabId,c,mainSet.has(c),offSet.has(c))))}
   catch(err){offSet=prevOff;bump();renderChars();rerender();er.textContent='활성 상태를 저장하지 못했습니다. 연결과 firestore.rules 게시 여부를 확인하세요.'}
 }
@@ -1167,7 +1167,7 @@ function renderChars(){
   let r='',wide=false;
   if(pendCharDel){
     wide=true;
-    r=`<span class="askt">"${esc(chars[ci])}" 캐릭터를 이 탭에서 삭제할까요? 이 탭의 투표, 메모, 편성에서 빠집니다.</span><button class="danger" data-act="cdel-yes">삭제</button><button data-act="cdel-no">취소</button>`;
+    r=`<span class="askt">"${esc(chars[ci])}" 캐릭터를 이 탭에서 삭제할까요? 이 탭의 투표, 편성에서 빠집니다. 메모는 같은 사람의 다른 캐릭터가 남아 있으면 유지됩니다.</span><button class="danger" data-act="cdel-yes">삭제</button><button data-act="cdel-no">취소</button>`;
   }else if(jobEdit){
     wide=true;
     r=(multi?`<span class="lbl">"${esc(chars[ci])}"</span>`:'')+`<select id="jsel" aria-label="직업 변경">${jobOpts(jobOf(chars[ci]),false)}</select><button data-act="jsave">직업 저장</button><button data-act="jcancel">취소</button>`;
@@ -1190,7 +1190,7 @@ function renderChars(){
   const cm=$('cm');cm.hidden=!hqm;
   if(hqm&&$('addrow').hidden)cm.value=chars.some(isMainChar)?'sub':'main';
   if(!chars.length&&!pendCharDel)$('addrow').hidden=false;
-  renderQuick();
+  renderQuick();renderMemos();
 }
 function renderQuick(){
   const w=$('qa');
@@ -1494,7 +1494,7 @@ function parsePlan(json){
     }
     if(Array.isArray(o.lay)&&o.lay.length===2&&o.lay.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string')))p.lay=o.lay.map(a=>a.slice());
     if(Array.isArray(o.hqo))p.hqo=[Number.isInteger(o.hqo[0])&&o.hqo[0]>=0&&o.hqo[0]<7?o.hqo[0]:null,Number.isInteger(o.hqo[1])&&o.hqo[1]>=0&&o.hqo[1]<=48?o.hqo[1]:null];
-    const g10=g=>Array.isArray(g)&&(g.length===3||g.length===4)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
+    const g10=g=>Array.isArray(g)&&(g.length>=3&&g.length<=5)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
     const hh=o.hq;
     if(hh&&g10(hh.g)&&Number.isInteger(hh.d)&&Number.isInteger(hh.s))p.hq={d:hh.d,s:hh.s,seed:Number.isInteger(hh.seed)?hh.seed:0,g:hh.g.map(a=>a.slice()),b:Array.isArray(hh.b)?hh.b.filter(x=>typeof x==='string'):[]};
     const hm=o.hqm;
@@ -1539,9 +1539,9 @@ function selectTab(id){
   renderTabs();renderChars();renderMyReset();renderJobFix();buildGrid();
   unsubMb=ad.subscribeMembers(id,onMembers);
   unsubE=ad.subscribeEntries(id,onEntries);
-  memos=[];memoDraft=false;pendMemoDel=null;
+  memos=[];memosTab=id;memoDraft=false;pendMemoDel=null;memoMsg('');
   renderMemos();fillMemoInput();
-  unsubM=ad.subscribeMemos(id,onMemos);
+  unsubM=ad.subscribeMemos(id,list=>{if(tabId===id)onMemos(list,id)});
   unsubP=ad.subscribePlan(id,onPlan);
   if(admin&&!$('adm').hidden)renderAdmin();
 }
@@ -1639,6 +1639,13 @@ function clearDirtyKey(tid,name){const k=dkey(tid,name);const d=dirty.get(k);if(
 async function purgeCharTab(name,tid){
   clearDirtyKey(tid,name);
   await ad.deleteEntry(tid,name);
+  if(tid===tabId&&memosTab===tid){
+    const pk=personKey(name),mm=memos.find(m=>m.name===name);
+    if(mm&&!memos.some(m=>m.name!==name&&personKey(m.name)===pk)){
+      const sib=[...chars.filter(c=>c!==name&&members.has(c)),...[...members].filter(c=>c!==name&&!chars.includes(c)).sort((x,y)=>x.localeCompare(y,'ko'))].find(c=>personKey(c)===pk);
+      if(sib){try{await ad.saveMemo(tid,sib,mm.text)}catch(e){}}
+    }
+  }
   await ad.deleteMemo(tid,name);
   await ad.deleteMember(tid,name);
   await rewritePlan(tid,n=>n===name?null:n);
@@ -1706,7 +1713,7 @@ $('crow').addEventListener('click',async e=>{
     if(act.has(n)){if(act.size>1){act.delete(n);normAct()}}
     else{act.add(n);ci=+c.dataset.i}
     pendMy=false;pendCharDel=false;jobEdit=false;saveChars();renderChars();renderMyReset();rerender();
-    if(chars[ci]!==prev)syncMemoUI();
+    memoPersonSync();
   }
 });
 $('jobfix').addEventListener('click',async e=>{
@@ -1849,8 +1856,9 @@ $('vseg').addEventListener('click',e=>{
    - 한 포스의 본캐는 모두 1파티. 1파티 빈자리는 부캐로 채운다(탱커·서폿 우선). 2파티에는 서폿 1개 이상.
    - 같은 직업 중복은 대체 인원이 있는 한 피한다. 치유는 앞 포스부터 2개씩 채운다. */
 const HQ_PEN={mainOut:30,noSup1:12,noTank1:8,noSup2:10,dupParty:3,supExtra:4,tankExtra:2,dupPosse:1,heal:[0.6,0.4,0.2],balance:6,skip:0.3,size:0.5};
-/* 본1·부3(4포스) 전용 점수: 두 파티 모두 서폿 1개(치유 우선, 차선 호법)가 가장 중요하고, 탱커 조건은 없다 */
-const HQ_PEN4={mainOut:30,noSup:40,hoOnly:2,balance:12};
+/* 본1·부3(4포스)·본1·부4(5포스) 전용 점수: 두 파티 모두 서폿 1개(치유 우선, 차선 호법)가 가장 중요하고, 탱커 조건은 없다.
+   본캐 서폿은 앞 포스부터 치유 → 호법 순으로 하나씩 넣고(남으면 다시 앞 포스부터), 편성 뒤 포스를 그 순서로 늘어놓는다(supOrd) */
+const HQ_PEN4={mainOut:30,noSup:40,hoOnly:2,balance:12,supOrd:2};
 const hqRank=j=>TANK_JOBS.includes(j)?0:MELEE_JOBS.includes(j)?1:RANGE_JOBS.includes(j)?2:j==='호법성'?4:j==='치유성'?5:3;
 const hqSup=j=>j==='치유성'||j==='호법성';
 const hqCombos=(n,k)=>{const out=[];const cur=[];(function go(s){if(cur.length===k){out.push(cur.slice());return}for(let i=s;i<n;i++){cur.push(i);go(i+1);cur.pop()}})(0);return out};
@@ -1927,20 +1935,35 @@ function hqOptions(nc){
   else if(nc===1){for(let k=0;k<3;k++){const a=[-1,-1,-1];a[k]=0;out.push(a)}}
   return out;
 }
-function hqOptions4(nc){
+function hqOptions4(nc,NP){
+  NP=NP||4;
   const out=[];
   if(nc<1)return out;
-  const used=[false,false,false,false],cur=[];
+  const used=new Array(NP).fill(false),cur=[];
   (function go(i){
-    if(i===nc){const a=[-1,-1,-1,-1];cur.forEach((k,c)=>a[k]=c);out.push(a);return}
-    for(let k=0;k<4;k++){if(used[k])continue;used[k]=true;cur.push(k);go(i+1);cur.pop();used[k]=false}
+    if(i===nc){const a=new Array(NP).fill(-1);cur.forEach((k,c)=>a[k]=c);out.push(a);return}
+    for(let k=0;k<NP;k++){if(used[k])continue;used[k]=true;cur.push(k);go(i+1);cur.pop();used[k]=false}
   })(0);
   return out;
 }
 const hqOpt4Memo=new Map();
-const hqOptions4c=nc=>{let v=hqOpt4Memo.get(nc);if(!v){v=hqOptions4(nc);hqOpt4Memo.set(nc,v)}return v};
+const hqOptions4c=(nc,NP)=>{NP=NP||4;const key=NP+','+nc;let v=hqOpt4Memo.get(key);if(!v){v=hqOptions4(nc,NP);hqOpt4Memo.set(key,v)}return v};
+const hqNPn=NP=>NP===5?5:NP===4?4:3;
+/* 포스의 본캐 서폿 목록(치유=0, 호법=1, 오름차순). 비교할 때 없는 칸은 2(서폿 없음)로 본다 */
+const hqKeyCmp=(a,b)=>{const n=Math.max(a.length,b.length,1);for(let i=0;i<n;i++){const x=i<a.length?a[i]:2,y=i<b.length?b[i]:2;if(x!==y)return x-y}return 0};
+const hqSupKey=list=>{let h=0,b=0;list.forEach(o=>{if(o.main){if(o.job==='치유성')h++;else if(o.job==='호법성')b++}});const v=[];for(let i=0;i<h;i++)v.push(0);for(let i=0;i<b;i++)v.push(1);return v};
+const hqTgtCache=new WeakMap();
+/* 본캐 치유 → 호법 순으로 1포스부터 하나씩 나눠 넣고, 남으면 다시 1포스부터 넣었을 때의 포스별 서폿 목록 */
+function hqSupTarget(P,NP){
+  const c=hqTgtCache.get(P);if(c&&c.NP===NP)return c.T;
+  let h=0,b=0;
+  P.forEach(pp=>pp.chars.slice(0,NP).forEach((ch,i)=>{const m=ch.main===undefined?i===0:!!ch.main;if(m){if(ch.job==='치유성')h++;else if(ch.job==='호법성')b++}}));
+  const S=[];for(let i=0;i<h;i++)S.push(0);for(let i=0;i<b;i++)S.push(1);
+  const T=[];for(let k=0;k<NP;k++){const v=[];for(let i=k;i<S.length;i+=NP)v.push(S[i]);T.push(v)}
+  hqTgtCache.set(P,{NP,T});return T;
+}
 function hqEval(P,assign,withParts,NP){
-  NP=NP===4?4:3;const m4=NP===4;
+  NP=hqNPn(NP);const m4=NP>=4;
   const pos=[];for(let k=0;k<NP;k++)pos.push([]);
   P.forEach((pp,p)=>{const a=assign[p];for(let k=0;k<NP;k++){const c=a[k];if(c>=0)pos[k].push({p,c,job:pp.chars[c].job,main:(pp.chars[c].main===undefined?c===0:!!pp.chars[c].main)?1:0})}});
   let sc=0;const parts=[],mc=new Array(NP).fill(0),sz=new Array(NP).fill(0);
@@ -1953,6 +1976,10 @@ function hqEval(P,assign,withParts,NP){
     }
   }
   const dm=Math.max(...mc)-Math.min(...mc);if(dm>1)sc+=(m4?HQ_PEN4.balance:HQ_PEN.balance)*(dm-1);
+  if(m4){
+    const sk=pos.map(hqSupKey).sort(hqKeyCmp),T=hqSupTarget(P,NP);
+    for(let k=0;k<NP;k++)if(hqKeyCmp(sk[k],T[k])!==0)sc+=HQ_PEN4.supOrd;
+  }
   sc+=HQ_PEN.size*(Math.max(...sz)-Math.min(...sz));
   P.forEach((pp,p)=>{
     const a=assign[p],nc=pp.chars.length;
@@ -1966,14 +1993,28 @@ function hqEval(P,assign,withParts,NP){
   });
   return withParts?{sc,parts,mc,sz}:sc;
 }
+/* 포스 순서만 바꾸는 후처리: 본캐 서폿(치유→호법)이 많은 포스가 앞에 오도록 정렬한 순서 중 점수가 가장 좋은 것 */
+function hqOrderPosses(P,as,NP){
+  const keys=[];for(let k=0;k<NP;k++){const list=[];P.forEach((pp,p)=>{const c=as[p][k];if(c>=0){const ch=pp.chars[c];list.push({job:ch.job,main:(ch.main===undefined?c===0:!!ch.main)?1:0})}});keys.push(hqSupKey(list))}
+  let best=null,bestSc=Infinity;const perm=[],used=new Array(NP).fill(false);
+  (function go(){
+    if(perm.length===NP){const as2=as.map(a=>perm.map(k=>a[k]));const v=hqEval(P,as2,false,NP);if(v<bestSc-1e-9){bestSc=v;best=as2}return}
+    for(let k=0;k<NP;k++){
+      if(used[k])continue;
+      if(perm.length&&hqKeyCmp(keys[perm[perm.length-1]],keys[k])>0)continue;
+      used[k]=true;perm.push(k);go();perm.pop();used[k]=false;
+    }
+  })();
+  return best||as;
+}
 function hqSolve(P,seed,NP){
-  NP=NP===4?4:3;
+  NP=hqNPn(NP);
   const rng=mulberry(hashStr('hq|'+(seed||0)));
   const n=P.length;
-  const opts=P.map(pp=>NP===4?hqOptions4c(Math.min(4,pp.chars.length)):hqOptions(Math.min(3,pp.chars.length)));
+  const opts=P.map(pp=>NP>=4?hqOptions4c(Math.min(NP,pp.chars.length),NP):hqOptions(Math.min(3,pp.chars.length)));
   const ok=P.map((_,p)=>opts[p].length>0);
   const none=()=>new Array(NP).fill(-1);
-  const RESTARTS=NP===4?HQ_RS4:24;
+  const RESTARTS=NP===5?HQ_RS5:NP===4?HQ_RS4:24;
   let best=null;
   for(let r=0;r<RESTARTS;r++){
     const as=P.map((_,p)=>ok[p]?opts[p][Math.floor(rng()*opts[p].length)]:none());
@@ -1991,6 +2032,7 @@ function hqSolve(P,seed,NP){
     }
     if(!best||cur<best.sc-1e-9)best={sc:cur,as:as.map(a=>a.slice())};
   }
+  if(NP>=4)best.as=hqOrderPosses(P,best.as,NP);
   const ev=hqEval(P,best.as,true,NP);
   const key=o=>[hqRank(o.job),o.main?0:1,o.p];
   const cmp=(x,y)=>{const a=key(x),b=key(y);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
@@ -1998,6 +2040,7 @@ function hqSolve(P,seed,NP){
   return {posses,score:ev.sc,mc:ev.mc,sz:ev.sz,assign:best.as};
 }
 const HQ_RS4=24;
+const HQ_RS5=24;
 
 /* ---------- 본부 투표: 포스편성(본부) / 포스편성(직접구성) ---------- */
 const HQ_P=10;
@@ -2039,8 +2082,8 @@ function hqCompose(){
   bump();savePlanSoon();pendHqClear=null;selHq=null;
   hqSay(`${hqWhenText(w)} 기준 ${chosen.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
 }
-/* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸). 닉네임(로그인한 캐릭터) 또는 직업(검성/검 등) */
-const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
+/* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(로그인한 캐릭터) 또는 직업(검성/검 등) */
+const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3,4].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
 /* 직접구성 한 칸의 값: "닉네임/직업"(직업을 고른 경우) 또는 "닉네임"(예전 입력은 직업 이름 하나만 적은 것도 있음) */
 const HQM_JOBNAME=t=>JOBS.includes(t)?t:JOBS.includes(t+'성')?t+'성':'';
 function hqmSplit(v){
@@ -2063,7 +2106,7 @@ function hqmPeople(rows,np){
   const out=[];
   rows.forEach((r,ri)=>{
     const ch=[];
-    r.forEach((t,ci)=>{const o=ch.length<(np||4)&&ci<(np||4)?hqmChar(t,ri,ci):null;if(o)ch.push(o)});
+    r.forEach((t,ci)=>{const o=ch.length<(np||5)&&ci<(np||5)?hqmChar(t,ri,ci):null;if(o)ch.push(o)});
     if(ch.length)out.push({row:ri,chars:ch});
   });
   return out;
@@ -2088,7 +2131,7 @@ function hqDescName(n,h){
 }
 function hqDescMap(rows){
   const m=new Map();
-  hqmPeople(rows,4).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
+  hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
   return m;
 }
 const hqDescOf=id=>{if(view==='hqm'){const r=plan&&plan.hqm&&plan.hqm.res;return r?hqDescMap(r.rows).get(id):null}return hqDescName(id,plan&&plan.hq)};
@@ -2117,7 +2160,7 @@ function hqChecks(ds,m4){
   return out.join('');
 }
 function hqCardsHTML(g,desc,ed){
-  const m4=g.length===4;
+  const m4=g.length>=4;
   return '<div class="hqcards">'+g.map((cells,k)=>{
     const ds=cells.map(c=>c?desc(c):null);
     const n=ds.filter(Boolean).length,mn=ds.filter(d=>d&&d.main).length;
@@ -2167,7 +2210,7 @@ function hqAdminHTML(){
   const has=!!(plan&&plan.hq);
   const btns='<button id="hq-go" data-hq="go">포스 편성</button>'+(has?(pendHqClear==='hq'?'<span class="askt">편성을 지울까요?</span><button class="danger" data-hq="clear-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="clear">편성 지우기</button>'):'');
   const np=hqNP();
-  return `<div class="pv-sec"><h3>시간 지정 <span>${np===4?'본1·부3 모드(4포스) · ':''}자동은 가능한 사람이 가장 많은 요일·시간입니다 · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label><label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label></div></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>시간 지정 <span>${np>=4?hqModeName(np)+' 모드('+np+'포스) · 본캐 서폿은 1포스부터 치유→호법 순 · ':''}자동은 가능한 사람이 가장 많은 요일·시간입니다 · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label><label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label></div></div><div class="pbar">${btns}</div>`;
 }
 function hqOutHTML(){
   const h=plan&&plan.hq,ed=hqCanEdit()&&view==='hq';
@@ -2216,7 +2259,7 @@ function hqmInputHTML(){
   const names=[...members].sort((x,y)=>x.localeCompare(y,'ko'));
   const dl='<datalist id="hq-dl">'+names.map(n=>`<option value="${esc(n)}">`).join('')+'</datalist>';
   const NC=hqNP();
-  const nm=['본캐','부캐1','부캐2','부캐3'];
+  const nm=['본캐','부캐1','부캐2','부캐3','부캐4'];
   const cellH=(v,ri,ci)=>{
     const s=hqmSplit(v),pr=s.nick?profiles.get(s.nick):null;
     const opts=`<option value="">${pr?esc(pr.job)+'(등록)':'직업'}</option>`+JOBS.map(j=>`<option value="${j}"${s.job===j?' selected':''}>${j}</option>`).join('');
@@ -2966,7 +3009,7 @@ function renderAdmin(){
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
-  if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2 (포스 3개 · 캐릭터 3개)</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3 (포스 4개 · 캐릭터 4개)</button></div></div>`}
+  if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2 (포스 3개 · 캐릭터 3개)</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3 (포스 4개 · 캐릭터 4개)</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4 (포스 5개 · 캐릭터 5개)</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(10)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00입니다. 더 이른 시간을 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
   if(pendReset==='tab')h+=`<span>"${esc(t.title)}" 탭의 모든 투표, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
@@ -3021,12 +3064,12 @@ $('adm').addEventListener('click',async e=>{
       }
       return;
     }
-    if(act==='hp3'||act==='hp4'){
+    if(act==='hp3'||act==='hp4'||act==='hp5'){
       if(kindOf(t)!=='hq')return;
-      const hp=act==='hp4'?4:3;
+      const hp=act==='hp5'?5:act==='hp4'?4:3;
       if(hqNPOf(t)===hp)return;
       await ad.setTabHp(t.id,hp);
-      done(hp===4?'본1·부3 모드(포스 4개, 캐릭터 4개)로 바꿨습니다. "포스 편성"을 다시 누르면 4개 포스로 편성됩니다.':'본1·부2 모드(포스 3개, 캐릭터 3개)로 바꿨습니다. "포스 편성"을 다시 누르면 3개 포스로 편성됩니다.');
+      done(hqModeName(hp)+' 모드(포스 '+hp+'개, 캐릭터 '+hp+'개)로 바꿨습니다. "포스 편성"을 다시 누르면 '+hp+'개 포스로 편성됩니다.');
       return;
     }
     if(act==='tdel'){pendTabDel=true;status='';renderAdmin();return}
@@ -3210,60 +3253,84 @@ function fmtTime(t){
 }
 function updMemoCnt(){$('memo-cnt').textContent=[...$('memo-in').value].length+'/100'}
 function memoMsg(t,kind){const m=$('memo-msg');m.textContent=t||'';m.className=kind==='err'?'err':kind==='ok'?'ok':'lbl';m.style.margin='0'}
+/* 활성 캐릭터를 바꿔도 같은 사람이면 쓰던 메모 입력은 그대로 둔다 */
+let memoPK=null;
+function memoPersonSync(){if(personKey(memoAuthor())!==memoPK)syncMemoUI()}
 function fillMemoInput(){
-  const mine=memos.find(m=>m.name===chars[ci]);
+  const au=memoAuthor(),mine=au?memoView().find(m=>personKey(m.name)===personKey(au)):null;
+  memoPK=personKey(au);
   $('memo-in').value=mine?mine.text:'';
   updMemoCnt();
 }
+/* 메모는 같은 사람(owner)당 탭마다 1개. 같은 사람의 메모가 여러 개 남아 있으면 가장 최근 것만 보여 준다 */
+function personKey(n){const p=profiles.get(n);return p&&p.owner?'o:'+p.owner:'n:'+n}
+function memoView(){
+  if(memosTab!==tabId)return [];
+  const best=new Map();
+  memos.forEach(m=>{const k=personKey(m.name),b=best.get(k);if(!b||m.t>b.t)best.set(k,m)});
+  return [...best.values()].sort((a,b)=>b.t-a.t);
+}
+/* 메모에 표시하는 캐릭터명: 활성화된 캐릭터 중 가장 앞(없으면 첫 캐릭터) */
+function memoAuthor(){return actives()[0]||chars[0]||''}
 function renderMemos(){
   const t=curTab();
   $('memo-title').textContent='일정 메모'+(t?' · '+t.title:'');
-  $('memo-as').textContent=chars[ci]?dn(chars[ci]):'';
-  $('memo-count').textContent=memos.length?memos.length+'개':'';
+  const au=memoAuthor();
+  $('memo-as').textContent=au?dn(au):'';
+  const ml=memoView();
+  $('memo-count').textContent=ml.length?ml.length+'개':'';
   const w=$('memo-list');
-  if(!memos.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">아직 남긴 메모가 없습니다.</p>';return}
-  w.innerHTML=memos.map(m=>{
-    const own=chars.includes(m.name);
+  if(!ml.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">아직 남긴 메모가 없습니다.</p>';return}
+  w.innerHTML=ml.map(m=>{
+    const pk=personKey(m.name),own=chars.some(c=>personKey(c)===pk),edit=au&&pk===personKey(au);
     let acts='';
     if(pendMemoDel===m.name)acts=`<span class="askt">삭제할까요?</span><button data-act="m-del-yes" data-n="${esc(m.name)}">예</button><button data-act="m-del-no">아니오</button>`;
-    else if(own||admin)acts=(own?`<button data-act="m-edit" data-n="${esc(m.name)}">수정</button>`:'')+`<button data-act="m-del" data-n="${esc(m.name)}">삭제</button>`;
+    else if(own||admin)acts=(edit?`<button data-act="m-edit" data-n="${esc(m.name)}">수정</button>`:'')+`<button data-act="m-del" data-n="${esc(m.name)}">삭제</button>`;
     return `<div class="memo"><div class="mh"><b>${esc(dn(m.name))}</b><span class="lbl">${fmtTime(m.t)}</span><span class="macts">${acts}</span></div><div class="mtx">${esc(m.text)}</div></div>`;
   }).join('');
 }
 function syncMemoUI(){memoDraft=false;pendMemoDel=null;memoMsg('');fillMemoInput();renderMemos()}
-function onMemos(list){
+function onMemos(list,forTab){
+  if(forTab!==tabId)return;
+  memosTab=forTab;
   memos=list.filter(m=>m&&m.name).sort((a,b)=>b.t-a.t);
   renderMemos();
   if(!memoDraft)fillMemoInput();
 }
 async function saveMemoUI(){
-  const name=chars[ci];
+  const name=memoAuthor();
   if(!name){memoMsg('이 탭에서 사용할 캐릭터를 먼저 추가하세요.','err');return}
   const text=$('memo-in').value.replace(/\s*\n\s*/g,' ').trim();
   if(!text){memoMsg('내용을 입력하세요.','err');return}
   if([...text].length>100){memoMsg('100자 이내로 입력하세요.','err');return}
+  const tid=tabId,pk=personKey(name);
+  const sibs=memosTab===tid?memos.filter(m=>m.name!==name&&personKey(m.name)===pk).map(m=>m.name):[];
   try{
-    await ad.saveMemo(tabId,name,text);
+    await ad.saveMemo(tid,name,text);
+    for(const sn of sibs){try{await ad.deleteMemo(tid,sn)}catch(e){}}
+    if(tid!==tabId)return;
     memoDraft=false;memoMsg('저장했습니다.','ok');
-  }catch(e){memoMsg('저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
+  }catch(e){if(tid===tabId)memoMsg('저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
 }
 $('memo-save').addEventListener('click',saveMemoUI);
 $('memo-in').addEventListener('input',()=>{memoDraft=true;updMemoCnt();memoMsg('')});
 $('memo-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();saveMemoUI()}});
 $('memo-list').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!b.dataset.act)return;
-  const act=b.dataset.act,n=b.dataset.n;
-  if(act==='m-edit'){
-    const i=chars.indexOf(n);
-    if(i>=0){ci=i;act=new Set([chars[i]]);saveChars();renderChars();renderMyReset();rerender();syncMemoUI();$('memo-in').focus();$('memo-in').scrollIntoView({block:'center',behavior:'smooth'})}
+  const ac=b.dataset.act,n=b.dataset.n;
+  if(ac==='m-edit'){
+    syncMemoUI();$('memo-in').focus();$('memo-in').scrollIntoView({block:'center',behavior:'smooth'});
     return;
   }
-  if(act==='m-del'){pendMemoDel=n;renderMemos();return}
-  if(act==='m-del-no'){pendMemoDel=null;renderMemos();return}
-  if(act==='m-del-yes'){
-    try{await ad.deleteMemo(tabId,n)}catch(err){memoMsg('삭제하지 못했습니다.','err')}
+  if(ac==='m-del'){pendMemoDel=n;renderMemos();return}
+  if(ac==='m-del-no'){pendMemoDel=null;renderMemos();return}
+  if(ac==='m-del-yes'){
+    const tid=tabId,pk=personKey(n);
+    const names=new Set([n]);if(memosTab===tid)memos.forEach(m=>{if(personKey(m.name)===pk)names.add(m.name)});
+    try{for(const x of names)await ad.deleteMemo(tid,x)}catch(err){if(tid===tabId)memoMsg('삭제하지 못했습니다.','err')}
+    if(tid!==tabId)return;
     pendMemoDel=null;
-    if(n===chars[ci]){memoDraft=false;fillMemoInput()}
+    if(memoAuthor()&&pk===personKey(memoAuthor())){memoDraft=false;fillMemoInput()}
     renderMemos();
   }
 });
@@ -3336,7 +3403,7 @@ addEventListener('offline',()=>setConn('err','오프라인'));
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 })();
-if(DEMO)window.__regi={layoutForce,layoutCells,planText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad}};
+if(DEMO)window.__regi={layoutForce,layoutCells,planText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqSplit,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad}};
 </script>
 </body>
 </html>
