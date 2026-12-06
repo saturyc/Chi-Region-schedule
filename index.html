@@ -214,19 +214,14 @@ details p{margin:8px 0 0}
 .hqcards.n5 .hqrl{margin:0 0 3px}
 .hqcards.n5 .hqrl .lbl{font-size:11px}
 .hqcards.n5 .hqrow .pgrid{gap:3px}
-.hqcards.n5 .cell.hq{min-height:34px;padding:2px 5px;gap:4px;border-radius:7px}
+.hqcards.n5 .cell.hq{min-height:40px;padding:2px 5px;gap:4px;border-radius:7px}
 .hqcards.n5 .cell.hq .cn{font-size:12.5px}
 .hqcards.n5 .cell.hq .cs{font-size:10px}
 .hqcards.n5 .cell.hq .mt{padding:0 4px;font-size:9px}
-.hqcards.n5 .jm{width:26px;height:26px}
-.hqcards.n5 .jm::before{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-width:1.2px}
-.hqcards.n5 .jm svg{width:12px;height:12px}
-.hqcards.n5 .jm img{width:14px;height:14px}
-.hqcards.n5 .cell.blank{min-height:34px}
+.hqcards.n5 .jm{--t:36px;--d:25px;--s:17px}
+.hqcards.n5 .cell.blank{min-height:40px}
 .cell .mt{position:absolute;top:2px;left:3px;margin:0;font-size:9px;padding:0 4px}
 .cell.hq{padding-top:15px}
-.cell[data-j] .mt{background:rgba(255,255,255,.92);color:#333;border:0}
-.cell[data-j] .mt.sub{background:rgba(0,0,0,.3);color:#fff}
 .hqtw{overflow-x:auto}
 .hqt{width:100%;border-collapse:collapse;font-size:12px}
 .hqt th,.hqt td{border:1px solid var(--border);padding:4px 5px;text-align:left}
@@ -319,22 +314,20 @@ details p{margin:8px 0 0}
 .cell small{font-size:10px;line-height:1.2;margin-top:2px}
 .cell small.cb{color:var(--danger-text);background:var(--danger-bg);border-radius:4px;padding:0 4px}
 .cell small.cb2{color:var(--text3)}
-.cell[data-j]{color:#fff;border-color:rgba(0,0,0,.22);text-shadow:0 1px 1px rgba(0,0,0,.3)}
-.cell[data-j="검성"]{background:rgba(34,137,155,.9)}
-.cell[data-j="수호성"]{background:rgba(89,106,170,.9)}
-.cell[data-j="궁성"]{background:rgba(75,147,97,.9)}
-.cell[data-j="살성"]{background:rgba(103,147,67,.9)}
-.cell[data-j="마도성"]{background:rgba(110,91,166,.9)}
-.cell[data-j="치유성"]{background:rgba(169,141,55,.9)}
-.cell[data-j="정령성"]{background:rgba(142,75,160,.9)}
-.cell[data-j="호법성"]{background:rgba(167,107,52,.9)}
-.cell[data-j="권성"]{background:rgba(222,109,109,.9)}
-.cell[data-j] .cn,.cell[data-j].mine .cn{color:#fff}
-.cell[data-j].mine{border-color:var(--accent);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
-.cell[data-j].sel,.cell[data-j].dt{box-shadow:0 0 0 3px var(--accent)}
-.cell[data-j] .ld{color:#FFE27A}
-.cell[data-j] .grip{color:rgba(255,255,255,.88)}
-.cell[data-j] small.cb2{color:rgba(255,255,255,.9)}
+/* 성역 포스 편성 칸: 직업 마크 + 이름(위 2/3) / 보조 문구(아래 1/3) */
+.cell.fc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr);column-gap:1px;align-items:center;justify-items:center;height:56px;min-height:56px;padding:3px 3px 2px;background:var(--surface2);color:var(--text);text-shadow:none}
+.cell.fc .jm{--t:30px;--d:21px;--i:18px;--s:14px;grid-row:1;grid-column:1}
+.cell.fc .jm::before{border-width:1.2px}
+.cell.fc .cn{grid-row:1;grid-column:2;max-width:100%;font-size:12px;font-weight:600;line-height:1.15;letter-spacing:-.02em;text-align:center;color:var(--text);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-all}
+.cell.fc.mine .cn{color:var(--accent-text);font-weight:700}
+.cell.fc small{grid-row:2;grid-column:1/-1;margin:0;font-size:10px;line-height:1.2;white-space:nowrap}
+.cell.fc .grip{left:auto;right:0;padding:1px 3px 3px;font-size:10px;color:var(--text3)}
+.cell.blank.fc{background:transparent;height:56px;min-height:56px}
+.cell.fc.sel,.cell.fc.dt{background:var(--accent-bg);border-color:var(--accent)}
+.cell.blank.fc.dt{background:var(--accent-bg)}
+body.widep .wrap{max-width:1120px}
+#partyview .pcard{padding:12px 10px}
+#partyview .pgrid{gap:4px}
 /* 본부 편성: 직업 마크 + 본캐(보라)/서폿(직업색 연하게) 배경 */
 [data-j="검성"]{--jc:34,137,155}
 [data-j="수호성"]{--jc:89,106,170}
@@ -345,11 +338,11 @@ details p{margin:8px 0 0}
 [data-j="정령성"]{--jc:142,75,160}
 [data-j="호법성"]{--jc:167,107,52}
 [data-j="권성"]{--jc:222,109,109}
-.jm{position:relative;flex:0 0 auto;width:34px;height:34px;display:inline-grid;place-items:center;color:rgb(var(--jc,141,144,154));color:color-mix(in srgb,rgb(var(--jc,141,144,154)) 62%,#fff)}
-.jm::before{content:"";position:absolute;left:50%;top:50%;width:23px;height:23px;margin:-11.5px 0 0 -11.5px;transform:rotate(45deg);border-radius:3px;background:linear-gradient(135deg,#17293b 0%,#0a121a 100%);border:1.5px solid rgba(var(--jc,141,144,154),.8);box-shadow:0 0 6px rgba(var(--jc,141,144,154),.35),inset 0 0 5px rgba(var(--jc,141,144,154),.25)}
-.jm svg,.jm img{position:relative;z-index:1}
-.jm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.jm img{width:18px;height:18px;object-fit:contain;pointer-events:none}
+.jm{--t:38px;--d:27px;--i:22px;--s:18px;position:relative;flex:0 0 auto;width:var(--t);height:var(--t);display:inline-flex;align-items:center;justify-content:center;color:rgb(var(--jc,141,144,154));color:color-mix(in srgb,rgb(var(--jc,141,144,154)) 62%,#fff)}
+.jm::before{content:"";position:absolute;inset:0;margin:auto;width:var(--d);height:var(--d);transform:rotate(45deg);border-radius:3px;background:linear-gradient(135deg,#17293b 0%,#0a121a 100%);border:1.5px solid rgba(var(--jc,141,144,154),.8);box-shadow:0 0 6px rgba(var(--jc,141,144,154),.35),inset 0 0 5px rgba(var(--jc,141,144,154),.25)}
+.jm svg,.jm img{position:relative;z-index:1;display:block;flex:none}
+.jm svg{width:var(--s);height:var(--s);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.jm img{width:var(--i);height:var(--i);object-fit:contain;pointer-events:none}
 .cell.hq{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;text-align:left;min-height:38px;padding:3px 7px;word-break:normal;background:var(--surface2);border:1px solid var(--border);color:var(--text);text-shadow:none}
 .cell.hq.main{background:rgba(124,92,230,.26);border-color:rgba(150,125,255,.6)}
 .cell.hq.sup{background:rgba(var(--jc),.15);border-color:rgba(var(--jc),.45)}
@@ -360,10 +353,38 @@ details p{margin:8px 0 0}
 .cell.hq small.cb,.cell.hq .cs .cb{margin:0;padding:0 4px;border-radius:4px;font-size:10px;line-height:1.3;color:var(--danger-text);background:var(--danger-bg)}
 .cell.hq .mt{position:static;flex:0 0 auto;margin:0 0 0 auto;padding:1px 7px;font-size:10px;background:rgba(124,92,230,.92);color:#fff;border:0}
 .jq{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 9px 2px 3px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);font-size:12px;white-space:nowrap;vertical-align:middle}
-.jq .jm{width:26px;height:26px}
-.jq .jm::before{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-width:1.2px}
-.jq .jm svg{width:12px;height:12px}
-.jq .jm img{width:14px;height:14px}
+.hqe{table-layout:fixed;min-width:620px}
+.hqe-n th:first-child,.hqe-n td:first-child{width:62px}
+.hqe-p th:first-child,.hqe-p td:first-child{width:124px}
+.hqe td{overflow:hidden}
+.hqe td:first-child{text-overflow:ellipsis}
+.rno{display:inline-block;min-width:20px;margin-right:6px;text-align:right;font-weight:600;color:var(--text3)}
+.hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.hqe .jq{max-width:calc(100% - 28px)}
+.hqe .jq>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.ckh h3{flex:1 1 auto;min-width:0;margin:0}
+.ckall{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:600;padding:5px 12px;white-space:nowrap}
+.ckbox{width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:transparent}
+.ckall.on .ckbox{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.ckg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ckp{min-width:0}
+.ckpt{display:flex;align-items:baseline;gap:6px;margin:0 0 6px;font-size:13px;font-weight:600}
+.ckpt i{font-style:normal;font-weight:400;color:var(--text2)}
+.ckpt em{margin-left:auto;font-style:normal;font-weight:500;font-size:12px;color:var(--text2)}
+.ckt{table-layout:fixed;font-size:13px}
+.ckt th:first-child,.ckt td:first-child{width:28px;text-align:center;padding-left:2px;padding-right:2px;color:var(--text3)}
+.ckt th:last-child,.ckt td:last-child{width:48px;text-align:center}
+.ckt .hqin{min-width:0;width:100%}
+.ckt td{overflow:hidden;text-overflow:ellipsis}
+.ckt tr.on td{background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.ckb{width:32px;height:32px;min-height:0;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;font-weight:700;color:transparent;background:transparent;vertical-align:middle}
+.ckb.on{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.ckb.on:hover{background:var(--ok);filter:brightness(1.06)}
+span.ckb{border:1px solid var(--border-strong)}
+span.ckb.on{border-color:var(--ok)}
+@media (max-width:700px){.ckg{grid-template-columns:1fr}}
+.jq .jm{--t:36px;--d:25px;--s:17px}
 .jq.main{background:rgba(124,92,230,.26);border-color:rgba(150,125,255,.6)}
 .jq.sup{background:rgba(var(--jc),.15);border-color:rgba(var(--jc),.45)}
 /* 포스 구성창: 다크 톤 패널 (시스템 라이트/다크와 관계없이 항상 다크) */
@@ -437,7 +458,7 @@ details p{margin:8px 0 0}
     <div class="row" id="cask" hidden></div>
 
     <div class="row">
-      <div class="seg" id="vseg"><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button><button data-v="hqm" hidden>포스편성(직접구성)</button></div>
+      <div class="seg" id="vseg"><button data-v="chk" hidden>인원체크</button><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button><button data-v="hqm" hidden>포스편성(직접구성)</button></div>
       <span class="lg" id="lg" hidden><i style="background:color-mix(in srgb,var(--ok) 15%,transparent)"></i>적음<i style="background:var(--ok)"></i>많음</span>
       <div class="right">
         <span id="myreset" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
@@ -467,6 +488,8 @@ details p{margin:8px 0 0}
       <div id="hqv-in"></div>
       <div id="hqv-out"></div>
     </div>
+
+    <div id="chkview" hidden></div>
 
     <div id="partyview" hidden>
       <div id="pv-top"></div>
@@ -1311,12 +1334,14 @@ const BG=['transparent','linear-gradient(135deg,var(--accent) 50%,transparent 50
 function cellState(ab,i){let k=0;ab.forEach(b=>{if(b&&b[i])k++});return !k?0:k===ab.length?2:1}
 const hasDay=(b,d)=>{if(!b)return false;for(let s=VIS0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
 function rerender(){
+  if(view==='chk'){renderChk();return}
   if(view==='hq'||view==='hqm'){renderHq();return}
   if(view==='party'){renderParty();if(admin){if(!$('pv-leaders').contains(document.activeElement))renderPartyLeaders();fillTimeOpts()}}
   else refresh();
 }
 
 function refresh(){
+  if(view==='chk'){renderChk();return}
   if(view==='party'){renderParty();return}
   if(view==='hq'||view==='hqm'){renderHq();return}
   const A=agg();
@@ -1559,7 +1584,7 @@ function onSettings(json){
   if(view==='party'){if(!$('pv-rules').contains(document.activeElement))buildRulesGrid();renderParty()}
   else if(view==='all')refresh();
 }
-function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,hqm:null}}
+function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,hqm:null,chk:null}}
 function parsePlan(json){
   if(!json)return null;
   try{
@@ -1583,6 +1608,8 @@ function parsePlan(json){
       const r=hm.res;
       p.hqm={in:normRows(hm.in),res:r&&g10(r.g)?{rows:normRows(r.rows),seed:Number.isInteger(r.seed)?r.seed:0,g:r.g.map(a=>a.slice())}:null};
     }
+    const ck=o.chk;
+    if(ck&&typeof ck==='object')p.chk={on:!!ck.on,r:normChk(ck.r)};
     p.rj=typeof o.rj==='string'?o.rj:'';
     p.seed=Number.isInteger(o.seed)?o.seed:0;
     return p;
@@ -1590,17 +1617,22 @@ function parsePlan(json){
 }
 function onPlan(json){
   if(planSaving)return;
+  const was=chkOn();
   plan=parsePlan(json);bump();
   selMove=null;
-  if(view==='party'){renderParty();renderPartyAdmin()}
+  const now=chkOn();
+  if(now!==was)syncKind();
+  if(now&&!was&&view==='me')setView('chk');
+  else if(view==='party'){renderParty();renderPartyAdmin()}
+  else if(view==='chk')renderChk(false);
   else refresh();
 }
 /* 일반투표 탭에서는 '포스 편성' 보기를 숨기고, 그 화면에 있었다면 내 체크로 돌린다 */
 function syncKind(){
-  const k=kindOf(curTab());
-  const show={party:k==='force',hq:k==='hq',hqm:k==='hq'};
+  const k=kindOf(curTab()),c=k==='hq'&&chkOn();
+  const show={party:k==='force',hq:k==='hq'&&!c,hqm:k==='hq'&&!c,chk:c};
   Object.keys(show).forEach(v=>{const b=$('vseg').querySelector('[data-v="'+v+'"]');if(b)b.hidden=!show[v]});
-  if(show[view]===false)setView('me');
+  if(show[view]===false)setView(c?'chk':'me');
 }
 function selectTab(id){
   flushAll();
@@ -1913,18 +1945,21 @@ bindNameHint('cn','cj','cjh');
 const obHint=bindNameHint('ob-name','ob-job','ob-hint');
 
 function setView(v){
-  if((v==='party'&&!isForce())||((v==='hq'||v==='hqm')&&!isHq()))v='me';
+  if((v==='party'&&!isForce())||((v==='hq'||v==='hqm')&&!isHq())||(v==='chk'&&!chkOn()))v='me';
   view=v;
   const hqv=v==='hq'||v==='hqm';
   document.body.classList.toggle('wide',hqv);
+  document.body.classList.toggle('widep',v==='party');
   [...$('vseg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('lg').hidden=v!=='all';
-  $('gridwrap').hidden=v==='party'||hqv;
+  $('gridwrap').hidden=v==='party'||hqv||v==='chk';
   $('partyview').hidden=v!=='party';
   $('hqview').hidden=!hqv;
-  $('myreset').hidden=v==='party'||hqv;
+  $('chkview').hidden=v!=='chk';
+  $('myreset').hidden=v==='party'||hqv||v==='chk';
   if(v==='party'){buildRulesGrid();renderParty();renderPartyAdmin()}
   else if(hqv){selHq=null;renderHq(true)}
+  else if(v==='chk')renderChk(true);
   else refresh();
 }
 $('vseg').addEventListener('click',e=>{
@@ -2165,6 +2200,8 @@ function hqCompose(){
   hqSay(`${hqWhenText(w)} 기준 ${chosen.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
 }
 /* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(로그인한 캐릭터) 또는 직업(검성/검 등) */
+const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0]});
+const chkOn=()=>isHq()&&!!(plan&&plan.chk&&plan.chk.on);
 const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3,4].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
 /* 직접구성 한 칸의 값: "닉네임/직업"(직업을 고른 경우) 또는 "닉네임"(예전 입력은 직업 이름 하나만 적은 것도 있음) */
 const HQM_JOBNAME=t=>JOBS.includes(t)?t:JOBS.includes(t+'성')?t+'성':'';
@@ -2341,8 +2378,8 @@ function hqOutHTML(){
     const inG=new Set(h.g.flat().filter(Boolean));
     const ppl=ppl0.filter(p=>p.chars.concat(p.extra).some(n=>inG.has(n)));
     const at=(p,k)=>{const n=p.chars.concat(p.extra).find(x=>h.g[k].includes(x));return n?hqDescName(n,h):null};
-    body+='<div class="pv-sec"><h3>사람별 배정 <span>한 사람의 캐릭터는 포스마다 1개씩 들어갑니다</span></h3><div class="hqtw"><table class="hqt"><thead><tr><th>사람(본캐)</th>'+h.g.map((_,k)=>`<th>${k+1}포스</th>`).join('')+'</tr></thead><tbody>'+
-      ppl.map(p=>`<tr><td>${esc(dn(p.main))}</td>${h.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
+    body+='<div class="pv-sec"><h3>포스 구성</h3><div class="hqtw"><table class="hqt hqe hqe-p"><thead><tr><th>구분</th>'+h.g.map((_,k)=>`<th>${k+1}포스<button type="button" class="hqcp" data-hq="cpk" data-k="${k}">복사하기</button></th>`).join('')+'</tr></thead><tbody>'+
+      ppl.map((p,i)=>`<tr><td title="${esc(dn(p.main))}"><span class="rno">${i+1}</span>${esc(dn(p.main))}</td>${h.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
     const i=idxOf(h.d,h.s);
     const waitAll=ppl0.filter(p=>anyVis(p.b)&&!p.chars.concat(p.extra).some(n=>inG.has(n)));
     const days=p=>D.filter((_,d)=>hasDay(p.b,d)).join('·');
@@ -2390,7 +2427,7 @@ function hqmOutHTML(){
   const desc=id=>map.get(id)||{id,label:id,job:'',main:false,pk:id};
   let body=hqCardsHTML(r.g,desc,ed);
   const at=(p,k)=>{const c=p.chars.find(c=>r.g[k].includes(c.id));return c?map.get(c.id):null};
-  body+='<div class="pv-sec"><h3>사람별 배정 <span>한 사람의 캐릭터는 포스마다 1개씩 들어갑니다</span></h3><div class="hqtw"><table class="hqt"><thead><tr><th>사람</th>'+r.g.map((_,k)=>`<th>${k+1}포스</th>`).join('')+'</tr></thead><tbody>'+
+  body+='<div class="pv-sec"><h3>포스 구성</h3><div class="hqtw"><table class="hqt hqe hqe-n"><thead><tr><th>순서</th>'+r.g.map((_,k)=>`<th>${k+1}포스<button type="button" class="hqcp" data-hq="cpk" data-k="${k}">복사하기</button></th>`).join('')+'</tr></thead><tbody>'+
     P.map(p=>`<tr><td>${p.row+1}번</td>${r.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
   if(ed){
     const inG=new Set(r.g.flat().filter(Boolean));
@@ -2511,6 +2548,14 @@ $('hqview').addEventListener('click',e=>{
     return;
   }
   const a=b.dataset.hq;
+  if(a==='cpk'){
+    const k=+b.dataset.k,lab=b.textContent;
+    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?n.textContent.trim():''}).filter(Boolean);
+    if(!names.length)return;
+    const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
+    copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
+    return;
+  }
   if(a==='copy'){
     const t=hqText();
     if(!t)return;
@@ -2569,6 +2614,51 @@ async function flushSettings(){
   try{await ad.saveSettings(JSON.stringify(Object.assign({},rules,{_vf:VIS0},WK?{_wk:WK}:{})))}catch(e){pvMsg('규칙을 저장하지 못했습니다.','err')}
   setSaving=false;
 }
+/* ---- 인원체크: 1파티·2파티 각 5명, 닉네임 + 직접입력 + 체크. 편성 데이터(plan.chk)에 같이 저장된다 ---- */
+function chkHTML(){
+  const rows=normChk(plan&&plan.chk?plan.chk.r:null),n=rows.filter(r=>r[2]).length,all=n===rows.length;
+  const names=[...members].sort((x,y)=>x.localeCompare(y,'ko'));
+  const dl='<datalist id="chk-dl">'+names.map(m=>`<option value="${esc(m)}">`).join('')+'</datalist>';
+  const part=g=>{
+    const rs=rows.slice(g*5,g*5+5),gn=rs.filter(r=>r[2]).length;
+    const body=rs.map((r,k)=>{
+      const i=g*5+k,lab=`${g+1}파티 ${k+1}번`;
+      if(!admin)return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="ckb${r[2]?' on':''}" aria-label="${lab} ${r[2]?'체크됨':'체크 안 됨'}">✓</span></td></tr>`;
+      return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td><input type="text" class="hqin cki" data-i="${i}" data-k="0" list="chk-dl" maxlength="20" autocomplete="off" placeholder="닉네임" aria-label="${lab} 닉네임" value="${esc(r[0])}"></td><td><input type="text" class="hqin cki" data-i="${i}" data-k="1" maxlength="20" autocomplete="off" placeholder="직접 입력" aria-label="${lab} 직접 입력" value="${esc(r[1])}"></td><td><button type="button" class="ckb${r[2]?' on':''}" data-ck="t" data-i="${i}" aria-pressed="${!!r[2]}" aria-label="${lab} 체크">✓</button></td></tr>`;
+    }).join('');
+    return `<div class="ckp"><div class="ckpt">${g+1}파티 <i>5명</i><em>${gn}/5</em></div><div class="hqtw"><table class="hqt ckt"><thead><tr><th>#</th><th>닉네임</th><th>직접입력</th><th>체크</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  };
+  const btn=admin?`<button type="button" class="ckall${all?' on':''}" data-ck="all" aria-pressed="${all}"><span class="ckbox">✓</span>${all?'모두 해제':'모두 체크'}</button>`:'';
+  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div>${admin?dl:''}</div>`;
+}
+function renderChk(force){
+  if(view!=='chk')return;
+  const w=$('chkview'),ae=document.activeElement;
+  if(!force&&ae&&w.contains(ae)&&ae.classList&&ae.classList.contains('cki'))return;
+  w.innerHTML=chkHTML();
+}
+$('chkview').addEventListener('input',e=>{
+  const t=e.target;
+  if(!admin||!t.classList||!t.classList.contains('cki'))return;
+  const i=+t.dataset.i,k=+t.dataset.k;
+  if(!(i>=0&&i<10)||!(k===0||k===1))return;
+  const pl=ensurePlan();
+  if(!pl.chk)pl.chk={on:true,r:normChk(null)};
+  pl.chk.r=normChk(pl.chk.r);
+  pl.chk.r[i][k]=t.value.slice(0,20);
+  bump();savePlanSoon();
+});
+$('chkview').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||!admin||!b.dataset.ck)return;
+  const pl=ensurePlan();
+  if(!pl.chk)pl.chk={on:true,r:normChk(null)};
+  const r=pl.chk.r=normChk(pl.chk.r);
+  if(b.dataset.ck==='t'){const i=+b.dataset.i;if(!(i>=0&&i<10))return;r[i][2]=r[i][2]?0:1}
+  else if(b.dataset.ck==='all'){const v=r.every(x=>x[2])?0:1;r.forEach(x=>{x[2]=v})}
+  else return;
+  bump();savePlanSoon();renderChk(true);
+});
 function ensurePlan(){if(!plan)plan=newPlan();return plan}
 function savePlanSoon(){
   clearTimeout(planTimer);
@@ -2782,13 +2872,13 @@ function forceCells(pi,editable,day,other){
   const L=plan.leaders[pi];
   const cells=layoutCells(pi);
   return '<div class="pgrid">'+cells.map((n,c)=>{
-    if(!n)return editable?`<div class="cell blank" data-p="${pi}" data-c="${c}"></div>`:'<div class="cell blank"></div>';
+    if(!n)return editable?`<div class="cell blank fc" data-p="${pi}" data-c="${c}"></div>`:'<div class="cell blank fc"></div>';
     const mine=chars.includes(n);
     const ld=L===n?'<span class="ld">★</span>':'';
-    const jj=jobOf(n),dj=JOBS.includes(jj)?` data-j="${jj}"`:'';
-    if(!editable&&!admin)return `<div class="cell${mine?' mine':''}"${dj} data-n="${esc(n)}" style="cursor:default"><span class="cn">${ld}${esc(n)}</span></div>`;
+    const jj=jobOf(n),okj=JOBS.includes(jj),dj=okj?` data-j="${jj}"`:'',mk=jmHTML(okj?jj:'');
+    if(!editable&&!admin)return `<div class="cell fc${mine?' mine':''}"${dj} data-n="${esc(n)}" style="cursor:default">${mk}<span class="cn">${ld}${esc(n)}</span></div>`;
     const av=availAt(n,day),both=other&&av&&availAt(n,other);
-    return `<div class="cell${mine?' mine':''}${selMove&&selMove.name===n?' sel':''}"${dj} data-n="${esc(n)}" data-p="${pi}" data-c="${c}">${editable?'<span class="grip" data-drag="1" title="끌어서 이동">⋮</span>':''}<span class="cn">${ld}${esc(n)}</span>${av?'':'<small class="cb">투표 없음</small>'}${both?'<small class="cb2">양쪽 가능</small>':''}</div>`;
+    return `<div class="cell fc${mine?' mine':''}${selMove&&selMove.name===n?' sel':''}"${dj} data-n="${esc(n)}" data-p="${pi}" data-c="${c}">${editable?'<span class="grip" data-drag="1" title="끌어서 이동">⋮</span>':''}${mk}<span class="cn">${ld}${esc(n)}</span>${av?'':'<small class="cb">투표 없음</small>'}${both?'<small class="cb2">양쪽 가능</small>':''}</div>`;
   }).join('')+'</div>';
 }
 function planText(){
@@ -3097,6 +3187,7 @@ function setAdmin(on){
   pendReset=null;pendTabDel=false;mgrEdit=null;mgrDel=null;status='';calOpen=false;
   renderAdmin();renderMgr();renderMemos();
   if(view==='party'){renderParty();renderPartyAdmin()}
+  else if(view==='chk')renderChk(true);
 }
 function calHTML(){
   const y=calY,m=calM;
@@ -3128,7 +3219,7 @@ function renderAdmin(){
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
-  if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2 (포스 3개 · 캐릭터 3개)</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3 (포스 4개 · 캐릭터 4개)</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4 (포스 5개 · 캐릭터 5개)</button></div></div>`}
+  if(kindOf(t)==='hq'){const np=hqNPOf(t),co=chkOn();h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${co?'on':''}" data-act="hpc" aria-pressed="${co}">인원체크</button><button class="${!co&&np===3?'on':''}" data-act="hp3" aria-pressed="${!co&&np===3}">본1·부2</button><button class="${!co&&np===4?'on':''}" data-act="hp4" aria-pressed="${!co&&np===4}">본1·부3</button><button class="${!co&&np===5?'on':''}" data-act="hp5" aria-pressed="${!co&&np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(10)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00입니다. 더 이른 시간을 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
   if(pendReset==='tab')h+=`<span>"${esc(t.title)}" 탭의 모든 투표, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
@@ -3187,12 +3278,22 @@ $('adm').addEventListener('click',async e=>{
       }
       return;
     }
+    if(act==='hpc'){
+      if(kindOf(t)!=='hq'||chkOn())return;
+      const pl=ensurePlan();
+      pl.chk={on:true,r:normChk(pl.chk&&pl.chk.r)};
+      bump();savePlanSoon();syncKind();setView('chk');
+      done('인원체크 화면으로 바꿨습니다. 입력한 내용은 다른 모드로 바꿔도 남아 있습니다.');
+      return;
+    }
     if(act==='hp3'||act==='hp4'||act==='hp5'){
       if(kindOf(t)!=='hq')return;
       const hp=act==='hp5'?5:act==='hp4'?4:3;
-      if(hqNPOf(t)===hp)return;
-      await ad.setTabHp(t.id,hp);
-      done(hqModeName(hp)+' 모드(포스 '+hp+'개, 캐릭터 '+hp+'개)로 바꿨습니다. "포스 편성"을 다시 누르면 '+hp+'개 포스로 편성됩니다.');
+      const co=chkOn(),same=hqNPOf(t)===hp;
+      if(!co&&same)return;
+      if(co){const pl=ensurePlan();pl.chk.on=false;bump();savePlanSoon();syncKind()}
+      if(!same)await ad.setTabHp(t.id,hp);
+      done(same?hqModeName(hp)+' 모드로 돌아왔습니다.':hqModeName(hp)+' 모드(포스 '+hp+'개, 캐릭터 '+hp+'개)로 바꿨습니다. "포스 편성"을 다시 누르면 '+hp+'개 포스로 편성됩니다.');
       return;
     }
     if(act==='tdel'){pendTabDel=true;status='';renderAdmin();return}
@@ -3226,7 +3327,10 @@ $('adm').addEventListener('click',async e=>{
       const all=pendReset==='all';pendReset=null;
       const targets=all?tabs.map(x=>x.id):[tabId];
       planSaving=null;clearTimeout(planTimer);
+      const keepChk=new Map();
+      for(const id of targets){try{const o=parsePlan(await ad.getPlan(id));if(o&&o.chk&&o.chk.on)keepChk.set(id,o.chk.r)}catch(_){}}
       for(const id of targets){clearDirtyFor(id);await ad.clearTab(id)}
+      for(const [id,r] of keepChk){const p=newPlan();p.chk={on:true,r:r.map(x=>[x[0],x[1],0])};try{await ad.savePlan(id,JSON.stringify(p))}catch(_){}}
       done(all?'모든 탭의 투표, 메모, 포스 편성을 초기화했습니다.':`"${t.title}" 탭의 투표, 메모, 포스 편성을 초기화했습니다.`);return;
     }
   }catch(err){
