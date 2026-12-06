@@ -47,6 +47,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+body.wide .wrap{max-width:1160px}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:7px 14px;cursor:pointer;min-height:36px}
 button:hover{background:var(--surface2)}
@@ -195,9 +196,12 @@ details p{margin:8px 0 0}
 .wp .wchip{margin:2px 0 0;background:transparent;padding:2px 6px}
 .wp .wchip.sel{background:var(--accent-bg)}
 .wp small.wsub{margin-left:4px}
-.hqcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:0 0 10px}
-.hqrow{margin:6px 0 0}
-.hqrow .lbl{display:block;margin:0 0 4px;font-size:12px}
+.hqcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:10px;margin:0 0 10px}
+.hqps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px 12px;margin:8px 0 0}
+.hqrl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 5px}
+.hqrl .lbl{display:block;margin:0;font-size:12px}
+.hqst{font-size:11px;color:var(--text3);white-space:nowrap}
+.hqrow .pgrid{grid-template-columns:minmax(0,1fr);gap:5px}
 .cell .mt{position:absolute;top:2px;left:3px;margin:0;font-size:9px;padding:0 4px}
 .cell.hq{padding-top:15px}
 .cell[data-j] .mt{background:rgba(255,255,255,.92);color:#333;border:0}
@@ -310,6 +314,36 @@ details p{margin:8px 0 0}
 .cell[data-j] .ld{color:#FFE27A}
 .cell[data-j] .grip{color:rgba(255,255,255,.88)}
 .cell[data-j] small.cb2{color:rgba(255,255,255,.9)}
+/* 본부 편성: 직업 마크 + 본캐(보라)/서폿(직업색 연하게) 배경 */
+[data-j="검성"]{--jc:34,137,155}
+[data-j="수호성"]{--jc:89,106,170}
+[data-j="궁성"]{--jc:75,147,97}
+[data-j="살성"]{--jc:103,147,67}
+[data-j="마도성"]{--jc:110,91,166}
+[data-j="치유성"]{--jc:169,141,55}
+[data-j="정령성"]{--jc:142,75,160}
+[data-j="호법성"]{--jc:167,107,52}
+[data-j="권성"]{--jc:222,109,109}
+.jm{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;background:linear-gradient(rgba(var(--jc,141,144,154),.22),rgba(var(--jc,141,144,154),.22)),var(--surface);color:rgb(var(--jc,141,144,154))}
+.jm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cell.hq{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;text-align:left;min-height:46px;padding:6px 8px;word-break:normal;background:var(--surface2);border:1px solid var(--border);color:var(--text);text-shadow:none}
+.cell.hq.main{background:rgba(124,92,230,.2);border-color:rgba(124,92,230,.55)}
+.cell.hq.sup{background:rgba(var(--jc),.11);border-color:rgba(var(--jc),.38)}
+.cell.hq.sel,.cell.hq.dt{background:var(--accent-bg);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.cell.hq .ci{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.cell.hq .cn{font-size:13.5px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell.hq .cs{display:flex;align-items:center;gap:5px;margin:0;font-size:11px;line-height:1.2;color:var(--text2)}
+.cell.hq small.cb,.cell.hq .cs .cb{margin:0;padding:0 4px;border-radius:4px;font-size:10px;line-height:1.3;color:var(--danger-text);background:var(--danger-bg)}
+.cell.hq .mt{position:static;flex:0 0 auto;margin:0 0 0 auto;padding:1px 7px;font-size:10px;background:rgba(124,92,230,.92);color:#fff;border:0}
+.jq{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 9px 2px 3px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);font-size:12px;white-space:nowrap;vertical-align:middle}
+.jm.img{background:none;border-radius:0}
+.jm.img img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cell.hq .jm.img{width:36px;height:36px;margin:-3px -2px -3px -3px}
+.jq .jm{width:22px;height:22px;border-radius:6px}
+.jq .jm.img{width:26px;height:26px;margin:-2px 0}
+.jq .jm svg{width:14px;height:14px}
+.jq.main{background:rgba(124,92,230,.2);border-color:rgba(124,92,230,.55)}
+.jq.sup{background:rgba(var(--jc),.11);border-color:rgba(var(--jc),.38)}
 .dl{margin:18px 0 0}
 .dl h3{font-size:14px;font-weight:600;margin:0 0 4px}
 .dl .dsub{font-size:12px;color:var(--text3);margin:0 0 8px}
@@ -326,6 +360,18 @@ details p{margin:8px 0 0}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="jm-sw" viewBox="0 0 24 24"><path d="M12 2.5 14.5 5.5V14h-5V5.5z"/><path d="M7.5 14h9M12 14v5M10 21h4"/></symbol>
+<symbol id="jm-sh" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6z"/><path d="M12 8v8"/></symbol>
+<symbol id="jm-dg" viewBox="0 0 24 24"><path d="M6 4l3.5 16M11.5 4 15 20M17 4l3 13"/></symbol>
+<symbol id="jm-bw" viewBox="0 0 24 24"><path d="M14 3C7 6 7 18 14 21M14 3v18"/><path d="M4 12h16M17 9l3 3-3 3"/></symbol>
+<symbol id="jm-st" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol>
+<symbol id="jm-sp" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 2-9z"/></symbol>
+<symbol id="jm-tl" viewBox="0 0 24 24"><path d="M8 3h8v18H8z"/><path d="M10.5 7.5h3M10.5 11.5h3M10.5 15.5h3"/></symbol>
+<symbol id="jm-hl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+<symbol id="jm-fs" viewBox="0 0 24 24"><path d="M5 12v-1.5a1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0V15a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M8.5 10.5v2.5M12 10.5v2.5M15.5 10.5v2.5"/></symbol>
+<symbol id="jm-q" viewBox="0 0 24 24"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></symbol>
+</defs></svg>
 <div class="wrap">
   <header>
     <h1>레기온 일정표</h1>
@@ -1845,6 +1891,7 @@ function setView(v){
   if((v==='party'&&!isForce())||((v==='hq'||v==='hqm')&&!isHq()))v='me';
   view=v;
   const hqv=v==='hq'||v==='hqm';
+  document.body.classList.toggle('wide',hqv);
   [...$('vseg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('lg').hidden=v!=='all';
   $('gridwrap').hidden=v==='party'||hqv;
@@ -2137,20 +2184,36 @@ function hqmCompose(){
 function hqDescName(n,h){
   const p=personOf(n);
   const off=!!(h&&p&&!p.b[idxOf(h.d,h.s)]);
-  return {id:n,label:dn(n),job:jobOf(n)||'',main:!!p&&p.mainsAll.includes(n),mine:chars.includes(n),title:p?`${dn(p.main)} 님의 캐릭터`:'',pk:p?p.key:n,off};
+  return {id:n,name:n,label:dn(n),job:jobOf(n)||'',main:!!p&&p.mainsAll.includes(n),mine:chars.includes(n),title:p?`${dn(p.main)} 님의 캐릭터`:'',pk:p?p.key:n,off};
 }
 function hqDescMap(rows){
   const m=new Map();
-  hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
+  hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,name:c.nick,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
   return m;
 }
 const hqDescOf=id=>{if(view==='hqm'){const r=plan&&plan.hqm&&plan.hqm.res;return r?hqDescMap(r.rows).get(id):null}return hqDescName(id,plan&&plan.hq)};
+const JM={검성:'jm-sw',수호성:'jm-sh',살성:'jm-dg',궁성:'jm-bw',마도성:'jm-st',정령성:'jm-sp',호법성:'jm-tl',치유성:'jm-hl',권성:'jm-fs'};
+/* 직업 아이콘 이미지: jobicons/검성.png 처럼 직업명.png 파일이 있으면 그 이미지를, 없으면 기본 마크를 씁니다 */
+const JICON=new Set();
+const jmHTML=j=>JICON.has(j)
+  ?`<span class="jm img" aria-hidden="true"><img src="jobicons/${encodeURIComponent(j)}.png" alt="" draggable="false"></span>`
+  :`<span class="jm" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#${JM[j]||'jm-q'}"/></svg></span>`;
+(function probeJobIcons(){
+  let t=null;
+  JOBS.forEach(j=>{
+    const im=new Image();
+    im.onload=()=>{JICON.add(j);clearTimeout(t);t=setTimeout(()=>{try{renderHq(false)}catch(_){}},80)};
+    im.src='jobicons/'+encodeURIComponent(j)+'.png';
+  });
+})();
 const hqCellHTML=(d,k,c,ed)=>{
   const pos=ed?` data-hk="${k}" data-hc="${c}"`:'';
   if(!d)return `<div class="cell blank"${pos}></div>`;
-  const dj=JOBS.includes(d.job)?` data-j="${d.job}"`:'';
+  const ok=JOBS.includes(d.job);
+  const dj=ok?` data-j="${d.job}"`:'';
   const sel=ed&&selHq&&selHq.name===d.id;
-  return `<div class="cell hq${d.mine?' mine':''}${sel?' sel':''}"${dj}${pos}${ed?` data-n="${esc(d.id)}"`:''} title="${esc(d.title||'')}" style="cursor:${ed?'grab':'default'}"><span class="cn">${esc(d.label)}</span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>${d.unknown?'<small class="cb">직업 확인</small>':d.off?'<small class="cb">투표 없음</small>':''}</div>`;
+  const sub=d.unknown?'<small class="cb">직업 확인</small>':`<small class="cs">${ok?d.job:'직업 미등록'}${d.off?'<span class="cb">투표 없음</span>':''}</small>`;
+  return `<div class="cell hq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}${sel?' sel':''}"${dj}${pos}${ed?` data-n="${esc(d.id)}"`:''} title="${esc(d.title||'')}" style="cursor:${ed?'grab':'default'}">${jmHTML(ok?d.job:'')}<span class="ci"><span class="cn">${esc(d.name||d.label)}</span>${sub}</span>${d.main?'<em class="mt">본</em>':''}</div>`;
 };
 function hqChecks(ds,m4){
   const P1=ds.slice(0,5).filter(Boolean),P2=ds.slice(5,10).filter(Boolean);
@@ -2174,16 +2237,24 @@ function hqCardsHTML(g,desc,ed){
   return '<div class="hqcards">'+g.map((cells,k)=>{
     const ds=cells.map(c=>c?desc(c):null);
     const n=ds.filter(Boolean).length,mn=ds.filter(d=>d&&d.main).length;
-    const row=(from,lab)=>`<div class="hqrow"><span class="lbl">${lab}</span><div class="pgrid">${ds.slice(from,from+5).map((d,i)=>hqCellHTML(d,k,from+i,ed)).join('')}</div></div>`;
-    return `<div class="pcard"${ed?` data-hk="${k}"`:''}><div class="ph"><b>${k+1}포스</b><span>본캐 ${mn} · 부캐 ${n-mn}</span><span class="cnt">${n}명</span></div>${hqChecks(ds,m4)}<div class="sep"></div>${row(0,'1파티 · 본캐라인')}${row(5,'2파티')}</div>`;
+    const row=(from,lab)=>{
+      const part=ds.slice(from,from+5),pn=part.filter(Boolean);
+      const t=pn.filter(d=>TANK_JOBS.includes(d.job)).length,sp=pn.filter(d=>hqSup(d.job)).length;
+      return `<div class="hqrow"><div class="hqrl"><span class="lbl">${lab}</span>${pn.length?`<span class="hqst">탱 ${t} · 서폿 ${sp} · 딜 ${pn.length-t-sp}</span>`:''}</div><div class="pgrid">${part.map((d,i)=>hqCellHTML(d,k,from+i,ed)).join('')}</div></div>`;
+    };
+    return `<div class="pcard"${ed?` data-hk="${k}"`:''}><div class="ph"><b>${k+1}포스</b><span>본캐 ${mn} · 부캐 ${n-mn}</span><span class="cnt">${n}명</span></div>${hqChecks(ds,m4)}<div class="sep"></div><div class="hqps">${row(0,'1파티 · 본캐라인')}${row(5,'2파티')}</div></div>`;
   }).join('')+'</div>';
 }
 function hqChipHTML(id,d,ed,tag,off){
   const sel=ed&&selHq&&selHq.name===id;
-  return `<span class="wchip${d.mine?' mine':''}${off?' off':''}${sel?' sel':''}"${ed?` data-n="${esc(id)}" data-p="${tag}"`:''} title="${esc(d.title||'')}">${esc(d.label)}<em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em></span>`;
+  return `<span class="wchip${off?' off':''}${sel?' sel':''}"${ed?` data-n="${esc(id)}" data-p="${tag}"`:''} title="${esc(d.title||'')}">${esc(d.label)}<em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em></span>`;
 }
 const HQ_HINT='<p class="hintline" style="margin:0 0 8px">칸 어디든 끌어서 옮기거나, 눌러서 선택한 뒤 옮길 칸(빈칸 포함)이나 바꿀 사람을 누르세요. 포스 밖으로 빼려면 대기·제외 칸으로 옮기세요. 터치 화면은 0.25초 길게 누르면 끌립니다.</p>';
-const jpHTML=d=>d?`<span class="jp"${JOBS.includes(d.job)?` data-j="${d.job}"`:''}>${esc(d.label)}</span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`:'<span class="lbl">쉼</span>';
+const jpHTML=d=>{
+  if(!d)return '<span class="lbl">쉼</span>';
+  const ok=JOBS.includes(d.job);
+  return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''}>${jmHTML(ok?d.job:'')}<span>${esc(d.name||d.label)}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
+};
 function hqText(){
   let title,g,desc;
   if(view==='hqm'){
@@ -2253,13 +2324,13 @@ function hqOutHTML(){
     const removed=ed?ppl.flatMap(p=>p.chars.filter(n=>!inG.has(n))):[];
     body+=`<div class="wait hqwait"><b>대기 ${waitAll.length}명</b>${waitAll.length?'<br>':' <span class="wsub">(없음)</span>'}`+waitAll.map(p=>ed
       ?`<span class="wp">${p.chars.map(n=>hqChipHTML(n,hqDescName(n,h),true,'w',!p.b[i])).join('')}${p.b[i]?'':`<small class="wsub">${days(p)}</small>`}</span>`
-      :`<span class="wchip${p.b[i]?'':' off'}${isMine(p.main)?' mine':''}">${esc(dn(p.main))}${p.b[i]?'':'<small>'+days(p)+'</small>'}</span>`).join('')+
+      :`<span class="wchip${p.b[i]?'':' off'}">${esc(dn(p.main))}${p.b[i]?'':'<small>'+days(p)+'</small>'}</span>`).join('')+
       (removed.length?`<br><span class="wsub">편성에서 뺀 캐릭터 ${removed.length}개:</span> `+removed.map(n=>hqChipHTML(n,hqDescName(n,h),true,'w',false)).join(''):'')+'</div>';
   }
   const nv=ppl0.filter(p=>!anyVis(p.b));
   if(membersLoaded)body+=`<div class="wait hqwait"><b>미투표 ${nv.length}명</b>${nv.length?'<br>':' <span class="wsub">(없음)</span>'}`+nv.map(p=>ed
     ?`<span class="wp">${p.chars.map(n=>hqChipHTML(n,hqDescName(n,h),true,'n',true)).join('')}</span>`
-    :`<span class="wchip off${isMine(p.main)?' mine':''}">${esc(dn(p.main))}</span>`).join('')+'</div>';
+    :`<span class="wchip off">${esc(dn(p.main))}</span>`).join('')+'</div>';
   return hqMsgHTML()+top+hqCopyBar(!!h)+(ed?HQ_HINT:'')+body;
 }
 /* ---- 직접구성 화면 ---- */
