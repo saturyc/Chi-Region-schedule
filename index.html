@@ -74,11 +74,6 @@ header h1{font-size:19px;font-weight:600;margin:0;flex:1}
 #ihint .ix{position:absolute;top:4px;right:4px;border:0;background:transparent;font-size:20px;line-height:1;min-height:32px;min-width:32px;padding:0;color:var(--text2)}
 .tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
 .tabs button{padding:9px 20px;font-size:15px;font-weight:600;border-width:1.5px;border-style:solid}
-body.guideon #main>*:not(#tabs):not(#guideview){display:none!important}
-body.guideon .wrap{max-width:1120px}
-#guideview{margin:0 0 14px}
-#guideview .guide a{display:block;cursor:zoom-in;margin-top:8px}
-#guideview .guide img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border-strong);background:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;min-height:34px;padding:6px 14px}
@@ -449,7 +444,6 @@ span.ckb.on{border-color:var(--ok)}
   <div id="main" hidden>
     <div class="card jf" id="jobfix" hidden></div>
     <div class="tabs" id="tabs"></div>
-    <div id="guideview" hidden></div>
 
     <div class="row" id="crow"></div>
     <div class="qa" id="qa" hidden></div>
@@ -1261,41 +1255,11 @@ function getRec(){
 }
 
 /* ---------- 렌더: 상단 ---------- */
-/* 안내 이미지 탭: images/ 폴더의 그림을 보여 주는 고정 탭(일정 탭과 별개, 서버 저장 없음). 그림을 바꾸면 v 숫자를 올린다 */
-const GUIDES=[{id:'macro',title:'인게임 매크로',src:'images/macro.png?v=1'}];
-let guideId=(g=>GUIDES.some(x=>x.id===g)?g:null)((location.hash||'').slice(1));
-function renderGuide(){
-  const g=GUIDES.find(x=>x.id===guideId),w=$('guideview');
-  document.body.classList.toggle('guideon',!!g);
-  w.hidden=!g;
-  if(!g||w.dataset.g===g.id)return;
-  w.dataset.g=g.id;
-  w.innerHTML=`<div class="pv-sec guide"><h3>${esc(g.title)} <span>이미지를 누르면 크게 볼 수 있습니다</span></h3><a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.title)}"></a></div>`;
-  const im=w.querySelector('img');
-  im.addEventListener('error',()=>{const p=document.createElement('p');p.className='lbl';p.textContent='이미지를 불러오지 못했습니다. 네트워크 상태를 확인한 뒤 다시 열어 주세요.';im.replaceWith(p);w.dataset.g=''});
-}
-function openGuide(id){
-  if(guideId===id)return;
-  guideId=id;
-  try{history.replaceState(null,'','#'+id)}catch(e){}
-  renderTabs();window.scrollTo(0,0);
-}
-function closeGuide(){
-  if(!guideId)return;
-  guideId=null;
-  try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  renderTabs();
-  if(tabs.length)rerender();
-}
 function renderTabs(){
-  $('tabs').innerHTML=tabs.map(t=>t.id===tabId&&!guideId
+  $('tabs').innerHTML=tabs.map(t=>t.id===tabId
     ?`<button data-id="${esc(t.id)}" style="background:#5B3FC4;border-color:#5B3FC4;color:#fff">${esc(t.title)}</button>`
     :`<button data-id="${esc(t.id)}" style="background:color-mix(in srgb, #378ADD 16%, transparent);border-color:#378ADD">${esc(t.title)}</button>`
-  ).join('')+GUIDES.map(g=>g.id===guideId
-    ?`<button data-g="${esc(g.id)}" style="background:#0F7A5A;border-color:#0F7A5A;color:#fff">${esc(g.title)}</button>`
-    :`<button data-g="${esc(g.id)}" style="background:color-mix(in srgb, #1D9E75 16%, transparent);border-color:#1D9E75">${esc(g.title)}</button>`
   ).join('');
-  renderGuide();
 }
 function renderChars(){
   const t=curTab();
@@ -1783,8 +1747,6 @@ grid.addEventListener('click',e=>{
 /* ---------- 캐릭터 / 직업 ---------- */
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.g){openGuide(b.dataset.g);return}
-  if(guideId)closeGuide();
   if(b.dataset.id!==tabId)selectTab(b.dataset.id);
 });
 function clearDirtyKey(tid,name){const k=dkey(tid,name);const d=dirty.get(k);if(d){clearTimeout(d.timer);dirty.delete(k)}}
