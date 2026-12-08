@@ -1,7 +1,7 @@
 {
   "name": "레기온 매니저",
   "short_name": "레기온 매니저",
-  "description": "레기온 가능 시간 투표 일정표",
+  "description": "레기온 일정 투표 · 본부 포스편성 도우미 · 아르카나 계산기 · 직업별 세팅",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>레기온 매니저</title>
-<meta name="description" content="레기온 가능 시간 투표 일정표">
+<meta name="description" content="레기온 일정 투표 · 본부 포스편성 도우미 · 아르카나 계산기 · 직업별 세팅">
 <meta name="theme-color" content="#101424">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -234,7 +234,7 @@ details p{margin:8px 0 0}
 .hqc .hqjob{flex:0 0 auto;min-height:32px;padding:3px 6px;max-width:100%;font-size:13px}
 .hqm{table-layout:fixed}
 .hqm th:first-child,.hqm td:first-child{width:30px;text-align:center;padding-left:2px;padding-right:2px}
-.hqm.c3{min-width:340px}.hqm.c4{min-width:450px}.hqm.c5{min-width:560px}
+.hqm.c2{min-width:240px}.hqm.c3{min-width:340px}.hqm.c4{min-width:450px}.hqm.c5{min-width:560px}
 .hqm.c4 .hqc .hqin{flex-basis:80px}
 .hqm.c5 .hqc{flex-direction:column;align-items:stretch;gap:3px}
 .hqm.c5 .hqc .hqin{flex:none;width:100%;min-width:0;font-size:13px;padding:4px 5px}
@@ -404,6 +404,57 @@ span.ckb.on{border-color:var(--ok)}
 .dcell .dn span{background:var(--surface2);border-radius:6px;padding:1px 7px}
 .dcell .dn span.mine{font-weight:700;color:var(--accent-text)}
 .dcell .none{font-size:12px;color:var(--text3)}
+
+
+.pg-title h2{font-size:17px;margin:0;font-weight:600}
+#arcana-frame{display:block;width:100%;height:80vh;min-height:420px;border:1px solid var(--border);border-radius:12px;background:#0f1822}
+/* ---------- 레이아웃: 좌측 메뉴(게시판형) + 페이지 ---------- */
+.shell{max-width:1360px;margin:0 auto;display:flex;justify-content:flex-start;align-items:flex-start;gap:6px;padding:0 10px}
+.side{flex:0 0 204px;position:sticky;top:0;padding:14px 0 20px 4px;align-self:flex-start}
+.brand{display:flex;align-items:center;height:60px;margin:0 0 14px 6px}
+.brand img{height:60px;width:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.hmark{display:none;height:40px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-weight:600;font-size:14px;min-height:44px;line-height:1.25}
+.nav button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--text2)}
+.nav button:hover{background:var(--surface2)}
+.nav button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
+.nav button.on svg{color:var(--accent-text)}
+.mnav{display:none}
+.shell .wrap{flex:1 1 0;min-width:0;margin:0 auto}
+.pg[hidden]{display:none}
+body[data-pg="hqh"] .shell .wrap,body[data-pg="hqh"].wide .shell .wrap,body[data-pg="hqh"].widep .shell .wrap{max-width:1000px}
+body[data-pg="arcana"] .shell .wrap,body[data-pg="arcana"].wide .shell .wrap,body[data-pg="arcana"].widep .shell .wrap{max-width:1180px}
+body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[data-pg="jobs"].widep .shell .wrap{max-width:900px}
+@media (max-width:820px){
+  .shell{display:block;padding:0}
+  .side{display:none}
+  .hmark{display:block}
+  .mnav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;margin:0 0 12px;padding-bottom:4px;scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .nav button{width:auto;flex:none;white-space:nowrap;padding:7px 12px;min-height:38px;font-size:13px;gap:7px}
+  .nav button svg{width:17px;height:17px}
+}
+/* ---------- 직업별 세팅 ---------- */
+.jb-tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+.jb-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;padding:8px 2px 7px;min-height:72px;font-weight:600;font-size:13px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border)}
+.jb-tabs button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
+.jb-board{border:1px solid var(--border);border-radius:12px;padding:14px 14px 10px;background:var(--surface)}
+.jb-head{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;font-weight:600}
+.jb-cmt h4{font-size:16px;font-weight:600;margin:12px 0 8px}
+.jb-cmt h4 .lbl{margin-left:6px}
+#jb-id{width:150px;max-width:100%;font-size:16px}
+#jb-in{font-size:16px;line-height:1.5}
+.jb-c{padding:10px 2px;border-top:1px solid var(--border)}
+.jb-ch{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.jb-ch b{font-size:15px}
+.jb-date{font-size:11px;color:var(--text3)}
+.jb-ca{margin-left:auto;display:inline-flex;gap:4px;align-items:center}
+.jb-ca button{border:0;background:transparent;padding:2px 8px;font-size:12px;color:var(--text2);min-height:28px}
+.jb-ct{margin:4px 0 0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.jb-c textarea{font-size:16px;line-height:1.5;margin-top:6px}
+.jb-more{display:block;margin:8px auto 4px}
+@media (max-width:820px){.jb-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.jb-tabs button{flex-direction:row;justify-content:flex-start;min-height:42px;padding:4px 6px 4px 4px;gap:5px;font-size:13px}.jb-tabs .jm{--t:32px;--d:23px;--i:19px}.jb-board{padding:12px 10px 8px}}
 </style>
 </head>
 <body>
@@ -419,14 +470,32 @@ span.ckb.on{border-color:var(--ok)}
 <symbol id="jm-fs" viewBox="0 0 24 24"><path d="M5 12v-1.5a1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0V15a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M8.5 10.5v2.5M12 10.5v2.5M15.5 10.5v2.5"/></symbol>
 <symbol id="jm-q" viewBox="0 0 24 24"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.300c-.7.400-1 .9-1 1.700M12 17h.01"/></symbol>
 </defs></svg>
+<div class="shell">
+<aside class="side" id="side">
+  <div class="brand"><img src="icons/mark.png" alt="" width="44" height="52" draggable="false"></div>
+  <nav class="nav" id="nav" aria-label="메뉴">
+    <button type="button" data-pg="vote" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9.5 15l2 2 3.5-4"/></svg><span>성역 일정 투표</span></button>
+    <button type="button" data-pg="hqh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.7-.3 4.5 1.4 4.5 4.2"/></svg><span>본부 포스편성 도우미</span></button>
+    <button type="button" data-pg="arcana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></svg><span>아르카나 계산기</span></button>
+    <button type="button" data-pg="jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6z"/><path d="M12 8.5l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg><span>직업별 세팅</span></button>
+  </nav>
+</aside>
 <div class="wrap">
   <header>
+    <img class="hmark" src="icons/mark.png" alt="" width="34" height="40" draggable="false">
     <h1>레기온 매니저</h1>
     <span class="conn" id="conn"><i></i><span id="connt">연결 중</span></span>
     <button id="install">앱 설치</button>
   </header>
+  <nav class="nav mnav" id="nav2" aria-label="메뉴">
+    <button type="button" data-pg="vote" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9.5 15l2 2 3.5-4"/></svg><span>성역 일정 투표</span></button>
+    <button type="button" data-pg="hqh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.7-.3 4.5 1.4 4.5 4.2"/></svg><span>본부 포스편성 도우미</span></button>
+    <button type="button" data-pg="arcana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></svg><span>아르카나 계산기</span></button>
+    <button type="button" data-pg="jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6z"/><path d="M12 8.5l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg><span>직업별 세팅</span></button>
+  </nav>
   <p id="ihint" hidden></p>
 
+  <div class="pg" id="pg-vote">
   <div id="onboard" class="card" hidden>
     <h2>처음 오셨네요</h2>
     <p>참여할 탭을 고르고, 캐릭터 로그인 아이디와 직업을 입력하세요. 캐릭터는 탭마다 따로 추가합니다. 같은 아이디를 입력하면 이전에 체크한 내용이 이어집니다.</p>
@@ -459,7 +528,7 @@ span.ckb.on{border-color:var(--ok)}
     <div class="row" id="cask" hidden></div>
 
     <div class="row">
-      <div class="seg" id="vseg"><button data-v="chk" hidden>인원체크</button><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button><button data-v="hqm" hidden>포스편성(직접구성)</button></div>
+      <div class="seg" id="vseg"><button data-v="chk" hidden>인원체크</button><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button></div>
       <span class="lg" id="lg" hidden><i style="background:color-mix(in srgb,var(--ok) 15%,transparent)"></i>적음<i style="background:var(--ok)"></i>많음</span>
       <div class="right">
         <span id="myreset" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
@@ -520,6 +589,29 @@ span.ckb.on{border-color:var(--ok)}
     </section>
 
   </div>
+  </div><!-- /pg-vote -->
+  <div class="pg" id="pg-hqh" hidden><div class="pg-title"><h2>본부 포스편성 도우미</h2><p class="lbl" style="margin:2px 0 0">입력한 내용은 이 기기에만 저장되며 다른 사람에게 보이지 않습니다.</p></div>
+    <div class="row" style="margin:10px 0"><div class="seg" id="hh-seg" role="group" aria-label="도우미 모드"><button type="button" data-hh-m="chk">인원체크</button><button type="button" data-hh-m="2">본1·부1</button><button type="button" data-hh-m="3">본1·부2</button><button type="button" data-hh-m="4">본1·부3</button><button type="button" data-hh-m="5">본1·부4</button></div></div>
+    <div id="hhview"><div id="hh-in"></div><div id="hh-out"></div></div></div>
+  <div class="pg" id="pg-arcana" hidden><div class="pg-title" style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>아르카나 계산기</h2><a class="lbl" href="arcana/index.html" target="_blank" rel="noopener" style="margin-left:auto">새 창으로 열기</a></div>
+    <p class="lbl" style="margin:2px 0 10px">계산 내용은 이 기기(브라우저)에만 저장되며 다른 사람에게 보이지 않습니다. 기기를 바꿀 때는 계산기 안의 설정 내보내기·가져오기를 쓰세요.</p>
+    <iframe id="arcana-frame" title="아르카나 계산기" data-src="arcana/index.html"></iframe></div>
+  <div class="pg" id="pg-jobs" hidden><div class="pg-title"><h2>직업별 세팅</h2><p class="lbl" style="margin:2px 0 0">로그인 없이 누구나 볼 수 있습니다. 댓글은 아이디를 적으면 쓸 수 있습니다.</p></div>
+    <div id="jb-tabs" class="jb-tabs" role="group" aria-label="직업 선택"></div>
+    <section class="jb-board" id="jb-board">
+      <h3 id="jb-head" class="jb-head"></h3>
+      <div id="jb-content"></div>
+      <div class="jb-cmt">
+        <h4>댓글 <span id="jb-count" class="lbl"></span></h4>
+        <div class="mform">
+          <div class="mrow"><input type="text" id="jb-id" maxlength="20" placeholder="아이디" autocomplete="off" aria-label="아이디"><span class="lbl">아이디를 적으면 댓글을 쓸 수 있습니다.</span></div>
+          <textarea id="jb-in" maxlength="200" placeholder="댓글을 입력하세요 (200자 이내)"></textarea>
+          <div class="mrow"><button type="button" id="jb-save" style="font-weight:600">댓글 남기기</button><span class="lbl" id="jb-cnt">0/200</span><span id="jb-msg" class="lbl"></span></div>
+        </div>
+        <div id="jb-list"></div>
+      </div>
+    </section></div>
+</div>
 </div>
 
 <script id="install-script">
@@ -964,6 +1056,10 @@ function demoAdapter(){
   const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name))}));
   const nMem=t=>{persist();(memSubs.get(t)||new Set()).forEach(cb=>cb(memList(t),{fromCache:false}))};
   const sub=(map,key,cb,init)=>{if(!map.has(key))map.set(key,new Set());map.get(key).add(cb);setTimeout(()=>cb(init()),0);return()=>map.get(key).delete(cb)};
+  const JCK='regi_demo_jobs_v1',jcm={},jcSubs=new Map();
+  try{Object.assign(jcm,JSON.parse(localStorage.getItem(JCK)||'{}')||{})}catch(e){}
+  const jcList=j=>(jcm[j]||[]).map(x=>({...x}));
+  const jcNote=j=>{try{localStorage.setItem(JCK,JSON.stringify(jcm))}catch(e){}(jcSubs.get(j)||new Set()).forEach(cb=>cb(jcList(j)))};
   return {
     label:'데모 모드',
     subscribeTabs(cb){tabSubs.add(cb);setTimeout(()=>cb(tabList(),{fromCache:false}),0);return()=>tabSubs.delete(cb)},
@@ -982,6 +1078,10 @@ function demoAdapter(){
     async saveMemo(t,name,text){memo[t].set(name,{text,t:Date.now()});nMemo(t)},
     async deleteMemo(t,name){memo[t].delete(name);nMemo(t)},
     async getMemo(t,name){const m=memo[t]&&memo[t].get(name);return m?{text:m.text}:null},
+    subscribeJobComments:(j,cb)=>sub(jcSubs,j,cb,()=>jcList(j)),
+    async saveJobComment(j,c){(jcm[j]||(jcm[j]=[])).push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,text:c.text,owner:c.owner||'',t:Date.now(),u:Date.now()});jcNote(j)},
+    async updateJobComment(j,cid,text){const x=(jcm[j]||[]).find(c=>c.id===cid);if(x){x.text=text;x.u=Date.now()}jcNote(j)},
+    async deleteJobComment(j,cid){jcm[j]=(jcm[j]||[]).filter(c=>c.id!==cid);jcNote(j)},
     async saveProfile(name,job,owner){prof.set(name,{job,owner});nProf()},
     async deleteProfile(name){prof.delete(name);nProf()},
     async saveSettings(json){settingsJson=json;persist();setSubs.forEach(cb=>cb(settingsJson))},
@@ -1040,6 +1140,16 @@ async function firebaseAdapter(onErr){
     async getEntry(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'entries',id(name)));return s.exists()?s.data().slots:null},
     saveMemo:(t,name,text)=>F.setDoc(F.doc(db,'tabs',t,'memos',id(name)),{name,text,updatedAt:F.serverTimestamp()}),
     deleteMemo:(t,name)=>F.deleteDoc(F.doc(db,'tabs',t,'memos',id(name))),
+    subscribeJobComments(j,cb){
+      return F.onSnapshot(F.collection(db,'jobs',j,'comments'),snap=>cb(snap.docs.map(d=>{
+        const x=d.data({serverTimestamps:'estimate'});
+        const ms=v=>v&&v.toMillis?v.toMillis():Date.now();
+        return {id:d.id,name:x.name,text:x.text,owner:x.owner||'',t:ms(x.createdAt),u:ms(x.updatedAt)};
+      })),onErr);
+    },
+    saveJobComment:(j,c)=>F.setDoc(F.doc(db,'jobs',j,'comments','c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),{name:c.name,text:c.text,owner:String(c.owner||''),createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()}),
+    updateJobComment:(j,cid,text)=>F.updateDoc(F.doc(db,'jobs',j,'comments',cid),{text,updatedAt:F.serverTimestamp()}),
+    deleteJobComment:(j,cid)=>F.deleteDoc(F.doc(db,'jobs',j,'comments',cid)),
     async getMemo(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'memos',id(name)));return s.exists()?{text:s.data().text}:null},
     saveProfile:(name,job,owner)=>F.setDoc(F.doc(db,'profiles',id(name)),{name,job,owner:String(owner||''),updatedAt:F.serverTimestamp()}),
     deleteProfile:name=>F.deleteDoc(F.doc(db,'profiles',id(name))),
@@ -1121,12 +1231,12 @@ const bump=()=>{dataVer++;recCache=null};
 const jobOf=n=>{const p=profiles.get(n);return p?p.job:null};
 const dn=n=>{const j=jobOf(n);return j?`${n}(${jshort(j)})`:n};
 /* ---------- 본부 투표: 사람(같은 기기의 캐릭터 묶음)과 본캐 ---------- */
-const hqNPOf=t=>t&&t.kind==='hq'&&(t.hp===4||t.hp===5)?t.hp:3;
+const hqNPOf=t=>t&&t.kind==='hq'&&(t.hp===2||t.hp===4||t.hp===5)?t.hp:3;
 const hqNP=()=>hqNPOf(curTab());
 let mainSet=new Set(),offSet=new Set(),peopleCache=null;
-/* 본부 투표: 한 사람이 등록할 수 있는 캐릭터는 5개, 활성화(편성에 쓰는) 캐릭터는 모드별 3개(본1·부2)·4개(본1·부3)·5개(본1·부4) */
+/* 본부 투표: 한 사람이 등록할 수 있는 캐릭터는 5개, 활성화(편성에 쓰는) 캐릭터는 모드별 2개(본1·부1)·3개(본1·부2)·4개(본1·부3)·5개(본1·부4) */
 const HQ_REG=5;
-const hqModeName=np=>np===5?'본1·부4':np===4?'본1·부3':'본1·부2';
+const hqModeName=np=>np===5?'본1·부4':np===4?'본1·부3':np===2?'본1·부1':'본1·부2';
 const maxChars=()=>isHq()?HQ_REG:MAXC;
 function people(){
   if(peopleCache&&peopleCache.ver===dataVer)return peopleCache.list;
@@ -1336,7 +1446,7 @@ function cellState(ab,i){let k=0;ab.forEach(b=>{if(b&&b[i])k++});return !k?0:k==
 const hasDay=(b,d)=>{if(!b)return false;for(let s=VIS0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
 function rerender(){
   if(view==='chk'){renderChk();return}
-  if(view==='hq'||view==='hqm'){renderHq();return}
+  if(view==='hq'){renderHq();return}
   if(view==='party'){renderParty();if(admin){if(!$('pv-leaders').contains(document.activeElement))renderPartyLeaders();fillTimeOpts()}}
   else refresh();
 }
@@ -1344,7 +1454,7 @@ function rerender(){
 function refresh(){
   if(view==='chk'){renderChk();return}
   if(view==='party'){renderParty();return}
-  if(view==='hq'||view==='hqm'){renderHq();return}
+  if(view==='hq'){renderHq();return}
   const A=agg();
   const names=actives(),ab=names.map(n=>ents.get(n)||null);
   const vote=!isForce();
@@ -1416,7 +1526,7 @@ function renderDayList(A,rdays){
 }
 function renderNov(){
   const w=$('nov');if(!w)return;
-  if(view==='party'||view==='hq'||view==='hqm'||!membersLoaded){w.hidden=true;return}
+  if(view==='party'||view==='hq'||!membersLoaded){w.hidden=true;return}
   const names=isHq()?people().filter(p=>!anyVis(p.b)).map(p=>p.main):[...members].filter(n=>!(ents.get(n)&&anyVis(ents.get(n)))).sort((x,y)=>x.localeCompare(y,'ko'));
   w.hidden=false;
   w.innerHTML=names.length
@@ -1556,6 +1666,7 @@ function onProfiles(list){
   profOwners=new Map(list.filter(p=>p&&p.name).map(p=>[p.name,p.owner||'']));bump();
   if(!linkedInit){const mo=new Set([OWNER]);Object.values(tabChars).forEach(a=>(a||[]).forEach(n=>{const q=profiles.get(n);if(q&&q.owner&&!q.owner.startsWith('sp_'))mo.add(q.owner)}));LINKED=mo;saveLinked();linkedInit=true}
   renderChars();renderJobFix();renderMemos();renderMgr();rerender();renderQuick();
+  if(typeof hhRender==='function')hhRender(false);
   unifyOwners().then(()=>{const d=dropForeign(),sy=syncSiblings();if(d||sy)afterSiblings()}).catch(()=>{});
 }
 function parseRules(json){
@@ -1585,7 +1696,7 @@ function onSettings(json){
   if(view==='party'){if(!$('pv-rules').contains(document.activeElement))buildRulesGrid();renderParty()}
   else if(view==='all')refresh();
 }
-function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,hqm:null,chk:null}}
+function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,chk:null}}
 function parsePlan(json){
   if(!json)return null;
   try{
@@ -1601,14 +1712,9 @@ function parsePlan(json){
     }
     if(Array.isArray(o.lay)&&o.lay.length===2&&o.lay.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string')))p.lay=o.lay.map(a=>a.slice());
     if(Array.isArray(o.hqo))p.hqo=[Number.isInteger(o.hqo[0])&&o.hqo[0]>=0&&o.hqo[0]<7?o.hqo[0]:null,Number.isInteger(o.hqo[1])&&o.hqo[1]>=0&&o.hqo[1]<=48?o.hqo[1]:null];
-    const g10=g=>Array.isArray(g)&&(g.length>=3&&g.length<=5)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
+    const g10=g=>Array.isArray(g)&&(g.length>=2&&g.length<=5)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
     const hh=o.hq;
     if(hh&&g10(hh.g)&&Number.isInteger(hh.d)&&Number.isInteger(hh.s))p.hq={d:hh.d,s:hh.s,seed:Number.isInteger(hh.seed)?hh.seed:0,g:hh.g.map(a=>a.slice()),b:Array.isArray(hh.b)?hh.b.filter(x=>typeof x==='string'):[]};
-    const hm=o.hqm;
-    if(hm&&typeof hm==='object'){
-      const r=hm.res;
-      p.hqm={in:normRows(hm.in),res:r&&g10(r.g)?{rows:normRows(r.rows),seed:Number.isInteger(r.seed)?r.seed:0,g:r.g.map(a=>a.slice())}:null};
-    }
     const ck=o.chk;
     if(ck&&typeof ck==='object')p.chk={on:!!ck.on,r:normChk(ck.r)};
     p.rj=typeof o.rj==='string'?o.rj:'';
@@ -1631,7 +1737,7 @@ function onPlan(json){
 /* 일반투표 탭에서는 '포스 편성' 보기를 숨기고, 그 화면에 있었다면 내 체크로 돌린다 */
 function syncKind(){
   const k=kindOf(curTab()),c=k==='hq'&&chkOn();
-  const show={party:k==='force',hq:k==='hq'&&!c,hqm:k==='hq'&&!c,chk:c};
+  const show={party:k==='force',hq:k==='hq'&&!c,chk:c};
   Object.keys(show).forEach(v=>{const b=$('vseg').querySelector('[data-v="'+v+'"]');if(b)b.hidden=!show[v]});
   if(show[view]===false)setView(c?'chk':'me');
 }
@@ -1951,9 +2057,9 @@ bindNameHint('cn','cj','cjh');
 const obHint=bindNameHint('ob-name','ob-job','ob-hint');
 
 function setView(v){
-  if((v==='party'&&!isForce())||((v==='hq'||v==='hqm')&&!isHq())||(v==='chk'&&!chkOn()))v='me';
+  if((v==='party'&&!isForce())||(v==='hq'&&!isHq())||(v==='chk'&&!chkOn()))v='me';
   view=v;
-  const hqv=v==='hq'||v==='hqm';
+  const hqv=v==='hq';
   document.body.classList.toggle('wide',hqv);
   document.body.classList.toggle('widep',v==='party');
   [...$('vseg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -2071,7 +2177,7 @@ function hqOptions4(nc,NP){
 }
 const hqOpt4Memo=new Map();
 const hqOptions4c=(nc,NP)=>{NP=NP||4;const key=NP+','+nc;let v=hqOpt4Memo.get(key);if(!v){v=hqOptions4(nc,NP);hqOpt4Memo.set(key,v)}return v};
-const hqNPn=NP=>NP===5?5:NP===4?4:3;
+const hqNPn=NP=>NP===5?5:NP===4?4:NP===2?2:3;
 /* 포스의 본캐 서폿 목록(치유=0, 호법=1, 오름차순). 비교할 때 없는 칸은 2(서폿 없음)로 본다 */
 const hqKeyCmp=(a,b)=>{const n=Math.max(a.length,b.length,1);for(let i=0;i<n;i++){const x=i<a.length?a[i]:2,y=i<b.length?b[i]:2;if(x!==y)return x-y}return 0};
 const hqSupKey=list=>{let h=0,b=0;list.forEach(o=>{if(o.main){if(o.job==='치유성')h++;else if(o.job==='호법성')b++}});const v=[];for(let i=0;i<h;i++)v.push(0);for(let i=0;i<b;i++)v.push(1);return v};
@@ -2086,7 +2192,7 @@ function hqSupTarget(P,NP){
   hqTgtCache.set(P,{NP,T});return T;
 }
 function hqEval(P,assign,withParts,NP){
-  NP=hqNPn(NP);const m4=NP>=4;
+  NP=hqNPn(NP);const m4=NP!==3;
   const pos=[];for(let k=0;k<NP;k++)pos.push([]);
   P.forEach((pp,p)=>{const a=assign[p];for(let k=0;k<NP;k++){const c=a[k];if(c>=0)pos[k].push({p,c,job:pp.chars[c].job,main:(pp.chars[c].main===undefined?c===0:!!pp.chars[c].main)?1:0})}});
   let sc=0;const parts=[],mc=new Array(NP).fill(0),sz=new Array(NP).fill(0);
@@ -2134,7 +2240,7 @@ function hqSolve(P,seed,NP){
   NP=hqNPn(NP);
   const rng=mulberry(hashStr('hq|'+(seed||0)));
   const n=P.length;
-  const opts=P.map(pp=>NP>=4?hqOptions4c(Math.min(NP,pp.chars.length),NP):hqOptions(Math.min(3,pp.chars.length)));
+  const opts=P.map(pp=>NP!==3?hqOptions4c(Math.min(NP,pp.chars.length),NP):hqOptions(Math.min(3,pp.chars.length)));
   const ok=P.map((_,p)=>opts[p].length>0);
   const none=()=>new Array(NP).fill(-1);
   const RESTARTS=NP===5?HQ_RS5:NP===4?HQ_RS4:24;
@@ -2155,7 +2261,7 @@ function hqSolve(P,seed,NP){
     }
     if(!best||cur<best.sc-1e-9)best={sc:cur,as:as.map(a=>a.slice())};
   }
-  if(NP>=4)best.as=hqOrderPosses(P,best.as,NP);
+  if(NP!==3)best.as=hqOrderPosses(P,best.as,NP);
   const ev=hqEval(P,best.as,true,NP);
   const key=o=>[hqRank(o.job),o.main?0:1,o.p];
   const cmp=(x,y)=>{const a=key(x),b=key(y);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
@@ -2168,8 +2274,8 @@ const HQ_RS5=24;
 /* ---------- 본부 투표: 포스편성(본부) / 포스편성(직접구성) ---------- */
 const HQ_P=10;
 let hqMsg={t:'',k:''},hqCopyMsg='',pendHqClear=null,hqTimer=null,selHq=null,pendHq=false;
-const hqG=()=>view==='hqm'?(plan&&plan.hqm&&plan.hqm.res?plan.hqm.res.g:null):(plan&&plan.hq?plan.hq.g:null);
-const hqCanEdit=()=>admin&&(view==='hq'||view==='hqm')&&!!hqG();
+const hqG=()=>plan&&plan.hq?plan.hq.g:null;
+const hqCanEdit=()=>admin&&view==='hq'&&!!hqG();
 function hqSay(t,k){hqMsg={t,k:k||''};clearTimeout(hqTimer);if(t)hqTimer=setTimeout(()=>{hqMsg={t:'',k:''};renderHq()},5000);renderHq()}
 const hqWhenText=w=>`${D[w.d]}요일 ${lab(w.s)}`;
 /* 편성할 요일·시간: 관리자가 지정한 값을 따르고, '자동'이면 가능한 사람이 가장 많은 시간 */
@@ -2236,18 +2342,6 @@ function hqmPeople(rows,np){
   });
   return out;
 }
-function hqmCompose(){
-  const pl=ensurePlan();
-  const rows=normRows(pl.hqm?pl.hqm.in:null);
-  const NP=hqNP();
-  const P=hqmPeople(rows,NP);
-  if(!P.length){hqSay('입력된 캐릭터가 없습니다. 닉네임을 쓰거나 직업을 고르세요.','err');return}
-  const seed=pl.hqm&&pl.hqm.res?pl.hqm.res.seed+1:1;
-  const res=hqSolve(P.map(p=>({chars:p.chars.map((c,i)=>({job:c.job,main:i===0}))})),seed,NP);
-  pl.hqm={in:rows,res:{rows:rows.map(r=>r.slice()),seed,g:res.posses.map(ps=>hqCells(ps,o=>P[o.p].chars[o.c].id))}};
-  bump();savePlanSoon();pendHqClear=null;selHq=null;
-  hqSay(`${P.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
-}
 /* 화면용 셀 설명: {id,label,job,main,mine,title,pk,off} */
 function hqDescName(n,h){
   const p=personOf(n);
@@ -2259,7 +2353,7 @@ function hqDescMap(rows){
   hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,name:c.nick,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
   return m;
 }
-const hqDescOf=id=>{if(view==='hqm'){const r=plan&&plan.hqm&&plan.hqm.res;return r?hqDescMap(r.rows).get(id):null}return hqDescName(id,plan&&plan.hq)};
+const hqDescOf=id=>hqDescName(id,plan&&plan.hq);
 const JM={검성:'jm-sw',수호성:'jm-sh',살성:'jm-dg',궁성:'jm-bw',마도성:'jm-st',정령성:'jm-sp',호법성:'jm-tl',치유성:'jm-hl',권성:'jm-fs'};
 /* 직업 아이콘 이미지: jobicons/검성.png 처럼 직업명.png 파일이 있으면 그 이미지를, 없으면 기본 마크를 씁니다 */
 const JICON=new Set();
@@ -2270,7 +2364,7 @@ const jmHTML=j=>JICON.has(j)
   let t=null;
   JOBS.forEach(j=>{
     const im=new Image();
-    im.onload=()=>{JICON.add(j);clearTimeout(t);t=setTimeout(()=>{try{renderHq(false)}catch(_){}},80)};
+    im.onload=()=>{JICON.add(j);clearTimeout(t);t=setTimeout(()=>{try{renderHq(false)}catch(_){}try{if(page==='jobs')jbRender()}catch(_){}},80)};
     im.src='jobicons/'+encodeURIComponent(j)+'.png';
   });
 })();
@@ -2301,7 +2395,7 @@ function hqChecks(ds,m4){
   return out.join('');
 }
 function hqCardsHTML(g,desc,ed){
-  const m4=g.length>=4;
+  const m4=g.length!==3;
   return '<div class="hqcards n'+g.length+'">'+g.map((cells,k)=>{
     const ds=cells.map(c=>c?desc(c):null);
     const n=ds.filter(Boolean).length,mn=ds.filter(d=>d&&d.main).length;
@@ -2324,14 +2418,8 @@ const jpHTML=d=>{
   return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''}>${jmHTML(ok?d.job:'')}<span>${esc(d.name||d.label)}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
 };
 function hqText(){
-  let title,g,desc;
-  if(view==='hqm'){
-    const r=plan&&plan.hqm&&plan.hqm.res;if(!r)return '';
-    title='직접구성';g=r.g;const m=hqDescMap(r.rows);desc=id=>m.get(id)||{label:id};
-  }else{
-    const h=plan&&plan.hq;if(!h)return '';
-    title=`본부 ${D[h.d]}요일 ${lab(h.s)}`;g=h.g;desc=hqDescName;
-  }
+  const h=plan&&plan.hq;if(!h)return '';
+  const title=`본부 ${D[h.d]}요일 ${lab(h.s)}`,g=h.g,desc=hqDescName;
   const out=[title];
   g.forEach((cells,k)=>{
     const ds=cells.map(c=>c?desc(c).label:'');
@@ -2359,7 +2447,7 @@ function hqAdminHTML(){
   const has=!!(plan&&plan.hq);
   const btns='<button id="hq-go" data-hq="go">포스 편성</button>'+(has?(pendHqClear==='hq'?'<span class="askt">편성을 지울까요?</span><button class="danger" data-hq="clear-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="clear">편성 지우기</button>'):'');
   const np=hqNP();
-  return `<div class="pv-sec"><h3>시간 지정 <span>${np>=4?hqModeName(np)+' 모드('+np+'포스) · 본캐 서폿은 1포스부터 치유→호법 순 · ':''}자동은 가능한 사람이 가장 많은 요일·시간입니다 · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label><label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label></div></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>시간 지정 <span>${np!==3?hqModeName(np)+' 모드('+np+'포스) · 본캐 서폿은 1포스부터 치유→호법 순 · ':''}자동은 가능한 사람이 가장 많은 요일·시간입니다 · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label><label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label></div></div><div class="pbar">${btns}</div>`;
 }
 function hqOutHTML(){
   const h=plan&&plan.hq,ed=hqCanEdit()&&view==='hq';
@@ -2401,57 +2489,14 @@ function hqOutHTML(){
     :`<span class="wchip off">${esc(dn(p.main))}</span>`).join('')+'</div>';
   return hqMsgHTML()+top+hqCopyBar(!!h)+(ed?HQ_HINT:'')+body;
 }
-/* ---- 직접구성 화면 ---- */
-function hqmInputHTML(){
-  if(!admin)return '';
-  const rows=normRows(plan&&plan.hqm?plan.hqm.in:null);
-  const names=[...members].sort((x,y)=>x.localeCompare(y,'ko'));
-  const dl='<datalist id="hq-dl">'+names.map(n=>`<option value="${esc(n)}">`).join('')+'</datalist>';
-  const NC=hqNP();
-  const nm=['본캐','부캐1','부캐2','부캐3','부캐4'];
-  const cellH=(v,ri,ci)=>{
-    const s=hqmSplit(v),pr=s.nick?profiles.get(s.nick):null;
-    const opts=`<option value="">${pr?esc(pr.job)+'(등록)':'직업'}</option>`+JOBS.map(j=>`<option value="${j}"${s.job===j?' selected':''}>${j}</option>`).join('');
-    return `<td><div class="hqc"><input class="hqin" data-r="${ri}" data-c="${ci}" list="hq-dl" maxlength="20" autocomplete="off" placeholder="${ri+1}번-캐릭터${ci+1}" aria-label="${ri+1}번 ${nm[ci]} 닉네임" value="${esc(s.nick)}"><select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select></div></td>`;
-  };
-  const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
-  const has=!!(plan&&plan.hqm&&plan.hqm.res);
-  const btns='<button id="hq-go" data-hq="mgo">포스 편성</button>'+(has?(pendHqClear==='hqm'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hq="mclear-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="mclear">결과 지우기</button>'):'')+(pendHqClear==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hq="mrows-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="mrows">입력 지우기</button>');
-  return `<div class="pv-sec"><h3>직접 구성 <span>사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요 · 첫 칸이 본캐 · 닉네임을 비우고 직업만 고르면 '1번-캐릭터1'처럼 이름이 자동으로 붙습니다 · 둘 다 비우면 캐릭터가 없는 것으로 봅니다</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div>${dl}<p class="hintline" style="margin:8px 0 0">입력은 자동 저장되고 모든 기기에서 같이 보입니다. 캐릭터가 ${NC}개보다 적은 사람은 그만큼 포스를 쉬고 최대한 채웁니다.</p></div><div class="pbar">${btns}</div>`;
-}
-function hqmOutHTML(){
-  const m=plan&&plan.hqm,r=m&&m.res;
-  let top='';
-  if(!r){
-    return hqMsgHTML()+(admin?'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p>':'<div class="pcard"><p class="cand" style="margin:0">아직 직접 구성한 편성이 없습니다. 관리자가 편성하면 이곳에 결과가 표시됩니다.</p></div>');
-  }
-  const ed=hqCanEdit()&&view==='hqm';
-  const P=hqmPeople(r.rows);
-  if(admin&&r.g.length!==hqNP())top+='<div class="warnline">본부 모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+hqNP()+'개 포스로 편성됩니다.</div>';
-  if(admin&&JSON.stringify(normRows(m.in))!==JSON.stringify(r.rows))top+='<div class="warnline">입력이 편성한 뒤에 바뀌었습니다. "포스 편성"을 다시 누르면 반영됩니다. (직접 옮긴 배치는 다시 편성하면 새로 계산됩니다)</div>';
-  const map=hqDescMap(r.rows);
-  const desc=id=>map.get(id)||{id,label:id,job:'',main:false,pk:id};
-  let body=hqCardsHTML(r.g,desc,ed);
-  const at=(p,k)=>{const c=p.chars.find(c=>r.g[k].includes(c.id));return c?map.get(c.id):null};
-  body+='<div class="pv-sec"><h3>포스 구성</h3><div class="hqtw"><table class="hqt hqe hqe-n"><thead><tr><th>순서</th>'+r.g.map((_,k)=>`<th>${k+1}포스<button type="button" class="hqcp" data-hq="cpk" data-k="${k}">복사하기</button></th>`).join('')+'</tr></thead><tbody>'+
-    P.map(p=>`<tr><td>${p.row+1}번</td>${r.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
-  if(ed){
-    const inG=new Set(r.g.flat().filter(Boolean));
-    const out=P.flatMap(p=>p.chars.filter(c=>!inG.has(c.id)));
-    body+=`<div class="wait hqwait"><b>제외된 캐릭터 ${out.length}개</b>${out.length?'<br>':' <span class="wsub">(없음)</span>'}`+out.map(c=>hqChipHTML(c.id,map.get(c.id),true,'w',false)).join('')+'</div>';
-  }
-  const unk=P.flatMap(p=>p.chars).filter(c=>c.unknown).map(c=>c.token);
-  if(unk.length)top+=`<div class="warnline">직업을 알 수 없는 입력: ${esc(unk.join(', '))} · 옆 직업 칸에서 직업을 골라 주세요(직업 없는 캐릭터는 딜러 자리로 편성됩니다).</div>`;
-  return hqMsgHTML()+top+hqCopyBar(true)+(ed?HQ_HINT:'')+body;
-}
 function renderHq(force){
-  if(view!=='hq'&&view!=='hqm')return;
+  if(view!=='hq')return;
   if(dg&&dg.cfg===hqDragCfg&&Date.now()-dg.t0<20000){pendHq=true;return}
   const inEl=$('hqv-in');
   const ae=document.activeElement;
   const busy=inEl.contains(ae)&&/INPUT|SELECT/.test(ae.tagName);
-  if(force||!busy)inEl.innerHTML=view==='hq'?hqAdminHTML():hqmInputHTML();
-  $('hqv-out').innerHTML=view==='hq'?hqOutHTML():hqmOutHTML();
+  if(force||!busy)inEl.innerHTML=hqAdminHTML();
+  $('hqv-out').innerHTML=hqOutHTML();
 }
 $('hqview').addEventListener('change',e=>{
   if(!admin)return;
@@ -2461,23 +2506,6 @@ $('hqview').addEventListener('change',e=>{
     pl.hqo[e.target.id==='hq-d'?0:1]=v===''?null:+v;
     bump();savePlanSoon();renderHq(true);
   }
-});
-$('hqview').addEventListener('input',e=>{
-  const t=e.target;
-  if(!admin||!t.classList||!(t.classList.contains('hqin')||t.classList.contains('hqjob')))return;
-  const r=+t.dataset.r,c=+t.dataset.c;
-  const q=k=>$('hqv-in').querySelector(`.${k}[data-r="${r}"][data-c="${c}"]`);
-  const ni=q('hqin'),js=q('hqjob');
-  if(!ni)return;
-  if(ni.value.includes('/'))ni.value=ni.value.replace(/\//g,'');
-  const nick=ni.value.trim().slice(0,20);
-  if(js){const pr=profiles.get(nick);js.options[0].textContent=pr?pr.job+'(등록)':'직업'}
-  const pl=ensurePlan();
-  const rows=normRows(pl.hqm?pl.hqm.in:null);
-  rows[r][c]=hqmJoin(nick,js?js.value:'');
-  pl.hqm=Object.assign(pl.hqm||{},{in:rows});if(!pl.hqm.res)pl.hqm.res=null;
-  savePlanSoon();
-  $('hqv-out').innerHTML=hqmOutHTML();
 });
 /* 선택(클릭)한 사람의 현재 위치로 이동 출발점을 만든다 */
 function hqSrcOf(name){
@@ -2571,14 +2599,9 @@ $('hqview').addEventListener('click',e=>{
   if(!admin)return;
   const pl=ensurePlan();
   if(a==='go'){hqCompose();return}
-  if(a==='mgo'){hqmCompose();return}
   if(a==='clear'){pendHqClear='hq';renderHq(true);return}
-  if(a==='mclear'){pendHqClear='hqm';renderHq(true);return}
-  if(a==='mrows'){pendHqClear='rows';renderHq(true);return}
   if(a==='clear-no'){pendHqClear=null;renderHq(true);return}
   if(a==='clear-yes'){pl.hq=null;pendHqClear=null;bump();savePlanSoon();renderHq(true);return}
-  if(a==='mclear-yes'){if(pl.hqm)pl.hqm.res=null;pendHqClear=null;bump();savePlanSoon();renderHq(true);return}
-  if(a==='mrows-yes'){pl.hqm=Object.assign(pl.hqm||{},{in:normRows(null)});if(!pl.hqm.res)pl.hqm.res=null;pendHqClear=null;bump();savePlanSoon();renderHq(true);return}
 });
 
 /* ---------- 포스 편성 화면 ---------- */
@@ -3160,6 +3183,7 @@ function endDrag(e,cancel){
   }
   if(pendParty){pendParty=false;renderParty()}
   if(pendHq){pendHq=false;renderHq()}
+  if(pendHH){pendHH=false;hhRender()}
 }
 bindDrag($('partyview'),{
   canEdit:()=>canEdit(),
@@ -3225,7 +3249,7 @@ function renderAdmin(){
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
-  if(kindOf(t)==='hq'){const np=hqNPOf(t),co=chkOn();h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${co?'on':''}" data-act="hpc" aria-pressed="${co}">인원체크</button><button class="${!co&&np===3?'on':''}" data-act="hp3" aria-pressed="${!co&&np===3}">본1·부2</button><button class="${!co&&np===4?'on':''}" data-act="hp4" aria-pressed="${!co&&np===4}">본1·부3</button><button class="${!co&&np===5?'on':''}" data-act="hp5" aria-pressed="${!co&&np===5}">본1·부4</button></div></div>`}
+  if(kindOf(t)==='hq'){const np=hqNPOf(t),co=chkOn();h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${co?'on':''}" data-act="hpc" aria-pressed="${co}">인원체크</button><button class="${!co&&np===2?'on':''}" data-act="hp2" aria-pressed="${!co&&np===2}">본1·부1</button><button class="${!co&&np===3?'on':''}" data-act="hp3" aria-pressed="${!co&&np===3}">본1·부2</button><button class="${!co&&np===4?'on':''}" data-act="hp4" aria-pressed="${!co&&np===4}">본1·부3</button><button class="${!co&&np===5?'on':''}" data-act="hp5" aria-pressed="${!co&&np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(10)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00입니다. 더 이른 시간을 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
   if(pendReset==='tab')h+=`<span>"${esc(t.title)}" 탭의 모든 투표, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
@@ -3292,9 +3316,9 @@ $('adm').addEventListener('click',async e=>{
       done('인원체크 화면으로 바꿨습니다. 입력한 내용은 다른 모드로 바꿔도 남아 있습니다.');
       return;
     }
-    if(act==='hp3'||act==='hp4'||act==='hp5'){
+    if(act==='hp2'||act==='hp3'||act==='hp4'||act==='hp5'){
       if(kindOf(t)!=='hq')return;
-      const hp=act==='hp5'?5:act==='hp4'?4:3;
+      const hp=act==='hp5'?5:act==='hp4'?4:act==='hp2'?2:3;
       const co=chkOn(),same=hqNPOf(t)===hp;
       if(!co&&same)return;
       if(co){const pl=ensurePlan();pl.chk.on=false;bump();savePlanSoon();syncKind()}
@@ -3341,7 +3365,7 @@ $('adm').addEventListener('click',async e=>{
     }
   }catch(err){
     const denied=err&&(err.code==='permission-denied'||/permission/i.test(String(err.message||'')));
-    setErrMsg((act==='hp3'||act==='hp4')&&denied?'본부 모드 전환은 새 firestore.rules를 Firebase에 게시해야 합니다. 규칙을 게시한 뒤 다시 시도하세요.':act==='tadd'&&(tkVal==='vote'||tkVal==='hq')&&denied?KINDS[tkVal]+' 탭은 새 firestore.rules를 Firebase에 게시해야 추가됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
+    setErrMsg(/^hp[2-5]$/.test(act)&&denied?'본부 모드 전환은 새 firestore.rules를 Firebase에 게시해야 합니다. 규칙을 게시한 뒤 다시 시도하세요.':act==='tadd'&&(tkVal==='vote'||tkVal==='hq')&&denied?KINDS[tkVal]+' 탭은 새 firestore.rules를 Firebase에 게시해야 추가됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
   }
 });
 
@@ -3612,6 +3636,380 @@ $('ob-name').addEventListener('input',()=>{$('ob-err').textContent='';hideAsk('o
 addEventListener('online',()=>setConn('on',ad?ad.label:''));
 addEventListener('offline',()=>setConn('err','오프라인'));
 
+/* ---------- 메뉴(페이지) 전환: 주소의 #vote · #hqh · #arcana · #jobs 로 구분 ---------- */
+const PAGES=['vote','hqh','arcana','jobs'];
+let page='vote';
+const PAGE_HOOKS={},PAGE_LEAVE={};
+const pageFromHash=()=>{const h=(location.hash||'').replace(/^#\/?/,'');return PAGES.includes(h)?h:'vote'};
+function showPage(p){
+  if(!PAGES.includes(p))p='vote';
+  const changed=p!==page,prev=page;
+  if(changed&&PAGE_LEAVE[prev])PAGE_LEAVE[prev]();
+  page=p;
+  PAGES.forEach(x=>{const el=$('pg-'+x);if(el)el.hidden=x!==p});
+  document.body.dataset.pg=p;
+  document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.pg===p;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(changed){selHq=null;try{window.scrollTo(0,0)}catch(e){}}
+  const hook=PAGE_HOOKS[p];if(hook)hook(changed);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.nav button[data-pg]');if(!b)return;
+  const p=b.dataset.pg;if(p===page)return;
+  location.hash='#'+p;
+});
+addEventListener('hashchange',()=>showPage(pageFromHash()));
+/*@@PAGE_CODE@@*/
+/* ---------- 아르카나 계산기: arcana/index.html 을 이 페이지 안에 표시(별도 페이지라 앱과 스타일·변수가 섞이지 않음) ---------- */
+const arcFrame=$('arcana-frame');
+function arcFit(){
+  try{
+    const d=arcFrame.contentDocument;if(!d||!d.body)return;
+    const h=Math.ceil(d.body.getBoundingClientRect().height);
+    if(h>200)arcFrame.style.height=h+'px';
+  }catch(e){}
+}
+arcFrame.addEventListener('load',()=>{
+  try{
+    const d=arcFrame.contentDocument,w=arcFrame.contentWindow;
+    const st=d.createElement('style');st.textContent='body{min-height:0!important}';d.head.appendChild(st);
+    if(w.ResizeObserver)new w.ResizeObserver(arcFit).observe(d.body);
+    arcFit();
+  }catch(e){}
+});
+PAGE_HOOKS.arcana=()=>{if(!arcFrame.getAttribute('src'))arcFrame.setAttribute('src',arcFrame.dataset.src)};
+
+/* ---------- 본부 포스편성 도우미 (이 기기에만 저장 · 인원체크 + 본1·부1~4 직접편성) ---------- */
+const HH_KEY='regi_hqh_v1';
+function hhLoad(){
+  const h={m:3,in:normRows(null),res:null,chk:normChk(null)};
+  let o=null;try{o=JSON.parse(ls.get(HH_KEY,'null'))}catch(e){}
+  if(o&&typeof o==='object'){
+    if(o.m==='chk'||[2,3,4,5].includes(o.m))h.m=o.m;
+    h.in=normRows(o.in);h.chk=normChk(o.chk);
+    const r=o.res;
+    if(r&&Array.isArray(r.g)&&r.g.length>=2&&r.g.length<=5&&r.g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string')))
+      h.res={rows:normRows(r.rows),seed:Number.isInteger(r.seed)?r.seed:0,g:r.g.map(a=>a.slice())};
+  }
+  return h;
+}
+let HH=hhLoad();
+let hhMsgO={t:'',k:''},hhTimer=null,pendHH=false,hhPend=null;
+const hhSave=()=>ls.set(HH_KEY,JSON.stringify(HH));
+const hhNP=()=>[2,3,4,5].includes(HH.m)?HH.m:3;
+function hhSay(t,k){hhMsgO={t,k:k||''};clearTimeout(hhTimer);if(t)hhTimer=setTimeout(()=>{hhMsgO={t:'',k:''};hhRender()},5000);hhRender()}
+const hhMsgHTML=()=>hhMsgO.t?`<p class="pmsg${hhMsgO.k==='err'?' err':''}" style="margin:0 0 8px">${esc(hhMsgO.t)}</p>`:'';
+function hhCompose(){
+  const rows=normRows(HH.in),NP=hhNP();
+  const P=hqmPeople(rows,NP);
+  if(!P.length){hhSay('입력된 캐릭터가 없습니다. 닉네임을 쓰거나 직업을 고르세요.','err');return}
+  const seed=HH.res?HH.res.seed+1:1;
+  const res=hqSolve(P.map(p=>({chars:p.chars.map((c,i)=>({job:c.job,main:i===0}))})),seed,NP);
+  HH.res={rows:rows.map(r=>r.slice()),seed,g:res.posses.map(ps=>hqCells(ps,o=>P[o.p].chars[o.c].id))};
+  hhSave();hhPend=null;selHq=null;
+  hhSay(`${P.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
+}
+function hhInputHTML(){
+  const rows=normRows(HH.in);
+  const names=[...profiles.keys()].sort((x,y)=>x.localeCompare(y,'ko'));
+  const dl='<datalist id="hh-dl">'+names.map(n=>`<option value="${esc(n)}">`).join('')+'</datalist>';
+  const NC=hhNP();
+  const nm=['본캐','부캐1','부캐2','부캐3','부캐4'];
+  const cellH=(v,ri,ci)=>{
+    const s=hqmSplit(v),pr=s.nick?profiles.get(s.nick):null;
+    const opts=`<option value="">${pr?esc(pr.job)+'(등록)':'직업'}</option>`+JOBS.map(j=>`<option value="${j}"${s.job===j?' selected':''}>${j}</option>`).join('');
+    return `<td><div class="hqc"><input class="hqin" data-r="${ri}" data-c="${ci}" list="hh-dl" maxlength="20" autocomplete="off" placeholder="${ri+1}번-캐릭터${ci+1}" aria-label="${ri+1}번 ${nm[ci]} 닉네임" value="${esc(s.nick)}"><select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select></div></td>`;
+  };
+  const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
+  const has=!!HH.res;
+  const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(has?(hhPend==='res'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hh="mclear-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mclear">결과 지우기</button>'):'')+(hhPend==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hh="mrows-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mrows">입력 지우기</button>');
+  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요 · 첫 칸이 본캐 · 닉네임을 비우고 직업만 고르면 '1번-캐릭터1'처럼 이름이 자동으로 붙습니다 · 둘 다 비우면 캐릭터가 없는 것으로 봅니다</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div>${dl}<p class="hintline" style="margin:8px 0 0">입력은 이 기기에 자동 저장됩니다. 캐릭터가 ${NC}개보다 적은 사람은 그만큼 포스를 쉬고 최대한 채웁니다.</p></div><div class="pbar">${btns}</div>`;
+}
+function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)">복사하기</button></div>`}
+function hhOutHTML(){
+  const r=HH.res;
+  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p>';
+  let top='';
+  const P=hqmPeople(r.rows),np=hhNP();
+  if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
+  if(JSON.stringify(normRows(HH.in))!==JSON.stringify(r.rows))top+='<div class="warnline">입력이 편성한 뒤에 바뀌었습니다. "포스 편성"을 다시 누르면 반영됩니다. (직접 옮긴 배치는 다시 편성하면 새로 계산됩니다)</div>';
+  const map=hqDescMap(r.rows);
+  const desc=id=>map.get(id)||{id,label:id,job:'',main:false,pk:id};
+  let body=hqCardsHTML(r.g,desc,true);
+  const at=(p,k)=>{const c=p.chars.find(c=>r.g[k].includes(c.id));return c?map.get(c.id):null};
+  body+='<div class="pv-sec"><h3>포스 구성</h3><div class="hqtw"><table class="hqt hqe hqe-n"><thead><tr><th>순서</th>'+r.g.map((_,k)=>`<th>${k+1}포스<button type="button" class="hqcp" data-hh="cpk" data-k="${k}">복사하기</button></th>`).join('')+'</tr></thead><tbody>'+
+    P.map(p=>`<tr><td>${p.row+1}번</td>${r.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
+  const inG=new Set(r.g.flat().filter(Boolean));
+  const out=P.flatMap(p=>p.chars.filter(c=>!inG.has(c.id)));
+  body+=`<div class="wait hqwait"><b>제외된 캐릭터 ${out.length}개</b>${out.length?'<br>':' <span class="wsub">(없음)</span>'}`+out.map(c=>hqChipHTML(c.id,map.get(c.id),true,'w',false)).join('')+'</div>';
+  const unk=P.flatMap(p=>p.chars).filter(c=>c.unknown).map(c=>c.token);
+  if(unk.length)top+=`<div class="warnline">직업을 알 수 없는 입력: ${esc(unk.join(', '))} · 옆 직업 칸에서 직업을 골라 주세요(직업 없는 캐릭터는 딜러 자리로 편성됩니다).</div>`;
+  return hhMsgHTML()+top+hhCopyBar()+HQ_HINT+body;
+}
+function hhText(){
+  const r=HH.res;if(!r)return '';
+  const m=hqDescMap(r.rows);
+  const out=['직접구성'];
+  r.g.forEach((cells,k)=>{
+    const ds=cells.map(c=>c?(m.get(c)||{label:c}).label:'');
+    out.push(`${k+1}포스\n1파티: ${ds.slice(0,5).filter(Boolean).join(' ')}\n2파티: ${ds.slice(5,10).filter(Boolean).join(' ')}`);
+  });
+  return out.join('\n\n');
+}
+/* ---- 인원체크(이 기기 저장): 1파티·2파티 각 5명, 닉네임 + 직접입력 + 체크 ---- */
+function hhChkHTML(){
+  const rows=normChk(HH.chk),n=rows.filter(r=>r[2]).length,all=n===rows.length;
+  const names=[...profiles.keys()].sort((x,y)=>x.localeCompare(y,'ko'));
+  const dl='<datalist id="hh-dl">'+names.map(m=>`<option value="${esc(m)}">`).join('')+'</datalist>';
+  const part=g=>{
+    const rs=rows.slice(g*5,g*5+5),gn=rs.filter(r=>r[2]).length;
+    const body=rs.map((r,k)=>{
+      const i=g*5+k,lab=`${g+1}파티 ${k+1}번`;
+      return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td><input type="text" class="hqin cki" data-i="${i}" data-k="0" list="hh-dl" maxlength="20" autocomplete="off" placeholder="닉네임" aria-label="${lab} 닉네임" value="${esc(r[0])}"></td><td><input type="text" class="hqin cki" data-i="${i}" data-k="1" maxlength="20" autocomplete="off" placeholder="직접 입력" aria-label="${lab} 직접 입력" value="${esc(r[1])}"></td><td><button type="button" class="ckb${r[2]?' on':''}" data-ck="t" data-i="${i}" aria-pressed="${!!r[2]}" aria-label="${lab} 체크">✓</button></td></tr>`;
+    }).join('');
+    return `<div class="ckp"><div class="ckpt">${g+1}파티 <i>5명</i><em>${gn}/5</em></div><div class="hqtw"><table class="hqt ckt"><thead><tr><th>#</th><th>닉네임</th><th>직접입력</th><th>체크</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  };
+  const btn=`<button type="button" class="ckall${all?' on':''}" data-ck="all" aria-pressed="${all}"><span class="ckbox">✓</span>${all?'모두 해제':'모두 체크'}</button>`;
+  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div>${dl}<p class="hintline" style="margin:8px 0 0">입력과 체크는 이 기기에 자동 저장됩니다.</p></div>`;
+}
+function hhRender(force){
+  if(page!=='hqh')return;
+  if(dg&&dg.cfg===hhDragCfg&&Date.now()-dg.t0<20000){pendHH=true;return}
+  [...$('hh-seg').children].forEach(b=>{const on=String(HH.m)===b.dataset.hhM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const inEl=$('hh-in'),ae=document.activeElement;
+  const busy=inEl.contains(ae)&&/INPUT|SELECT/.test(ae.tagName);
+  if(HH.m==='chk'){
+    if(force||!busy)inEl.innerHTML=hhChkHTML();
+    $('hh-out').innerHTML='';
+  }else{
+    if(force||!busy)inEl.innerHTML=hhInputHTML();
+    $('hh-out').innerHTML=hhOutHTML();
+  }
+}
+const hhSrcOf=name=>{const g=HH.res&&HH.res.g;if(g)for(let k=0;k<g.length;k++){const c=g[k].indexOf(name);if(c>=0)return {name,k,c}}return {name,w:true}};
+/* 칸 이동: hqApplyMove 와 같은 규칙 */
+function hhApplyMove(src,tgt){
+  const g=HH.res&&HH.res.g;if(!g)return;
+  const find=name=>{for(let k=0;k<g.length;k++){const c=g[k].indexOf(name);if(c>=0)return {k,c}}return null};
+  let from=null;
+  if(!src.w){
+    from=g[src.k]&&g[src.k][src.c]===src.name?{k:src.k,c:src.c}:find(src.name);
+    if(!from)return;
+  }else{const f=find(src.name);if(f)g[f.k][f.c]=''}
+  if(tgt.kind==='wait'||(tgt.kind==='member'&&tgt.w)){
+    if(!from)return;
+    g[from.k][from.c]='';
+  }else if(tgt.kind==='member'){
+    if(tgt.name===src.name)return;
+    let to=g[tgt.k]&&g[tgt.k][tgt.c]===tgt.name?{k:tgt.k,c:tgt.c}:find(tgt.name);
+    if(!to)return;
+    g[to.k][to.c]=src.name;
+    if(from)g[from.k][from.c]=tgt.name;
+  }else if(tgt.kind==='blank'){
+    if(g[tgt.k][tgt.c]!=='')return;
+    if(from)g[from.k][from.c]='';
+    g[tgt.k][tgt.c]=src.name;
+  }else if(tgt.kind==='card'){
+    if(from&&from.k===tgt.k)return;
+    const bi=g[tgt.k].indexOf('');
+    if(bi<0){hhSay('포스가 가득 찼습니다. 바꿀 사람 위에 놓으세요.','err');return}
+    if(from)g[from.k][from.c]='';
+    g[tgt.k][bi]=src.name;
+  }else return;
+  hhSave();hhMsgO={t:'',k:''};
+}
+const hhDragCfg={
+  canEdit:()=>page==='hqh'&&HH.m!=='chk'&&!!HH.res,
+  srcOf:el=>el.dataset.hk!=null?{name:el.dataset.n,k:+el.dataset.hk,c:+el.dataset.hc}:{name:el.dataset.n,w:true},
+  label:s=>{const d=HH.res&&hqDescMap(HH.res.rows).get(s.name);return d?d.label:s.name},
+  targetAt:hqTargetAt,
+  drop:(src,t)=>{selHq=null;hhApplyMove(src,t);hhRender()}
+};
+bindDrag($('hhview'),hhDragCfg);
+$('hh-seg').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-hh-m]');if(!b)return;
+  const v=b.dataset.hhM==='chk'?'chk':+b.dataset.hhM;
+  if(HH.m===v)return;
+  HH.m=v;hhPend=null;selHq=null;hhSave();hhRender(true);
+});
+$('hhview').addEventListener('input',e=>{
+  const t=e.target;if(!t.classList)return;
+  if(t.classList.contains('cki')){
+    const i=+t.dataset.i,k=+t.dataset.k;
+    if(!(i>=0&&i<10)||!(k===0||k===1))return;
+    HH.chk=normChk(HH.chk);HH.chk[i][k]=t.value.slice(0,20);hhSave();
+    return;
+  }
+  if(!(t.classList.contains('hqin')||t.classList.contains('hqjob')))return;
+  const r=+t.dataset.r,c=+t.dataset.c;
+  const q=k=>$('hh-in').querySelector(`.${k}[data-r="${r}"][data-c="${c}"]`);
+  const ni=q('hqin'),js=q('hqjob');
+  if(!ni)return;
+  if(ni.value.includes('/'))ni.value=ni.value.replace(/\//g,'');
+  const nick=ni.value.trim().slice(0,20);
+  if(js){const pr=profiles.get(nick);js.options[0].textContent=pr?pr.job+'(등록)':'직업'}
+  const rows=normRows(HH.in);
+  rows[r][c]=hqmJoin(nick,js?js.value:'');
+  HH.in=rows;hhSave();
+  $('hh-out').innerHTML=hhOutHTML();
+});
+$('hhview').addEventListener('click',e=>{
+  const ck=e.target.closest('button[data-ck]');
+  if(ck){
+    const r=HH.chk=normChk(HH.chk);
+    if(ck.dataset.ck==='t'){const i=+ck.dataset.i;if(!(i>=0&&i<10))return;r[i][2]=r[i][2]?0:1}
+    else if(ck.dataset.ck==='all'){const v=r.every(x=>x[2])?0:1;r.forEach(x=>{x[2]=v})}
+    else return;
+    hhSave();hhRender(true);return;
+  }
+  const b=e.target.closest('button[data-hh]');
+  if(!b){
+    if(suppressClick||HH.m==='chk'||!HH.res||e.target.closest('button,select,input'))return;
+    const t=hqTargetAt(e.clientX,e.clientY);
+    if(!t)return;
+    if(!selHq){
+      if(t.kind==='member'){selHq={name:t.name};hhRender()}
+      return;
+    }
+    if(t.kind==='member'&&t.name===selHq.name){selHq=null;hhRender();return}
+    const sel=selHq;selHq=null;
+    hhApplyMove(hhSrcOf(sel.name),t);hhRender();
+    return;
+  }
+  const a=b.dataset.hh;
+  if(a==='cpk'){
+    const k=+b.dataset.k,lab=b.textContent;
+    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?n.textContent.trim():''}).filter(Boolean);
+    if(!names.length)return;
+    const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
+    copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
+    return;
+  }
+  if(a==='copy'){const t=hhText();if(!t)return;copyPlan(t,b.parentElement.querySelector('.pmsg'));return}
+  if(a==='mgo'){hhCompose();return}
+  if(a==='mclear'){hhPend='res';hhRender(true);return}
+  if(a==='mrows'){hhPend='rows';hhRender(true);return}
+  if(a==='clear-no'){hhPend=null;hhRender(true);return}
+  if(a==='mclear-yes'){HH.res=null;hhPend=null;hhSave();hhRender(true);return}
+  if(a==='mrows-yes'){HH.in=normRows(null);hhPend=null;hhSave();hhRender(true);return}
+});
+PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
+
+/* ---------- 직업별 세팅: 직업 선택 + 직업별 댓글 (보기는 로그인 없이, 쓰기는 아이디 입력) ---------- */
+const JB_MAX=200,JB_PAGE=30;
+let jbJob=ls.get('regi_jb_job','');if(!JOBS.includes(jbJob))jbJob=JOBS[0];
+let jbList=[],jbLoaded=false,jbUnsub=null,jbSubJob='',jbShown=JB_PAGE,jbEditId=null,jbEditVal='',jbDelId=null,jbBusy=false;
+const jbDate=t=>{const d=new Date(t);return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())};
+const jbLen=v=>[...v].length;
+const jbClean=v=>String(v).replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+function jbIdErr(v){
+  if(!v)return '아이디를 입력하세요.';
+  if(v.length>20)return '아이디는 20자 이하로 입력하세요.';
+  if(v==='.'||v==='..'||v.includes('/')||/^__.*__$/.test(v))return '사용할 수 없는 아이디입니다.';
+  return '';
+}
+function jbMsg(t,kind){const m=$('jb-msg');m.textContent=t||'';m.className=kind==='err'?'err':kind==='ok'?'ok':'lbl';m.style.margin='0'}
+function jbRenderTabs(){
+  $('jb-tabs').innerHTML=JOBS.map(j=>`<button type="button" data-job="${j}" data-j="${j}" class="${j===jbJob?'on':''}" aria-pressed="${j===jbJob}">${jmHTML(j)}<span>${j}</span></button>`).join('');
+  $('jb-head').innerHTML=`<span data-j="${jbJob}" style="display:inline-flex">${jmHTML(jbJob)}</span>${esc(jbJob)}`;
+}
+function jbRenderList(){
+  const w=$('jb-list');
+  $('jb-count').textContent=jbList.length?jbList.length+'개':'';
+  if(!jbLoaded){w.innerHTML='<p class="lbl" style="margin:8px 0 0">불러오는 중…</p>';return}
+  if(!jbList.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">아직 댓글이 없습니다.</p>';return}
+  if(jbEditId&&!jbList.some(c=>c.id===jbEditId))jbEditId=null;
+  const mine=mineOwners();
+  const show=jbList.slice(0,jbShown);
+  let h=show.map(c=>{
+    const can=admin||(!!c.owner&&mine.has(c.owner));
+    let body,acts='';
+    if(jbEditId===c.id){
+      body=`<textarea class="jb-edit" maxlength="${JB_MAX}" aria-label="댓글 수정">${esc(jbEditVal)}</textarea>`;
+      acts=`<button type="button" data-a="e-save" data-id="${esc(c.id)}">저장</button><button type="button" data-a="e-no">취소</button>`;
+    }else{
+      body=`<div class="jb-ct">${esc(c.text)}</div>`;
+      if(jbDelId===c.id)acts=`<span class="askt">삭제할까요?</span><button type="button" data-a="d-yes" data-id="${esc(c.id)}">예</button><button type="button" data-a="d-no">아니오</button>`;
+      else if(can)acts=`<button type="button" data-a="edit" data-id="${esc(c.id)}">수정</button><button type="button" data-a="del" data-id="${esc(c.id)}">삭제</button>`;
+    }
+    return `<div class="jb-c"><div class="jb-ch"><b>${esc(c.name)}</b><span class="jb-date">${jbDate(c.t)}</span><span class="jb-ca">${acts}</span></div>${body}</div>`;
+  }).join('');
+  if(jbList.length>jbShown)h+=`<button type="button" class="jb-more" data-a="more">더 보기 (${jbList.length-jbShown}개 남음)</button>`;
+  w.innerHTML=h;
+}
+function jbRender(){jbRenderTabs();jbRenderList()}
+function jbSubscribe(){
+  if(!ad)return;
+  if(jbUnsub&&jbSubJob===jbJob)return;
+  if(jbUnsub){try{jbUnsub()}catch(e){}jbUnsub=null}
+  jbSubJob=jbJob;jbList=[];jbLoaded=false;
+  const job=jbJob;
+  try{
+    jbUnsub=ad.subscribeJobComments(job,list=>{
+      if(job!==jbJob)return;
+      jbLoaded=true;
+      jbList=list.filter(c=>c&&c.id&&c.name&&typeof c.text==='string').sort((a,b)=>b.t-a.t||(a.id<b.id?1:-1));
+      jbRenderList();
+    });
+  }catch(e){jbLoaded=true;jbRenderList()}
+  jbRenderList();
+}
+function jbUnsubscribe(){if(jbUnsub){try{jbUnsub()}catch(e){}jbUnsub=null;jbSubJob=''}}
+function jbAdReady(){if(page==='jobs')jbSubscribe()}
+function jbPick(j){
+  if(!JOBS.includes(j)||j===jbJob)return;
+  jbJob=j;ls.set('regi_jb_job',j);
+  jbShown=JB_PAGE;jbEditId=null;jbEditVal='';jbDelId=null;jbMsg('');
+  jbRenderTabs();jbSubscribe();
+}
+function jbCnt(){$('jb-cnt').textContent=jbLen($('jb-in').value)+'/'+JB_MAX}
+async function jbSave(){
+  if(jbBusy)return;
+  const name=$('jb-id').value.trim(),text=jbClean($('jb-in').value);
+  const ie=jbIdErr(name);if(ie){jbMsg(ie,'err');return}
+  if(!text){jbMsg('내용을 입력하세요.','err');return}
+  if(jbLen(text)>JB_MAX){jbMsg(JB_MAX+'자 이내로 입력하세요.','err');return}
+  if(!ad){jbMsg('연결 중입니다. 잠시 뒤 다시 시도하세요.','err');return}
+  jbBusy=true;$('jb-save').disabled=true;
+  try{
+    await ad.saveJobComment(jbJob,{name,text,owner:OWNER});
+    ls.set('regi_jid',name);
+    $('jb-in').value='';jbCnt();jbMsg('등록했습니다.','ok');
+  }catch(e){jbMsg('등록하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
+  finally{jbBusy=false;$('jb-save').disabled=false}
+}
+$('jb-id').value=ls.get('regi_jid','');
+$('jb-save').addEventListener('click',jbSave);
+$('jb-in').addEventListener('input',()=>{jbCnt();jbMsg('')});
+$('jb-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();jbSave()}});
+$('jb-id').addEventListener('input',()=>jbMsg(''));
+$('jb-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-job]');if(b)jbPick(b.dataset.job)});
+$('jb-list').addEventListener('input',e=>{if(e.target.classList.contains('jb-edit'))jbEditVal=e.target.value});
+$('jb-list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id,job=jbJob;
+  if(a==='more'){jbShown+=JB_PAGE;jbRenderList();return}
+  if(a==='edit'){const c=jbList.find(x=>x.id===id);if(!c)return;jbEditId=id;jbEditVal=c.text;jbDelId=null;jbMsg('');jbRenderList();const t=$('jb-list').querySelector('.jb-edit');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}return}
+  if(a==='e-no'){jbEditId=null;jbEditVal='';jbRenderList();return}
+  if(a==='e-save'){
+    const text=jbClean(jbEditVal);
+    if(!text){jbMsg('내용을 입력하세요.','err');return}
+    if(jbLen(text)>JB_MAX){jbMsg(JB_MAX+'자 이내로 입력하세요.','err');return}
+    try{await ad.updateJobComment(job,id,text);if(job===jbJob){jbEditId=null;jbEditVal='';jbMsg('수정했습니다.','ok');jbRenderList()}}
+    catch(err){jbMsg('수정하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
+    return;
+  }
+  if(a==='del'){jbDelId=id;jbEditId=null;jbRenderList();return}
+  if(a==='d-no'){jbDelId=null;jbRenderList();return}
+  if(a==='d-yes'){
+    try{await ad.deleteJobComment(job,id);jbDelId=null;if(job===jbJob){jbMsg('삭제했습니다.','ok');jbRenderList()}}
+    catch(err){jbDelId=null;jbMsg('삭제하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err');jbRenderList()}
+  }
+});
+PAGE_HOOKS.jobs=()=>{jbShown=JB_PAGE;jbEditId=null;jbDelId=null;jbRender();jbSubscribe()};
+PAGE_LEAVE.jobs=()=>jbUnsubscribe();
+
+showPage(pageFromHash());
+
 (async()=>{
   const hasAny=legacyPending||Object.values(tabChars).some(a=>a&&a.length);
   if(hasAny)startMain();else showOnboard();
@@ -3624,6 +4022,7 @@ addEventListener('offline',()=>setConn('err','오프라인'));
       });
     }
     adResolve(ad);
+    try{jbAdReady()}catch(_){}
     setConn(navigator.onLine?'on':'err',navigator.onLine?ad.label:'오프라인');
     ad.subscribeProfiles(onProfiles);
     ad.subscribeSettings(onSettings);

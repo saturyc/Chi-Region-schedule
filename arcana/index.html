@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이온2 아르카나 계산기</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFmMzE0MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBjMTQxYyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmI0YTQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGUxYjFmIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmU5YTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOWE5M2YiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3VwIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmYWYwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjBjZjdhIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZlOWE4IiBzdG9wLW9wYWNpdHk9Ii44Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlOWE4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjI0NCIgcng9IjU2IiBmaWxsPSJ1cmwoI2JnKSIgc3Ryb2tlPSIjMmIzYzRlIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjggMTI4KSBzY2FsZSgxLjA4KSByb3RhdGUoLTYpIHRyYW5zbGF0ZSgtMTI4IC0xMjgpIj48cmVjdCB4PSI2OCIgeT0iMzIiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTkyIiByeD0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwYjk0ZCIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIxNiIvPjxyZWN0IHg9IjY4IiB5PSIzMiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxOTIiIHJ4PSIxOCIgZmlsbD0idXJsKCNnb2xkKSIvPjxyZWN0IHg9Ijc1IiB5PSIzOSIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIxNzgiIHJ4PSIxMiIgZmlsbD0idXJsKCNmYWNlKSIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEwNCIgcj0iNjQiIGZpbGw9InVybCgjZ2xvdykiLz48cGF0aCBkPSJNOTAgNzYgSDE2NiBDMTY2IDEwOCAxNTAgMTI2IDEzMyAxMzEgSDEyMyBDMTA2IDEyNiA5MCAxMDggOTAgNzYgWiIgZmlsbD0idXJsKCNjdXApIiBzdHJva2U9IiNjOTlhM2EiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxlbGxpcHNlIGN4PSIxMjgiIGN5PSI3NiIgcng9IjM4IiByeT0iOSIgZmlsbD0iI2ZmZjhlMiIgc3Ryb2tlPSIjYzk5YTNhIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTIyIDEzMSBIMTM0IEwxMzIgMTUyIEgxMjQgWiIgZmlsbD0iI2YwZDI4MyIgc3Ryb2tlPSIjYzk5YTNhIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjE0MSIgcj0iNi41IiBmaWxsPSIjZmZlOWE4IiBzdHJva2U9IiNjOTlhM2EiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTEyNiAxNTAgQzEyNiAxNTggMTEyIDE1OCAxMDQgMTY1IEgxNTIgQzE0NCAxNTggMTMwIDE1OCAxMzAgMTUwIFoiIGZpbGw9InVybCgjY3VwKSIgc3Ryb2tlPSIjYzk5YTNhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxOTIiIHI9IjIyIiBmaWxsPSIjMGQxNTFjIiBzdHJva2U9IiNlOGM1NjkiIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjRkMCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEwOCAxOTIgSDEyMCBNMTE0IDE4NiBWMTk4Ii8+PHBhdGggZD0iTTE0MCAxODIgSDEyOSBMMTI4IDE5MSBDMTMxIDE4OSAxMzkgMTg5IDE0MCAxOTYgQzE0MSAyMDMgMTMyIDIwNSAxMjcgMjAyIi8+PC9nPjwvZz48L3N2Zz4=">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAKcUlEQVR4AaRXe3BU1R3+7t139pHdbF4kASLEEBClIApaoqgjAqJOHa0NjhbpaLWt1baDph2V0RmnmXZqR/vQOta2Sq2lMx0VUkvVogUVRMGQNokxEJIAeW2ym0127917997T79xkMXboX2b23nPPOb/7fd/vcc65UXGWv7pVG5bUrdq0ru7iDQ/Wr9r44y9yLSDGuauuv7quccOSs1DhcwLOWXV9xaLV1+6wzXyrZeqvmzm9xTC05hyvs7VyTLGzzT6X1hz1a82VEb15XkxvLg3qzbC0ZjlvEcM0M69b2Xxr/SUbX1h46bry2ULOCJi/7LLlLqHv1bTMrXnbrLUsUxWKgNdlozwC1MQF6ucouGAucPFCFY0NCq4+34VNKwO4ubEYm68qw9YNc3DnddW44ZII1i5xIRwABGzYtuXK543anK7dBgNvVy+/ZllBhCNAeu7y+F/K6fpiwVeELRDwkmiBgpsaY7jtmhrcfeMi3Ne0FA9sXYmH716Nx++/HD/ddgXuv+MibLzyXDQ0VMAK+DGYU7B2VRUal5eivlIhGkXYNm+AbVkwzNzigEf8iSkpkyIcAR5hPGUaeoMcEDRWFJteuvC9rWvw8H0bsGJlPdyRCHpSFnZ9PIondvfgnqcP45rt7+LaRw/g609+jO8/34GfvdaH3+w5he07+7BiUTHiISLaFm+AEBTBJ4lv5HKLodu/YBdq3aoblhimsUYayEmaIuwVqCorwkXLarG+eRfueuJtPLbjCH779268c3QEx09noRtAmGEqi/pRGvahOOSDR1X4usCJkSx8Xhfc7Pu8HKJTvKOALyPBlDTWX7iuQYWanyvsfGVhstAqCnBiKIWR8SyEEPB5FJSE/IgGvYgX+xEjaTziR5yJjkcCiBVxnG0o4AFLB8MTOsJFLvhc4J9AAbfQUkSl5XXXqrZhLrdMS6XVjBGgmzaSExlECCbJ/R4Xiot8iAVdqI55cF6VH2sbYlh/QSk2Lotj0/I41i0N47xKFXEKDAXcGJ0wHQF+D31nTc3GlyIoQFWM/JdULsRiWe1ysGCkGQJW3obPrcClgKH2oK4qjO9sWortWzZi29bNuKPpdmy+5RtouuVO3Pq1u/GtO7fh0W9vwZbLKhDye5HKWIgE3fC76D1LcTa+AEVxTHJPe84QyyHbKRS+QMUGo5CamEJtZRjRgIIfbKrH5Vc1ofKcCxGIVMHtKYKgvamlkE32IXWqDZahwesPI8C4T2iCAlzweyWe7VB+hj/T56gjwCGXhUIhguSyr5kCqbSGObEieN1uTBkepIc6kR7u4NWFqdFuZMf7kM9l4fVFEClfhFDJfNi2iYDX40QgGvbyXUEawXGSzsIXko8z0wLoCZ8djwRDI2ioGzYm0hlUxAIcd2FodATBaDWKy+sRKVuIcOk5CEWrUBQugdvrhYIcbDMJPWdAroZ01nZqwOdR+b4t4Z22gO8M8KZyo5IOO5PkhqNMCsjZSE/qiEd8ULmcOvsS0Cb6YOWSEEYKtrzMCYadfbaynxnvRX8iC1VRkJwyESlyw+9hBORPOilb6TnxhewDcCLgdM4MUiMndRkBroRSCrC4gx0bV9DRvh+CZNYMuSQVxowItidO9GB0Ujg73tikiaBfQcCj4Gz4HIR0ngJsyM5nRlKmQNawMJ7KIBbyIM8VYRh57O3KYKD7fUeEzUjYZooRSEGKGOxrw76OJDK6DdPiMk4bjgCFm4JbtUlR4BEzfGypgAKcPm/80XNa8icgd7qx5BRKI14nr1rOxOmEgd2HE+jqOAw9fRJ5bRxmZghD/f/BniNj6B+3aWtC0wzkKHhoTEORT3WWs5PeWfiyzwwUUiBIalMBfzQSTIeeyzurIBZ2I6OZmJrKYTKbw7HBHF77aBJ7Dvagt6cdp0+ewKuHUug6bSCdySE9pSNL9VnaDqd0FqLKOpjGlaRiBl+2MwLsGXLxuVZnDUxldFQU+wiqYZLPyYksxrk0TyV0fNhrIRgpxdwFSzCZnuTOmXUuKSBNmzQFDycNbmIyAqSiUw5poZVqCimgPodcOJMyNwI5U8CyBCanNAgW4TjJkwSWaUmkshjggdM7MIrRk5/g1LiBBNPl2NAuxSjkDBOjKZMCFG5GZDjj+TS+5KKs2SmYZcTNSBpoLMQUSUvCHoxzRUjyMZKPjtHj5CQ6+6bgLb0YtSUueOxJTM9nkGUqQIzhVM5Jgc8tseVl01FGmnMSf1qALRsOUqHzJFsnEjY0piFJ4oqoD/JskGKGE2n4FQ13rI3iK1cug88exE1X1OIefg3duEKFrpsksWFzvY8wAiEuRR4Nztjn8YXszkSAimiBwiYkZkTo3IxSaR1lFCDnJKhhWqgrE3jz8CB+8sLb+OVL+/HUznY80zqA3++dgKB4m8tQEKNQA35GgBOQGOC8nJMtSwBcoVKIjIBUNLvlkmIEUuksKqJ+xyNQqCD4Xw9OIRIqwjhz/2JrP8+JYnx5WT2Wzg9DkgiSSBEjThEC8ltCjjEJ+KxllEjNfcCGIDD4ktOyOp2WejTd4nmgoTzmgxyTEZAANXEfymJxHPpEQ+OlK3DlFWuwry2Fy86POXaC4QfxpICQX4WsAdkXkmcWPhgCNW9bPDgpgiGDMymLQkaCEeCRnJzQUBHzQxBUEEB6Vj+vGCtXN+LxH26FFNQ/MIK51eVo606irjqAgl2eq0jnhiTPEp+bHv0PPiOqqT5P6JDL5SYrSUkCGklPZavpeScCFTMREHKeng0mNCSGTqO9sxdDI0kc7TyOhbXVqJ8XwcBQFs77tJNi09k8QgGmwQsKI80Mvtvtsd1+7wFVcRl9qsszKMEpgUYFpYLngQ1ZhHNK/A6omIlA+6cJtLd/gA8OvIPh4WG4VIGPDrwJuezkrokZu9KIC3PjbrBsYPM8mY2vqK4hVfX3qz0H3+oIBEP7OUDyaYWSSBpnWQOGmYfBM76B3tn8xJYhlx4+/7dezCkP4rrGMiwoTSMUVLj+s/jmxgo81FSFZ+6dj92P1KL7ZA5jXI5pzTqDrygqAqHwv7rf39XFIgRcwcB3g9F4J4sSEpzBcowZRUzw2+5g2yn84aHVeODWxXhkSwOe3bYcf95+ER5sqsVdJPwq/3nZfHkJbl4Tx5IaP3wu4NN+DX98K4Wd70zg8DGZFhlZOPihaPwTrzt6r+RT5e3Ye/8YMTWjKRgtzaqq6pCDuRIszI7+LN7Y34uXWztQE1MRUC18eiyBPfsH8ORLXfjRr9rx2HNdaNnRi5/v7MfTrw7iud3D2PFWAr/bk8CrB5IY5nKVeAqxw7EyLZOzbur+aFdCcjsC5MNI75G2YHlZbbSi5sVAONrn9RXZquoGNz7s78yi9d1R/Povx/HsK33Y8cYwXt6bwCvvpdB6KIN/HtXwfqeOI8cNdJ3Moy9hsx6AKf6bBnj4oVpkBYLRE9Gy6hdDoTnzksc+/LfklJcqb4WrZ9/ro31t+26PxuavL6mat744XtVcXFHTYgerWobyZS2DZlnLOCpasp7KFoSqWnyxmhY5Hyn//21JaVVzSfX89dGSyg19R/fdXvC8wPlfAAAA//8GAmI+AAAABklEQVQDAFLc+xnA1vClAAAAAElFTkSuQmCC">
+<style>
+:root {
+  --ink: #0f1822;
+  --panel: #16222e;
+  --panel-2: #1c2b3a;
+  --line: #2b3c4e;
+  --line-soft: #223243;
+  --text: #e4eaf0;
+  --muted: #8b9cae;
+  --aether: #62d3c8;
+  --aether-dim: #1f4f56;
+  --gold: #cfa850;
+  --parch: #ebe1c9;
+  --parch-2: #e0d4b6;
+  --parch-ink: #2a2316;
+  --parch-mute: #6e6247;
+  --parch-line: #b39a58;
+  --ok: #6ad6a0;
+  --warn: #f0b94d;
+  --bad: #ff7d7d;
+  --c-parchment: #d9a54b;
+  --c-compass: #5fb4d9;
+  --c-bell: #a98be8;
+  --c-mirror: #e68ab0;
+  --c-grail: #cfa850;
+  --c-libra: #8fd1a8;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", "Source Han Serif K", serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 520px at 78% -8%, #1b3140 0%, transparent 62%),
+    var(--ink);
+  color: var(--text);
+  font: 14px/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--aether); outline-offset: 2px; }
+
+.wrap { max-width: 1340px; margin: 0 auto; padding: 22px 24px 48px; }
+
+/* 상단 */
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 16px; }
+.brand h1 { margin: 0; font: 600 26px/1.2 var(--serif); letter-spacing: -0.01em; }
+.brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.brand h1 .ver { font: 500 12px/1 var(--sans, inherit); color: var(--muted); letter-spacing: 0; margin-left: 6px; vertical-align: middle; }
+.brand h1 .ver.by { margin-left: 8px; }
+/* 탭 설명: 무작위 레벨 표시와 같은 노란~주황빛(--warn) */
+.tabnote { flex: 0 0 100%; margin: -8px 0 0; text-align: right; color: var(--warn); font-size: 13.5px; font-weight: 500; line-height: 1.5; }
+.tabnote[hidden] { display: none; }
+@media (max-width: 920px) { .tabnote { text-align: left; margin-top: -4px; } }
+
+.tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 7px; cursor: pointer; font-weight: 600; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--aether); color: #07211f; }
+
+/* 직업 선택 */
+.classbar { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 0 18px; border-top: 1px solid var(--line-soft); }
+.cls { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.cls:hover { border-color: #3d5670; }
+.cls[aria-pressed="true"] { border-color: var(--aether); background: var(--aether-dim); color: #fff; }
+.cls .flag { color: var(--warn); margin-left: 4px; font-size: 12px; }
+
+.notice { background: #2a2414; border: 1px solid #5b4a1d; color: #ecd9a0; border-radius: 8px; padding: 9px 14px; margin: 0 0 16px; font-size: 13px; }
+.notice.bad { background: #2c1a1a; border-color: #6a2e2e; color: #ffc4c4; }
+
+/* 레이아웃 */
+.cols { display: grid; grid-template-columns: minmax(430px, 620px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.cols.cards-first { grid-template-columns: minmax(0, 1fr) minmax(540px, 590px); }
+.cols.swap { grid-template-columns: minmax(0, 1fr) minmax(430px, 620px); }
+.cols.cards-first .spread { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); }
+@media (max-width: 1180px) { .cols, .cols.cards-first, .cols.swap { grid-template-columns: minmax(0, 1fr); } }
+.cols > * { min-width: 0; }
+.panel.tblpanel { overflow-x: auto; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.panel + .panel { margin-top: 16px; }
+.panel h2 { margin: 0 0 10px; font: 600 16px/1.3 var(--serif); }
+.hint { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
+
+/* 슬롯 토글 */
+.slotbar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.slotopt { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--panel-2); }
+.slotopt input[type="checkbox"] { accent-color: var(--aether); width: 16px; height: 16px; }
+.slotopt label { flex: 1; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.slotopt select { background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+.ringbar { margin-top: 8px; }
+select.mini { min-width: 52px; background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+td select.mini { padding: 3px 4px; }
+
+/* 목표 입력 기준 전환 */
+.modebar { display: grid; gap: 8px; margin: 0 0 10px; }
+.modeline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.modeline > span { min-width: 78px; font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.segbtn { border: 0; background: var(--panel-2); color: var(--muted); padding: 5px 13px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.segbtn + .segbtn { border-left: 1px solid var(--line); }
+.segbtn:hover { color: var(--text); }
+.segbtn[aria-pressed="true"] { background: var(--aether-dim); color: #fff; }
+b.arc { color: var(--aether); }
+
+/* 표 */
+table.grid { width: 100%; border-collapse: collapse; }
+table.grid th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.grid td { padding: 5px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+table.grid tr.grp td { background: var(--panel-2); color: var(--muted); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.grid .r { text-align: right; }
+table.grid .c { text-align: center; }
+.sk { display: flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot.parchment { background: var(--c-parchment); }
+.dot.compass { background: var(--c-compass); }
+.dot.bell { background: var(--c-bell); }
+.dot.mirror { background: var(--c-mirror); }
+
+input.num { width: 64px; background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; text-align: right; }
+input.num:hover, select:hover, textarea:hover { border-color: #46627d; }
+input.num.rules { width: 80px; }
+td .sub { color: var(--muted); font-size: 12px; margin-left: 6px; }
+td .sub.block { display: block; margin: 0; line-height: 1.3; }
+.need b { font-size: 15px; }
+.need.zero { color: var(--muted); }
+.need.bad { color: var(--bad); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.btn { border: 1px solid var(--line); background: var(--panel-2); color: var(--text); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: #46627d; background: #223548; }
+.btn.primary { background: var(--aether); color: #07211f; border-color: var(--aether); }
+.btn.primary:hover { background: #7fe0d6; }
+.btn.small { padding: 4px 10px; font-weight: 500; font-size: 13px; }
+.sum-line { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.sum-line.bad { color: var(--bad); }
+.sum-line + .sum-line { margin-top: 3px; }
+.sum-line b { color: var(--text); font-weight: 600; }
+.sum-line.bad b { color: var(--bad); }
+
+/* 결과 상태 */
+.status { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; border: 1px solid; }
+.status.ok { background: #15322a; border-color: #2c6a55; }
+.status.bad { background: #351d1d; border-color: #7a3535; }
+.status.warn { background: #33290f; border-color: #7a6020; }
+.status strong { font-size: 15px; }
+.status ul { margin: 8px 0 0; padding-left: 18px; color: #e8d6d6; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; }
+.stat { display: flex; flex-direction: column; }
+.stat b { font-size: 18px; }
+.stat span { color: var(--muted); font-size: 12px; }
+
+/* 타로 카드 */
+.spread { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.tarot {
+  position: relative;
+  background: linear-gradient(180deg, var(--parch) 0%, var(--parch-2) 100%);
+  color: var(--parch-ink);
+  border-radius: 56px 56px 10px 10px;
+  padding: 18px 16px 14px;
+  box-shadow: 0 0 0 1px var(--parch-line), 0 6px 16px rgba(0, 0, 0, 0.35);
+  min-height: 190px;
+}
+.tarot::before {
+  content: ""; position: absolute; inset: 5px; border: 1px solid var(--parch-line); border-radius: 52px 52px 6px 6px; pointer-events: none; opacity: 0.7;
+}
+.tarot.idle { background: var(--panel-2); color: var(--muted); box-shadow: 0 0 0 1px var(--line); }
+.tarot.idle::before { border-color: var(--line); }
+.tarot .head { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 10px; }
+.tarot .glyph { width: 34px; height: 34px; }
+.tarot .glyph.grail { color: #8a6a1e; } .tarot .glyph.libra { color: #3d7a58; }
+.tarot .glyph.parchment { color: #9a6a12; } .tarot .glyph.compass { color: #2f7aa0; }
+.tarot .glyph.bell { color: #6f55b8; } .tarot .glyph.mirror { color: #b04c7a; }
+.tarot.idle .glyph { color: var(--muted); }
+.tarot .name { font: 700 18px/1.2 var(--serif); }
+.tarot .meta { font-size: 12px; color: var(--parch-mute); }
+.tarot.idle .meta { color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; align-items: baseline; background: rgba(42, 35, 22, 0.08); border: 1px solid rgba(42, 35, 22, 0.14); border-radius: 6px; padding: 3px 9px; font-weight: 600; }
+.chip b { font-size: 15px; color: #6b2d12; }
+.chip.free { background: transparent; border-style: dashed; color: var(--parch-mute); font-weight: 400; }
+.tarot .foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(42, 35, 22, 0.18); font-size: 12.5px; display: flex; justify-content: space-between; color: var(--parch-mute); }
+.tarot .foot b { color: var(--parch-ink); }
+
+/* 카드 입력 */
+.tarot select { width: 100%; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--parch-line); border-radius: 6px; padding: 4px 6px; color: var(--parch-ink); }
+.tarot select:hover { border-color: #7d6a30; }
+.tarot select:focus-visible { outline-color: #2f7aa0; }
+.tarot .top2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.tarot .top2 label { font-size: 11.5px; color: var(--parch-mute); display: block; margin-bottom: 1px; }
+.tarot .rowin { display: grid; grid-template-columns: 1fr 54px; gap: 5px; margin-bottom: 5px; }
+.tarot .check { margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+.tarot .check.ok { color: #1f6b46; } .tarot .check.bad { color: #a12b2b; }
+.tarot.dim .rowin { opacity: 0.55; }
+
+/* 결과 배지 */
+.badge { display: inline-block; margin-bottom: 2px; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); margin-right: 4px; white-space: nowrap; }
+.badge.gold { border-color: #7d6a30; color: var(--gold); background: #2a2412; }
+.badge.ok { border-color: #2c6a55; color: var(--ok); background: #14302a; }
+.badge.bad { border-color: #7a3535; color: var(--bad); background: #321c1c; }
+.badge.dim { color: var(--muted); }
+.total { font-size: 16px; font-weight: 700; }
+.total.max { color: var(--gold); }
+
+/* 데이터 탭 */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 18px; }
+.field label { display: block; font-weight: 600; margin-bottom: 2px; }
+.field small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.field input { width: 100%; background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.pool-grid label { display: block; font-weight: 600; margin-bottom: 3px; }
+textarea.pool { width: 100%; min-height: 176px; background: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; line-height: 1.7; }
+.count-ok { color: var(--ok); font-weight: 400; font-size: 12.5px; margin-left: 6px; }
+.count-bad { color: var(--warn); font-weight: 400; font-size: 12.5px; margin-left: 6px; }
+.rules-list { margin: 0; padding-left: 18px; }
+.rules-list li { margin-bottom: 5px; }
+.src a { color: var(--aether); word-break: break-all; }
+.src li { margin-bottom: 4px; }
+select { background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px; }
+.foot-note { margin-top: 26px; color: var(--muted); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .tab, .cls { transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
+}
+
+@media (max-width: 560px) {
+  .slotbar { grid-template-columns: 1fr; }
+  .wrap { padding: 16px 12px 40px; }
+  .panel { padding: 14px 12px; overflow-x: auto; }
+  table.grid.plan th, table.grid.plan td { padding: 5px 3px; }
+  table.grid.plan th { font-size: 11.5px; }
+  table.grid.plan tr.grp td.gl { white-space: normal; line-height: 1.2; }
+  table.grid.plan .seg.lv3 .segbtn { padding: 3px 5px; min-width: 27px; }
+  table.grid.plan th:nth-child(4), table.grid.plan td:nth-child(4),
+  table.grid.plan th:nth-child(5), table.grid.plan td:nth-child(5) { display: none; }
+}
+
+/* 패시브 장비 자동 배분 · 무작위 칸 분포 */
+.autogear { color: var(--aether); font-weight: 600; }
+.pchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; white-space: nowrap;
+  background: linear-gradient(to right, var(--aether-dim) var(--p, 100%), transparent var(--p, 100%)); }
+.pchip b { font-weight: 600; }
+
+/* 패시브 장비 목록 */
+.fixgear { font-weight: 600; }
+.pgear { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pghead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.pghead span { color: var(--muted); font-size: 13px; }
+.pgrow { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.pgsel { flex: 1 1 130px; min-width: 0; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper .btn { min-width: 30px; padding: 4px 0; }
+.pgn { min-width: 40px; text-align: center; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--muted); }
+/* 다른 구성 보기: 노란 그라데이션 테두리 + 은은한 반짝임. 구성이 하나뿐이면 흐리게 */
+@property --altAng { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.btn.altbtn {
+  --altEdge: conic-gradient(from var(--altAng), #b9801a 0%, #f0b94d 22%, #fff0b8 34%, #f0b94d 46%, #b9801a 70%, #b9801a 100%);
+  position: relative; overflow: hidden; isolation: isolate;
+  border: 2.5px solid transparent; padding: 5px 14px; color: #ffe9b3;
+  background: linear-gradient(var(--panel-2), var(--panel-2)) padding-box, var(--altEdge) border-box;
+  box-shadow: 0 0 10px rgba(240, 185, 77, .22);
+}
+.btn.altbtn::after {   /* 면 위를 가끔 스치는 옅은 빛 */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 233, 160, .16) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.btn.altbtn:hover:not(:disabled) { color: #fff6d8; box-shadow: 0 0 14px rgba(240, 185, 77, .38);
+  background: linear-gradient(#223548, #223548) padding-box, var(--altEdge) border-box; }
+.btn.altbtn:disabled { opacity: .38; cursor: not-allowed; box-shadow: none; color: var(--muted);
+  background: linear-gradient(var(--panel-2), var(--panel-2)) padding-box, linear-gradient(#8a6b2e, #8a6b2e) border-box; }
+.btn.altbtn:disabled::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn.altbtn:not(:disabled) { animation: altEdge 4.2s linear infinite; }
+  .btn.altbtn:not(:disabled)::after { animation: altSheen 4.2s ease-in-out infinite; }
+}
+@keyframes altEdge { to { --altAng: 360deg; } }
+@keyframes altSheen { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+
+/* 최적화 */
+.runbar { margin: 4px 0 12px; }
+.seg.lv3 .segbtn { padding: 3px 9px; min-width: 34px; }
+td .total { font-weight: 600; }
+
+/* 장비 이름 옆 액티브/패시브 표시 · 패시브 장비 목록 안내 */
+.gtype { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; vertical-align: 1px; }
+.pgneed { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.bad-txt { color: var(--bad); }
+
+/* 패시브 우선순위 선택 */
+.pprio { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.glx { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 2px 8px; }
+.glx.dim { opacity: 0.55; }
+.glx .glchk { accent-color: var(--aether); width: 18px; height: 18px; cursor: pointer; margin: 0; }
+table.grid.plan th, table.grid.plan td { padding-left: 5px; padding-right: 5px; }
+table.grid.plan th.gl, table.grid.plan td.gl { text-align: center; }
+table.grid.plan tr.grp td.gl { white-space: nowrap; }
+.pprio .pchk { accent-color: var(--aether); width: 18px; height: 18px; cursor: pointer; margin: 0 2px; }
+.pprio .rank { min-width: 22px; text-align: center; font-weight: 700; color: #07211f; background: var(--aether); border-radius: 999px; font-size: 12.5px; padding: 1px 0; }
+.pprio .mv { padding: 1px 6px; font-size: 11px; line-height: 1.3; }
+.pprio .mv:disabled { opacity: 0.35; cursor: default; }
+
+/* 무작위로 붙은 레벨 */
+.rnd { color: var(--warn); font-style: normal; font-weight: 600; margin-left: 4px; border-bottom: 1px dotted var(--warn); }
+b.arc + .rnd { margin-left: 5px; }
+.chip b i.rnd { color: #8a5a00; border-bottom-color: #8a5a00; font-size: 12.5px; }
+.chip.rndchip { border-style: dashed; background: rgba(42, 35, 22, 0.04); }
+.chip.rndchip span em { font-style: normal; font-weight: 400; font-size: 11px; color: var(--parch-mute); margin-left: 6px; }
+.chip.rndchip b { color: #7a5a1c; }
+.tarot.allrnd::before { border-style: dashed; }
+.tarot .foot.rndfoot { margin-top: 4px; padding-top: 0; border-top: 0; }
+.total.plain { color: var(--muted); font-weight: 500; }
+
+/* 패시브 우선순위 결과 */
+.prlist { list-style: none; margin: 0; padding: 0; }
+.prlist li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
+.prlist li:first-child { border-top: 0; }
+.prlist .rk { min-width: 22px; text-align: center; font-weight: 700; color: #07211f; background: var(--aether); border-radius: 999px; font-size: 12.5px; }
+.prlist .lvl { margin-left: auto; font-size: 18px; font-weight: 700; }
+.prlist .sub { flex-basis: 100%; color: var(--muted); font-size: 12px; padding-left: 32px; margin-top: -2px; }
+.pchip small { color: var(--muted); font-size: 11.5px; }
+
+/* 접이식 참고 패널 */
+details.panel summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+details.panel[open] summary { margin-bottom: 4px; }
+
+@media (max-width: 560px) {
+  .pprio .mv { padding: 1px 5px; }
+  .pprio { gap: 3px; }
+}
+
+/* 결과 카드: 게임 화면처럼 어두운 바탕에 청록 밑줄 이름과 LV 표기 */
+.tarot.res { background: #05080c; color: #eaf2f7; border-radius: 22px 22px 10px 10px; box-shadow: 0 0 0 1px #2b3c4e; font-family: "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
+.tarot.res::before { border-color: #1d2a38; border-radius: 18px 18px 6px 6px; }
+.tarot.res .name { color: #eaf2f7; font-family: inherit; }
+.tarot.res .meta { color: #8b9cae; }
+.tarot.res .glyph { color: #3fe0e0 !important; }
+.tarot.res .chip { background: transparent; border: 0; padding: 7px 4px; font-size: 16px; }
+.tarot.res .chip span { color: #35e6e6; font-weight: 700; border-bottom: 1px solid #35e6e6; line-height: 1.25; }
+.tarot.res .chip b { color: #fff; font-size: 16px; font-weight: 600; }
+.tarot.res .chip .bk { display: inline-block; width: 15px; height: 15px; margin-right: 9px; vertical-align: -2px; background: #35e6e6; border-radius: 3px; box-shadow: inset 0 0 0 3px #05080c, inset 0 0 0 5px #35e6e6; }
+.tarot.res .chip.rndchip span { color: #6fb8b8; border-bottom-style: dashed; border-bottom-color: #6fb8b8; }
+.tarot.res .chip.rndchip span em { color: #8b9cae; }
+.tarot.res .chip.rndchip b { color: #d9c27a; }
+.tarot.res .chip b.addlv { color: #d9c27a; }
+.tarot.res .chip b i.rnd { color: var(--warn); border-bottom-color: var(--warn); }
+.tarot.res .chip.free { color: #8b9cae; }
+.tarot.res .chip.free span { color: #8b9cae; border: 0; font-weight: 400; }
+.tarot.res .foot { color: #8b9cae; border-top-color: #1d2a38; }
+.tarot.res .foot b { color: #eaf2f7; }
+
+/* 패시브 우선순위: 순위(왼쪽, 노란색) · 체크 · ▲▼ */
+.pprio .rank { min-width: 38px; background: none; color: #f2c94c; font-weight: 700; border-radius: 0; padding: 0; text-align: right; }
+
+.pprio .mvph { display: inline-block; width: 56px; }
+@media (max-width: 560px) { .pprio .mvph { width: 50px; } }
+
+/* 결과 카드: 3열로 작게 */
+.spread.resgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.resgrid .tarot.res { min-height: 0; padding: 10px 8px 8px; border-radius: 18px 18px 8px 8px; }
+.resgrid .tarot.res::before { inset: 3px; border-radius: 15px 15px 5px 5px; }
+.resgrid .tarot .head { margin-bottom: 4px; gap: 0; }
+.resgrid .tarot .glyph { width: 22px; height: 22px; }
+.resgrid .tarot .name { font-size: 14px; }
+.resgrid .tarot .meta { font-size: 11px; min-height: 0; }
+.resgrid .tarot.res .chip { padding: 3px 2px; font-size: 12.5px; }
+.resgrid .tarot.res .chip b { font-size: 12.5px; white-space: nowrap; }
+.resgrid .tarot.res .chip .bk { width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 2px #05080c, inset 0 0 0 3px #35e6e6; }
+.resgrid .tarot.res .chip span em { display: none; }
+.resgrid .tarot .chips { gap: 1px; }
+.resgrid .tarot .foot { margin-top: 4px; padding-top: 4px; font-size: 11.5px; }
+@media (max-width: 560px) { .spread.resgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 장비 부여 목록 */
+.eqcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.eqlist { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.eqlist li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--line-soft); }
+.eqlist li:first-child { border-top: 0; }
+.eqlist span { color: var(--muted); text-align: right; }
+@media (max-width: 560px) { .eqcols { grid-template-columns: 1fr; }
+  table.grid.plan th:nth-child(4), table.grid.plan td:nth-child(4) { display: none; }
+  table.grid.plan th:nth-child(5), table.grid.plan td:nth-child(5) { display: table-cell; } }
+
+.eqlist li.ringh { margin-top: 6px; border-top: 1px solid var(--line); color: var(--aether); }
+.eqlist li.ringh:first-child { margin-top: 0; }
+
+.eqcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eqlist li { flex-wrap: wrap; }
+.eqlist li > b { overflow-wrap: anywhere; }
+.eqlist select.rpsel { max-width: 150px; font-size: 12px; padding: 2px 4px; }
+.eqlist select.rpsel.pinned { border-color: var(--aether); color: var(--aether); }
+.eqlist .pinmark { color: var(--aether); }
+
+/* 아르카나로 스킬 구하기: 입력 카드 (결과 카드와 같은 크기·양식) */
+.tarot.res .chip.erow { align-items: center; gap: 3px; }
+.tarot.res .chip.erow .bk { flex: none; }
+.tarot.res select.csel { flex: 1 1 auto; min-width: 0; width: auto; background: transparent; border: 0; border-bottom: 1px solid #35e6e6; border-radius: 0; color: #35e6e6; font: inherit; font-weight: 700; padding: 0 2px 1px; text-overflow: ellipsis; cursor: pointer; }
+.tarot.res select.csel.empty { color: #8b9cae; border-bottom: 1px dashed #3a4a5a; font-weight: 400; }
+.tarot.res select.csel.placed { color: #d9c27a; border-bottom: 1px dashed #d9c27a; font-weight: 600; }
+.tarot.res select.clv.placed:disabled { color: #d9c27a; -webkit-text-fill-color: #d9c27a; opacity: 1; }
+.tarot.res select.clv { flex: none; width: auto; background: transparent; border: 0; border-radius: 0; color: #fff; font: inherit; font-weight: 600; padding: 0; text-align: right; white-space: nowrap; cursor: pointer; }
+.tarot.res select.clv.auto { color: #9fe8e8; }
+.tarot.res select.clv:disabled { color: #4b5a6a; cursor: default; }
+.tarot.res select option, .tarot.res select optgroup { background: #0b1118; color: #eaf2f7; font-weight: 400; }
+.tarot.res select:focus-visible { outline: 2px solid #35e6e6; outline-offset: 1px; }
+.tarot.res .check.bad { color: #ff9a9a; font-size: 11.5px; margin-top: 4px; }
+.tarot.res.badcard { box-shadow: 0 0 0 1px #7a3535; }
+.resgrid .tarot.res .chip.erow { padding: 3px 2px; }
+.bang { display: inline-block; margin-left: 5px; min-width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; background: #c0392b; color: #fff; font-size: 12px; font-weight: 700; vertical-align: 1px; }
+.runbar + * { margin-top: 0; }
+@media (max-width: 560px) { .spread.resgrid.edit { grid-template-columns: minmax(0, 1fr); } }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>아이온2 아르카나 계산기 <small class="ver">v1.8</small> <small class="ver by">제작자 고마</small></h1>
+      <p>스킬 레벨과 아르카나 카드를 서로 계산합니다.</p>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="계산 방식"></nav>
+    <p class="tabnote" id="tabnote" hidden></p>
+  </header>
+  <section class="classbar" id="classbar" aria-label="직업 선택"></section>
+  <main id="main"></main>
+</div>
+<script>
+/* 아이온2 아르카나 계산기 - 기본 데이터
+ * 출처: 메타봇(metabot.gg) 아르카나 스킬 풀, 인벤·디시인사이드 아르카나 공략글 (2026-11-21 확인)
+ * 패치로 달라질 수 있으므로 '직업 데이터' 탭에서 직접 수정 가능 */
+
+var SLOTS = [
+  { id: 'grail',     name: '성배',   kind: 'any',     desc: '액티브·패시브 모두' },
+  { id: 'libra',     name: '천칭',   kind: 'any',     desc: '액티브·패시브 모두' },
+  { id: 'parchment', name: '양피지', kind: 'active',  desc: '액티브 6종 중' },
+  { id: 'compass',   name: '나침반', kind: 'active',  desc: '액티브 6종 중' },
+  { id: 'bell',      name: '종',     kind: 'passive', desc: '패시브 5종 중' },
+  { id: 'mirror',    name: '거울',   kind: 'passive', desc: '패시브 5종 중' }
+];
+
+/* 직업 순서: 수호성 검성 권성 치유성 호법성 궁성 마도성 정령성 살성 */
+var CLASSES = [
+  { id: 'templar', name: '수호성', short: '수', verified: true, pools: {
+    parchment: ['맹렬한 일격', '포획', '섬멸', '심판', '쇠약의 맹타', '징벌'],
+    compass:   ['연속 난타', '방패 강타', '방패 돌격', '비호의 일격', '섬광 난무', '충격 해제'],
+    bell:      ['체력 강화', '단죄의 가호', '수호의 인장', '모욕의 포효', '격앙'],
+    mirror:    ['비호의 방패', '철벽 방어', '충격 적중', '생존 의지', '고통 차단'] } },
+
+  { id: 'gladiator', name: '검성', short: '검', verified: true, pools: {
+    parchment: ['예리한 일격', '도약 찍기', '내려찍기', '발목 베기', '공중 결박', '파멸의 맹타'],
+    compass:   ['절단의 맹타', '유린의 검', '돌진 일격', '분쇄 파동', '검기 난무', '충격 해제'],
+    bell:      ['생존 자세', '피의 흡수', '공격 준비', '파괴 충동', '생존 의지'],
+    mirror:    ['보호의 갑옷', '약점 파악', '충격 적중', '노련한 반격', '살기 파열'] } },
+
+  /* 권성: 2026-07 신규 클래스 */
+  { id: 'pugilist', name: '권성', short: '권', verified: true, pools: {
+    parchment: ['폭주', '연환권', '폭렬권', '연격', '승천타', '회전각'],
+    compass:   ['비각', '지면강타', '철산고', '질풍격', '태풍연타', '충격 해제'],
+    bell:      ['폭주 증폭', '정면돌파', '정신전환', '충격타', '회생의 계약'],
+    mirror:    ['위세', '거대한 분노', '충격 적중', '경량화', '전선유지'] } },
+
+  { id: 'cleric', name: '치유성', short: '치', verified: true, pools: {
+    parchment: ['대지의 응보', '약화의 낙인', '고통의 연쇄', '단죄', '쾌유의 광휘', '벽력'],
+    compass:   ['심판의 번개', '신성한 기운', '재생의 빛', '치유의 빛', '벼락 난사', '충격 해제'],
+    bell:      ['따뜻한 가호', '주신의 은총', '불사의 장막', '집중의 기도', '생존 의지'],
+    mirror:    ['주신의 가호', '치유력 강화', '회복 차단', '찬란한 가호', '대지의 은총'] } },
+
+  { id: 'chanter', name: '호법성', short: '호', verified: true, pools: {
+    parchment: ['격파쇄', '돌진 격파', '파동격', '열파격', '암격쇄', '회전격'],
+    compass:   ['백열격', '타격쇄', '진동쇄', '쾌유의 주문', '질풍 난무', '충격 해제'],
+    bell:      ['생명의 축복', '보호진', '공격 준비', '격노의 주문', '생존 의지'],
+    mirror:    ['십자 방어', '고취의 주문', '충격 적중', '대지의 약속', '바람의 약속'] } },
+
+  { id: 'ranger', name: '궁성', short: '궁', verified: true, pools: {
+    parchment: ['저격', '올가미 화살', '송곳 화살', '파열 화살', '폭발의 덫', '속사'],
+    compass:   ['조준 화살', '표적 화살', '제압 화살', '광풍 화살', '화살 난사', '충격 해제'],
+    bell:      ['경계의 눈', '바람의 활력', '사냥꾼의 결의', '속박의 눈', '회생의 계약'],
+    mirror:    ['집중 포화', '집중의 눈', '저항의 결의', '근접 사격', '사냥꾼의 혼'] } },
+
+  { id: 'sorcerer', name: '마도성', short: '마', verified: true, pools: {
+    parchment: ['불꽃 화살', '불꽃 작살', '불꽃 폭발', '빙결 폭발', '집중의 기원', '지옥의 화염'],
+    compass:   ['얼음 사슬', '혹한의 바람', '빙결', '겨울의 속박', '화염 난사', '충격 해제'],
+    bell:      ['불의 표식', '냉기 소환', '냉기의 로브', '저항의 은혜', '회생의 계약'],
+    mirror:    ['대지의 로브', '불꽃의 로브', '정기 흡수', '강화의 은혜', '생기 증발'] } },
+
+  { id: 'spiritmaster', name: '정령성', short: '정', verified: true, pools: {
+    parchment: ['냉기 충격', '소환: 불의 정령', '협공: 저주', '소환: 땅의 정령', '공간 지배', '원소 융합'],
+    compass:   ['화염 전소', '소환: 물의 정령', '영혼의 절규', '소환: 바람의 정령', '연속 난사', '충격 해제'],
+    bell:      ['정령 타격', '정령 강림', '정령 회생', '정령 교감', '원소 결집'],
+    mirror:    ['정령 보호', '침식', '정신 집중', '연속 역류', '회생의 계약'] } },
+
+  { id: 'assassin', name: '살성', short: '살', verified: true, pools: {
+    parchment: ['빠른 베기', '암습', '심장 찌르기', '회오리 베기', '그림자 낙하', '문양 폭발'],
+    compass:   ['기습', '맹수의 포효', '침투', '섬광 베기', '폭풍 난무', '충격 해제'],
+    bell:      ['육감 극대화', '독 바르기', '강습 자세', '기습 자세', '회생의 계약'],
+    mirror:    ['빈틈 노리기', '배후 강타', '충격 적중', '방어 균열', '각오'] } }
+];
+
+/* 게임 조건 기본값 */
+var DEFAULT_RULES = {
+  baseLevel: 14,      // 액티브 기본 레벨 (스킬북 10 + 데바니온 4)
+  passiveBase: 14,    // 패시브 기본 레벨 (스킬북 10 + 데바니온 4, 장비·아르카나로 오르기 전)
+  activeCap: 20,      // 액티브 최대 레벨 (0 = 제한 없음)
+  passiveCap: 36,     // 패시브 최대 레벨 (0 = 제한 없음)
+  gearActive: 1,      // 무기·가더 1개가 액티브 스킬 한 종에 더하는 레벨
+  gearPassive: 1,     // 방어구·귀걸이·목걸이 1개가 패시브 스킬 한 종에 더하는 레벨
+  gearLines: 7,       // 방어구·귀걸이·목걸이 한 부위에 붙일 수 있는 서로 다른 패시브 수 (영웅 제작 기준)
+  ringMax: 2,         // 반지(영각 줄마다 +1)로 스킬 하나가 받을 수 있는 최대 레벨 (반지 2개)
+  cardSkills: 4,      // 카드 1장에 붙는 스킬 수 (유일 기준)
+  cardSkillMax: 4,    // 카드 1장에서 스킬 1개에 붙을 수 있는 최대 레벨
+  maxEnh: 5,          // 카드 최대 강화 단계 (유일 기준)
+  thresholds: '8,12,16,20' // 특화 해금 구간 (참고용)
+};
+
+/* 난사·난무·연타(난타)류 액티브: 무기·가더 +1을 가장 먼저 받는다 */
+function isMultiHit(name) { return /난사|난무|연타|난타/.test(String(name || '')); }
+
+/* 장비: 한 개가 스킬 한 종에만 레벨을 더한다. 체크한 개수만큼을 스킬에 나눠 준다.
+ * count는 착용 가능한 개수, type은 올릴 수 있는 스킬 종류 */
+var GEAR = [
+  { id: 'weapon',  name: '무기',   type: 'active',  count: 1 },
+  { id: 'guarder', name: '가더',   type: 'active',  count: 1 },
+  { id: 'armor',   name: '방어구', type: 'passive', count: 7 },
+  { id: 'acc',     name: '귀걸이·목걸이', type: 'passive', count: 3, min: 0 }
+];
+
+/* 반지 영각 줄에 직접 고정할 수 있는 스탯 옵션. 한 반지 안에서는 같은 옵션이 겹치지 않고, 남는 줄은 이 순서로 채운다 */
+var RING_STATS = ['공격력', '치명타', '명중'];
+
+/* 반지 영각 줄 수: 줄 하나가 액티브 스킬 한 종에 +1. 반지 두 개에 같은 스킬을 넣으면 +2 */
+var RING_GRADES = [
+  { lines: 0, name: '착용 안 함' },
+  { lines: 5, name: '유일 5줄' },
+  { lines: 6, name: '영웅 6줄' },
+  { lines: 7, name: '영웅 제작 7줄' }
+];
+
+/* 카드 등급: 스킬 수 / 최대 강화 */
+var GRADES = [
+  { id: 1, name: '일반', skills: 1, maxEnh: 2 },
+  { id: 2, name: '희귀', skills: 2, maxEnh: 3 },
+  { id: 3, name: '전승', skills: 3, maxEnh: 4 },
+  { id: 4, name: '유일', skills: 4, maxEnh: 5 }
+];
+
+/* 유일 카드 강화 단계별 누적 경험치 (메타봇 기준) */
+var ENH_EXP_UNIQUE = [0, 3000, 9000, 21000, 45000, 93000];
+
+/* 아이온2 아르카나 계산기 - 계산 엔진 (브라우저/node 공용) */
+
+var POOL_ORDER = [['parchment', 'active'], ['compass', 'active'], ['bell', 'passive'], ['mirror', 'passive']];
+var SOLVE_ORDER = ['parchment', 'compass', 'bell', 'mirror', 'grail', 'libra'];
+
+function slotName(id) {
+  for (var i = 0; i < SLOTS.length; i++) if (SLOTS[i].id === id) return SLOTS[i].name;
+  return id;
+}
+
+function gradeInfo(id) {
+  for (var i = 0; i < GRADES.length; i++) if (GRADES[i].id === +id) return GRADES[i];
+  return GRADES[GRADES.length - 1];
+}
+
+function mergePools(cls, custom) {
+  var base = cls.pools, over = (custom && custom[cls.id]) || {}, out = {};
+  Object.keys(base).forEach(function (k) { out[k] = over[k] ? over[k].slice() : base[k].slice(); });
+  return out;
+}
+
+/* 풀 -> 스킬 목록 (이름이 겹치면 앞쪽 풀 우선) */
+function buildSkills(pools) {
+  var out = [], seen = {};
+  POOL_ORDER.forEach(function (p) {
+    (pools[p[0]] || []).forEach(function (name) {
+      name = (name || '').trim();
+      if (!name || seen[name]) return;
+      seen[name] = true;
+      out.push({ name: name, pool: p[0], type: p[1], hosts: ['grail', 'libra', p[0]] });
+    });
+  });
+  return out;
+}
+
+function num(v, d) {
+  var n = parseFloat(v);
+  return isNaN(n) ? (d === undefined ? 0 : d) : n;
+}
+
+function parseThresholds(str) {
+  return String(str || '').split(/[,\s]+/).map(Number).filter(function (n) { return n > 0; }).sort(function (a, b) { return a - b; });
+}
+
+function enhExp(e) {
+  e = Math.max(0, Math.min(ENH_EXP_UNIQUE.length - 1, e | 0));
+  return ENH_EXP_UNIQUE[e];
+}
+
+/* ───────── 아르카나 -> 스킬 ───────── */
+
+function cardCheck(card, rules) {
+  var g = gradeInfo(card.grade);
+  var seen = {}, dup = false, sum = 0, filled = 0;
+  for (var i = 0; i < g.skills; i++) {
+    var r = card.rows[i] || { skill: '', lv: 1 };
+    sum += Math.max(0, num(r.lv, 1));
+    if (r.skill) {
+      filled++;
+      if (seen[r.skill]) dup = true;
+      seen[r.skill] = true;
+    }
+  }
+  var expected = g.skills + Math.min(num(card.enh, 0), g.maxEnh);
+  var over = false;
+  for (var j = 0; j < g.skills; j++) {
+    if (card.rows[j] && num(card.rows[j].lv, 1) > rules.cardSkillMax) over = true;
+  }
+  return { sum: sum, expected: expected, dup: dup, over: over, filled: filled, ok: sum === expected && !dup && !over, grade: g };
+}
+
+/* equip: 스킬별로 아르카나 밖에서 오르는 레벨(장비 + 반지)의 합 */
+function baseOf(s, rules) {
+  return s.type === 'active' ? num(rules.baseLevel) : num(rules.passiveBase);
+}
+
+function computeLevels(skills, rules, equip, cards) {
+  var arc = {};
+  SLOTS.forEach(function (slot) {
+    var c = cards[slot.id];
+    if (!c) return;
+    var g = gradeInfo(c.grade);
+    for (var i = 0; i < g.skills; i++) {
+      var r = c.rows[i];
+      if (!r || !r.skill) continue;
+      var lv = Math.max(0, num(r.lv, 1));
+      arc[r.skill] = arc[r.skill] || { sum: 0, by: [] };
+      arc[r.skill].sum += lv;
+      arc[r.skill].by.push({ slot: slot.id, lv: lv });
+    }
+  });
+  var thr = parseThresholds(rules.thresholds);
+  return skills.map(function (s) {
+    var a = arc[s.name] || { sum: 0, by: [] };
+    var base = baseOf(s, rules);
+    var eq = num(equip[s.name]);
+    var raw = base + eq + a.sum;
+    var cap = s.type === 'active' ? num(rules.activeCap) : num(rules.passiveCap);
+    var total = cap > 0 ? Math.min(raw, cap) : raw;
+    var waste = cap > 0 ? Math.max(0, raw - cap) : 0;
+    var reached = 0;
+    if (s.type === 'active') thr.forEach(function (t) { if (total >= t) reached = t; });
+    return { skill: s, base: base, equip: eq, arcana: a.sum, by: a.by, raw: raw, total: total, waste: waste, cap: cap, reached: reached };
+  });
+}
+
+/* ───────── 스킬 -> 아르카나 ───────── */
+
+/* 목표 레벨 -> 필요한 아르카나 레벨
+ * 패시브의 총 레벨 목표(gear: true)는 solvePlan이 장비 몫(gearLevels)을 자동으로 나눠 준다.
+ * modes: { active: 'total' | 'arcana', passive: 'total' | 'arcana' }
+ *   total  = 입력한 목표가 최종 스킬 레벨 (액티브·패시브 기본 + 장비 + 반지를 뺀 만큼을 아르카나로 채움)
+ *   arcana = 입력한 목표가 아르카나로 채울 레벨 그 자체 */
+function buildRequirements(skills, rules, targets, equip, modes) {
+  var out = [];
+  modes = modes || {};
+  skills.forEach(function (s) {
+    var t = targets[s.name];
+    if (t === undefined || t === null || t === '' || isNaN(parseFloat(t))) return;
+    var target = parseFloat(t);
+    var other = modes[s.type] === 'arcana' ? 0 : baseOf(s, rules) + num(equip[s.name]);
+    out.push({ name: s.name, pool: s.pool, type: s.type, hosts: s.hosts, target: target, other: other, need: Math.max(0, target - other),
+      gear: s.type === 'passive' && modes[s.type] !== 'arcana', agear: s.type === 'active' && modes[s.type] !== 'arcana' });
+  });
+  return out;
+}
+
+/* 필요 아르카나가 들어갈 수 없는 구조적 이유를 빠르게 찾는다
+ * Dp: 패시브 장비가 맡을 레벨, Da: 액티브 장비(반지·무기)가 맡을 레벨, skillCapA: 액티브 한 스킬이 장비로 받을 수 있는 최대 */
+/* 패시브 한 종이 장비로 받을 수 있는 최대 레벨 (r.gearCap, 없으면 제한 없음) */
+function capG(r) { return r.gearCap === undefined || r.gearCap === null ? Infinity : r.gearCap; }
+function structuralIssues(reqs, cards, rules, Dp, Da, skillCapA) {
+  var issues = [];
+  var maxLv = rules.cardSkillMax, per = rules.cardSkills;
+  Dp = Dp || 0; Da = Da || 0;
+  if (skillCapA === undefined) skillCapA = Da;
+  function allowOf(r) { return r.gear ? Math.min(Dp, capG(r)) : (r.agear ? Math.min(Da, skillCapA) : 0); }
+  reqs.forEach(function (r) {
+    if (r.need <= 0) return;
+    var hosts = cards.filter(function (c) { return r.hosts.indexOf(c.slot) >= 0; });
+    var cap = hosts.length * maxLv;
+    var allow = allowOf(r);
+    if (r.need - cap > allow) {
+      issues.push({ type: 'skill', name: r.name, need: r.need, cap: cap, hosts: hosts.length, gear: allow });
+    }
+  });
+  var pools = ['parchment', 'compass', 'bell', 'mirror'];
+  for (var mask = 1; mask < 16; mask++) {
+    var inMask = pools.filter(function (p, i) { return mask & (1 << i); });
+    var needSum = 0, gearP = 0, gearA = 0;
+    reqs.forEach(function (r) {
+      if (r.need > 0 && inMask.indexOf(r.pool) >= 0) {
+        needSum += r.need;
+        if (r.gear) gearP += Math.min(r.need, capG(r)); else if (r.agear) gearA += r.need;
+      }
+    });
+    if (!needSum) continue;
+    var supply = 0;
+    cards.forEach(function (c) {
+      if (c.slot === 'grail' || c.slot === 'libra' || inMask.indexOf(c.slot) >= 0) {
+        var sl = Math.max(0, per - (c.used || 0));   /* 고정한 스킬이 차지한 칸은 뺀다 */
+        supply += Math.min(sl + c.E, sl * maxLv);
+      }
+    });
+    var g = Math.min(Dp, gearP) + Math.min(Da, gearA);
+    if (needSum > supply + g) {
+      issues.push({ type: 'group', pools: inMask, need: needSum, cap: supply, gear: g });
+    }
+  }
+  return issues;
+}
+
+/* 스킬이 반지로 더 받을 수 있는 레벨 (직접 고정한 반지 줄이 있으면 그만큼 줄어든다) */
+function rcapOf(r, rules) { return r.rcap == null ? rules.ringMax : Math.max(0, r.rcap); }
+
+/* 반지·무기 몫이 정해진 뒤, 스킬별 부족분(gap)을 반지와 무기로 나눈다 */
+function allocActiveGear(gaps, W, R, rcaps) {
+  rcaps = rcaps || {};
+  function cap(n) { return rcaps[n] == null ? 2 : rcaps[n]; }
+  var names = Object.keys(gaps).filter(function (n) { return gaps[n] > 0; });
+  names.sort(function (x, y) { return gaps[y] - gaps[x]; });
+  var ring = {}, weapon = {}, left = R;
+  names.forEach(function (n) { if (left > 0 && cap(n) >= 1) { ring[n] = 1; left--; } });
+  names.forEach(function (n) { if (left > 0 && gaps[n] >= 2 && cap(n) >= 2) { ring[n] = 2; left--; } });
+  names.forEach(function (n) { var w = gaps[n] - (ring[n] || 0); if (w > 0) weapon[n] = w; });
+  return { ring: ring, weapon: weapon, W: W, R: R };
+}
+
+/* 반지 두 개로 낼 수 있는 최대 줄 수. items = [{g: 반지·무기로 받을 몫, rcap: 반지로 더 받을 수 있는 레벨, pr: 직접 고정한 줄이 있는 반지(0·1, 없으면 -1)}],
+ * f = 반지마다 남은(자동으로 쓸 수 있는) 줄 수, lines = 쓸 수 있는 줄 수 상한.
+ * 반지 하나는 한 스킬에 한 줄이라 +2는 두 반지에 모두 넣어야 하고, 한쪽 반지에 고정한 스킬은 다른 반지에만 더 넣을 수 있다. */
+function ringMaxLines(items, f, lines) {
+  var af = 0, bf = 0, c0 = 0, c1 = 0;
+  items.forEach(function (it) {
+    if (it.g < 1 || it.rcap < 1) return;
+    if (it.pr === 0) c0++; else if (it.pr === 1) c1++;
+    else { af++; if (it.g >= 2 && it.rcap >= 2) bf++; }
+  });
+  var best = 0, tmax = Math.min(bf, f[0], f[1]);
+  for (var t = 0; t <= tmax; t++) {
+    var p0 = Math.min(c1, f[0] - t), p1 = Math.min(c0, f[1] - t);
+    var v = 2 * t + p0 + p1 + Math.min(af - t, (f[0] - t - p0) + (f[1] - t - p1));
+    if (v > best) best = v;
+  }
+  return Math.min(best, lines);
+}
+
+/* 카드에 미리 둔 스킬(c.pre, 레벨 자동) 가운데 이 스킬이 차지한 칸 수 */
+function mustCountOf(r, cards) {
+  var k = 0;
+  cards.forEach(function (c) { if (c.pre && c.pre.indexOf(r.name) >= 0 && r.hosts.indexOf(c.slot) >= 0) k++; });
+  return k;
+}
+
+/*
+ * 카드 배분 탐색.
+ * reqs  : [{name, need, hosts, gear, agear}] (need > 0 만 사용).
+ *         gear가 true인 스킬(패시브)은 패시브 장비로, agear가 true인 스킬(액티브)은 반지·무기로 일부를 채울 수 있다.
+ * cards : [{slot, E}]  E = 그 카드에서 쓸 수 있는 강화 단계 상한
+ * 카드 1장은 스킬 cardSkills개가 각각 +1로 시작하고, 강화 1단계마다 +1이 한 스킬에 추가됨.
+ * 한 스킬은 카드 1장에서 최대 cardSkillMax까지.
+ * gearLevels : 패시브 장비가 나눠 줄 수 있는 레벨 총량. 패시브 필요량 합과 비교해 적은 쪽(Dp)을 장비가 채우고 나머지를 아르카나가 채운다.
+ * act : {W, R, lines, twos, f?, avoid5?}  액티브 장비 몫을 무기 W개 + 반지 R줄로 정확히 쓴다고 보고 푼다.
+ *       lines = 반지 두 개의 줄 수 합, twos = 같은 스킬에 두 반지를 모두 쓸 수 있는 최대 스킬 수
+ *       avoid5 = 끝까지 찾는 탐색(first 아님)에서 '아르카나로 받는 레벨 합이 정확히 5인 액티브(5렙 조합)'의 수를 강화 소모보다 먼저 줄인다
+ *       c5Bound = avoid5와 함께, 이미 아는 배치의 5렙 조합 수. 그보다 적은 배치 가운데 (조합 수, 강화 소모)가 가장 작은 것만 찾는다
+ * 목표: 필요한 강화 단계 합을 최소로 하는 배분.
+ */
+function solvePlan(reqsIn, cardsIn, rules, nodeLimit, gearLevels, act, deadline, first) {
+  nodeLimit = nodeLimit || 600000;
+  gearLevels = Math.max(0, Math.floor(num(gearLevels, 0)));
+  var maxLv = rules.cardSkillMax, maxSk = rules.cardSkills;
+  var cards = SOLVE_ORDER.map(function (id) {
+    return cardsIn.filter(function (c) { return c.slot === id; })[0];
+  }).filter(Boolean);
+  /* 카드에 미리 둔 스킬(c.pre, 레벨 자동)이 이미 필요량을 채우면(필요량 ≤ 그 칸 수) 풀이에 넣지 않는다. 그 칸만 차지하고 기본 +1을 받는다 */
+  var reqs = reqsIn.filter(function (r) { return r.need > 0 && r.need > mustCountOf(r, cards); });
+
+  /* 필수 칸은 아르카나가 최소 1레벨씩 채우므로 장비가 맡을 수 있는 몫은 필요량에서 그만큼 뺀 값이다 */
+  var mt = reqs.map(function (r) { return mustCountOf(r, cards); });
+  var eligNeed = 0, eligNeedA = 0;
+  reqs.forEach(function (r, i) { if (r.gear) eligNeed += Math.min(r.need - mt[i], capG(r)); else if (act && r.agear) eligNeedA += r.need - mt[i]; });
+  var Dp = Math.min(gearLevels, eligNeed);
+  var Da = act ? act.W + act.R : 0;
+  if (act && Da > eligNeedA) return { ok: false, reason: 'search', nodes: 0 };
+  var skillCapA = act ? rules.ringMax + act.W : 0;
+
+  if (!reqs.length) return { ok: true, cost: 0, cards: cards.map(function (c) { return { slot: c.slot, E: c.E, items: [], extras: 0, junk: Math.max(0, maxSk - (c.used || 0)) }; }), nodes: 0, gear: {}, gearUsed: 0, gearFree: gearLevels, actGear: null };
+
+  var issues = structuralIssues(reqs, cards, rules, Dp, Da, skillCapA);
+  if (issues.length) return { ok: false, reason: 'structure', issues: issues, nodes: 0 };
+
+  var n = reqs.length;
+  var grp = reqs.map(function (r) { return r.gear ? 1 : (act && r.agear ? 2 : 0); });
+  var av5 = !!(act && act.avoid5 && !first);
+  /* 필수 칸: 카드에 미리 둔 스킬(레벨 자동)은 그 카드에 반드시 들어가고 레벨은 1 이상.
+   * 자유 칸: 고정한 스킬·풀이에 넣지 않는 스킬이 차지하고 남은 칸은 그 카드에 붙을 수 있는 어떤 스킬이든 풀이가 정한다 */
+  var must = cards.map(function (c) { return reqs.map(function (r) { return !!(c.pre && c.pre.indexOf(r.name) >= 0 && r.hosts.indexOf(c.slot) >= 0); }); });
+  var mustN = must.map(function (row) { return row.filter(Boolean).length; });
+  var slotCap = cards.map(function (c, ci) { return Math.max(0, maxSk - (c.used || 0) - ((c.pre ? c.pre.length : 0) - mustN[ci])); });
+  var allowed = cards.map(function (c, ci) {
+    return reqs.map(function (r, si) {
+      if (must[ci][si]) return true;
+      if (r.hosts.indexOf(c.slot) < 0) return false;
+      if (c.fixedNames && c.fixedNames.indexOf(r.name) >= 0) return false;   /* 이미 그 카드에 있는 스킬은 또 넣지 못한다 */
+      return slotCap[ci] - mustN[ci] > 0;
+    });
+  });
+  /* mustFrom[ci][i] = ci번째 카드부터 남은 필수 칸 수 */
+  var mustFrom = cards.map(function (_, ci) {
+    return reqs.map(function (_, si) { var k = 0; for (var j = ci; j < cards.length; j++) if (must[j][si]) k++; return k; });
+  });
+  var anyMustFrom = mustFrom.map(function (row) { return row.some(function (k) { return k > 0; }); });
+  var capAfter = cards.map(function (_, ci) {
+    return reqs.map(function (_, si) {
+      var k = 0; for (var j = ci + 1; j < cards.length; j++) if (allowed[j][si]) k++;
+      return k * maxLv;
+    });
+  });
+  var capFrom = cards.map(function (_, ci) {
+    return reqs.map(function (_, si) {
+      var k = 0; for (var j = ci; j < cards.length; j++) if (allowed[j][si]) k++;
+      return k * maxLv;
+    });
+  });
+  var poolBit = reqs.map(function (r) { return 1 << ['parchment', 'compass', 'bell', 'mirror'].indexOf(r.pool); });
+  var gcap = reqs.map(function (r) { return capG(r); });
+
+  /* ci번째 카드 뒤의 카드들이 받아 줄 수 있는 레벨 합의 위쪽 한계 */
+  var restTot = cards.map(function (_, ci) {
+    var t = 0;
+    for (var j = ci + 1; j < cards.length; j++) t += slotCap[j] + cards[j].E;
+    return t;
+  });
+  var rcp = reqs.map(function (r) { return rcapOf(r, rules); });
+  /* 스킬 하나가 장비로 받을 수 있는 최대 레벨: 반지는 스킬마다 한 줄(두 반지에 함께 넣을 수 있는 스킬이 없으면)이고 쓰는 줄 수(R)도 넘지 못하며, 무기 몫(W)은 어느 스킬에든 갈 수 있다 */
+  var relax = grp.map(function (g, i) {
+    if (g === 1) return Math.min(Dp, gcap[i], reqs[i].need - mt[i]);
+    if (g !== 2) return 0;
+    var ringPart = Math.min(act.twos > 0 ? rcp[i] : Math.min(rcp[i], 1), act.R);
+    return Math.min(Da, ringPart + act.W, reqs[i].need - mt[i]);
+  });
+  /* 지금 상태가 완전히 같은 스킬(필요량·장비 한도·풀·들어갈 수 있는 카드가 같음)은 서로 바꿔도 같은 배치라, 한 카드 안에서 레벨이 큰 쪽을 앞에 두는 것만 본다 */
+  var statSig = reqs.map(function (r, i) { return [relax[i], grp[i], gcap[i], rcp[i], poolBit[i], r.pr == null ? -1 : r.pr, av5 ? r.need + ':' + (r.arc0 || 0) : 0].join(','); });
+  var allowSig = cards.map(function (_, ci) { return reqs.map(function (_, i) { var t = ''; for (var j = ci; j < cards.length; j++) t += must[j][i] ? '2' : (allowed[j][i] ? '1' : '0'); return t; }); });
+  /* 서로 바꿔도 같은 상태가 되는 스킬 묶음(남은 카드·장비 한도·풀이 모두 같음). 상태 열쇠는 묶음 안에서 순서를 지워 같은 상태를 한 번만 본다 */
+  var canon = cards.map(function (_, ci) {
+    var byKey = {}, order = [];
+    for (var i = 0; i < n; i++) { var k = statSig[i] + '|' + allowSig[ci][i]; if (!byKey[k]) { byKey[k] = []; order.push(k); } byKey[k].push(i); }
+    order.sort();
+    return order.map(function (k) { return byKey[k]; });
+  });
+  function stateKey(ci) {
+    var parts = [], g = canon[ci];
+    for (var a = 0; a < g.length; a++) {
+      var grpI = g[a];
+      if (grpI.length === 1) { parts.push(rem[grpI[0]]); continue; }
+      var vs = [];
+      for (var b = 0; b < grpI.length; b++) vs.push(rem[grpI[b]]);
+      vs.sort(function (x, y) { return y - x; });
+      parts.push(vs.join('.'));
+    }
+    return ci + '|' + parts.join(',');
+  }
+  var rem = reqs.map(function (r) { return r.need; });
+  /* c5Bound: 이미 아는 배치의 5렙 조합 수. 그보다 적은 배치만 찾는다(없으면 실패) */
+  var best = av5 && act.c5Bound != null ? { cost: -Infinity, c5: act.c5Bound, plan: null } : { cost: Infinity, c5: Infinity, plan: null };
+  var chosen = [];
+  var nodes = 0, aborted = false;
+  var memo = {}, dead = {};
+
+
+  /* 남은 카드(ci번째부터)로 아르카나 몫을 나눌 수 있는지 흐름으로 확인한다(필요조건).
+   * 스킬마다 장비로 못 채우는 몫(lo) 이상, 합계는 장비가 맡을 몫을 뺀 만큼(X). 카드 한 장이 낼 수 있는 양은 놓일 수 있는 스킬 수로 부풀려 잡는다. */
+  /* j번째 카드가 (mask에 속한 스킬 중) 받을 수 있는 최대 레벨 합과 쓰는 칸 수. 스킬마다 남은 필요량(rem)과 카드 한도(maxLv) 중 작은 값까지만 받는다.
+   * 스킬을 (받을 수 있는 레벨, 풀)별로 세어 둔 표(cntTab)에서 큰 레벨부터 칸 수만큼 더한다. 표는 노드마다 buildCnt로 새로 만든다 */
+  var cntTab = cards.map(function () { return new Array((maxLv + 1) * 5); });
+  var poolIdx = reqs.map(function (r) { var q = ['parchment', 'compass', 'bell', 'mirror'].indexOf(r.pool); return q < 0 ? 4 : q; });
+  function buildCnt(ci) {
+    for (var j = ci; j < cards.length; j++) {
+      var t = cntTab[j];
+      for (var z = 0; z < t.length; z++) t[z] = 0;
+      for (var i2 = 0; i2 < n; i2++) if (rem[i2] > 0 && allowed[j][i2]) t[(rem[i2] < maxLv ? rem[i2] : maxLv) * 5 + poolIdx[i2]]++;
+    }
+  }
+  function cardAbsorb(j, mask) {
+    var t = cntTab[j], left = slotCap[j], top = 0;
+    for (var v = maxLv; v >= 1 && left > 0; v--) {
+      var c = 0;
+      for (var b2 = 0; b2 < 5; b2++) if (!mask || (b2 < 4 && ((mask >> b2) & 1))) c += t[v * 5 + b2];
+      if (c > left) c = left;
+      top += c * v; left -= c;
+    }
+    absSlots = slotCap[j] - left;
+    return absSlots ? Math.min(absSlots + cards[j].E, top) : 0;
+  }
+  var absSlots = 0;
+  var FV = n + cards.length + 2, fcap = [], fseen = [], fprev = [], fq = [];
+  for (var fa = 0; fa < FV; fa++) { fcap.push(new Array(FV)); }
+  function flowAug(S, T, limit) {
+    var total = 0;
+    while (total < limit) {
+      for (var u = 0; u < FV; u++) fseen[u] = false;
+      var qh = 0, qt = 0; fq[qt++] = S; fseen[S] = true;
+      while (qh < qt && !fseen[T]) {
+        var a = fq[qh++];
+        for (var b = 0; b < FV; b++) if (!fseen[b] && fcap[a][b] > 0) { fseen[b] = true; fprev[b] = a; fq[qt++] = b; }
+      }
+      if (!fseen[T]) break;
+      var f = limit - total, v = T;
+      while (v !== S) { var pu = fprev[v]; if (fcap[pu][v] < f) f = fcap[pu][v]; v = pu; }
+      v = T;
+      while (v !== S) { var pw = fprev[v]; fcap[pw][v] -= f; fcap[v][pw] += f; v = pw; }
+      total += f;
+    }
+    return total;
+  }
+  function flowOk(ci, s0, s1, s2) {
+    var K = cards.length, SRC = n + K, SNK = n + K + 1, i, j, sumLo = 0;
+    for (var x = 0; x < FV; x++) for (var y = 0; y < FV; y++) fcap[x][y] = 0;
+    var any = false;
+    for (i = 0; i < n; i++) {
+      if (rem[i] <= 0) continue;
+      any = true;
+      var lo = Math.max(0, rem[i] - relax[i]);
+      sumLo += lo;
+      fcap[SRC][i] = lo;
+      for (j = ci; j < K; j++) if (allowed[j][i]) fcap[i][n + j] = rem[i] < maxLv ? rem[i] : maxLv;
+    }
+    if (!any) return true;
+    for (j = ci; j < K; j++) {
+      fcap[n + j][SNK] = cardAbsorb(j, 0);
+    }
+    var X = s0 + (s1 - Dp) + (s2 - Da);
+    if (X < sumLo) return false;
+    if (flowAug(SRC, SNK, sumLo) < sumLo) return false;
+    if (X === sumLo) return true;
+    for (i = 0; i < n; i++) if (rem[i] > 0) fcap[SRC][i] += rem[i] - Math.max(0, rem[i] - relax[i]);
+    return flowAug(SRC, SNK, X - sumLo) >= X - sumLo;
+  }
+
+  /* 반지는 두 개이고 반지 하나는 한 스킬에 한 줄만 쓸 수 있다. 무기 몫 W를 뺀 나머지를 반지가 낼 수 있는가 */
+  function actOk() {
+    if (act.f) {
+      var items = [];
+      for (var q = 0; q < n; q++) if (grp[q] === 2 && rem[q] >= 1) items.push({ g: rem[q], rcap: rcp[q], pr: reqs[q].pr });
+      return Da - act.W <= ringMaxLines(items, act.f, act.lines);
+    }
+    var a = 0, b = 0;
+    for (var i = 0; i < n; i++) if (grp[i] === 2) { if (rem[i] >= 1 && rcp[i] >= 1) a++; if (rem[i] >= 2 && rcp[i] >= 2) b++; }
+    return Da - act.W <= Math.min(act.lines, a + Math.min(act.twos, b));
+  }
+
+  /* 5렙 조합(액티브가 아르카나로 받은 레벨 합이 정확히 5)의 수. 앞으로 카드를 더 받을 수 없는 스킬만 센 값은 지금까지의 배분에서 정해지는 하한이다 */
+  function frozenC5(ci) {
+    var c = 0;
+    for (var q = 0; q < n; q++) if (grp[q] === 2 && (rem[q] === 0 || capFrom[ci][q] === 0) && (reqs[q].arc0 || 0) + reqs[q].need - rem[q] === 5) c++;
+    return c;
+  }
+
+  function dfs(ci, cost) {
+    if (aborted) return;
+    var s0 = 0, s1 = 0, s2 = 0, i;
+    for (i = 0; i < n; i++) { if (grp[i] === 1) s1 += rem[i]; else if (grp[i] === 2) s2 += rem[i]; else s0 += rem[i]; }
+    /* 장비가 맡을 몫보다 아르카나를 더 쓰면 의미가 없다 */
+    if (s1 < Dp || s2 < Da) return;
+    if (s0 === 0 && s1 === Dp && s2 === Da) {
+      var capOk = !anyMustFrom[ci];   /* 아직 못 채운 필수 칸이 남았으면 안 된다 */
+      for (i = 0; i < n; i++) { if (grp[i] === 1 && rem[i] > gcap[i]) { capOk = false; break; } }
+      if (capOk && act) { var wn = 0; for (i = 0; i < n; i++) if (grp[i] === 2) wn += Math.max(0, rem[i] - rcp[i]); if (wn > act.W) capOk = false; }
+      
+      var c5 = 0;
+      if (capOk && av5) for (i = 0; i < n; i++) if (grp[i] === 2 && (reqs[i].arc0 || 0) + reqs[i].need - rem[i] === 5) c5++;
+      if (capOk && (!act || actOk()) && (av5 ? (c5 < best.c5 || (c5 === best.c5 && cost < best.cost)) : cost < best.cost)) {
+        best.cost = cost;
+        best.c5 = c5;
+        best.plan = [];
+        for (var k = 0; k < cards.length; k++) best.plan.push(k < ci ? (chosen[k] || []).slice() : []);
+        if (first) aborted = true;   /* 가능 여부만 볼 때는 처음 찾은 배분에서 멈춘다 */
+      }
+      return;
+    }
+    if (ci >= cards.length) return;
+    var key = stateKey(ci);
+    /* 아직 배분을 하나도 못 찾은 동안 끝까지 훑고도 실패한 상태는 비용과 상관없이 다시 볼 필요가 없다 */
+    if (dead[key]) return;
+    if (memo[key] !== undefined && memo[key] <= cost) return;
+    if (++nodes > nodeLimit || (deadline && (nodes & 511) === 0 && Date.now() > deadline)) { aborted = true; return; }
+    var sum = s0 + s1 + s2;
+    var basePts = 0;
+    for (var j = ci; j < cards.length; j++) {
+      var cnt = 0;
+      for (i = 0; i < n; i++) if (rem[i] > 0 && allowed[j][i]) cnt++;
+      basePts += Math.min(slotCap[j], cnt);
+    }
+    var lb = Math.max(0, sum - Dp - Da - basePts);
+    if (av5) {
+      var lc = frozenC5(ci);
+      if (lc > best.c5 || (lc === best.c5 && cost + lb >= best.cost)) return;
+    } else if (cost + lb >= best.cost) return;
+    /* 남은 카드가 풀 묶음마다 채울 수 있는 최대 레벨보다 필요량이 많으면 불가능 */
+    buildCnt(ci);
+    for (var mask = 1; mask < 16; mask++) {
+      var nd = 0, g1 = 0, g2 = 0;
+      for (i = 0; i < n; i++) {
+        if (rem[i] > 0 && (mask & poolBit[i])) { nd += rem[i]; if (grp[i] === 1) g1 += Math.min(rem[i], gcap[i]); else if (grp[i] === 2) g2 += rem[i]; }
+      }
+      if (!nd) continue;
+      nd -= Math.min(Dp, g1) + Math.min(Da, g2);
+      if (nd <= 0) continue;
+      var sup = 0, supSl = 0;
+      for (var jj = ci; jj < cards.length; jj++) {
+        sup += cardAbsorb(jj, mask);
+        supSl += absSlots;
+      }
+      if (nd > sup) return;
+      /* 같은 묶음의 스킬이 장비 몫을 뺀 나머지를 받으려면 필요한 칸 수도 남은 카드 칸 수를 넘을 수 없다 */
+      var nsl = 0;
+      for (i = 0; i < n; i++) if (rem[i] > 0 && (mask & poolBit[i])) { var ov2 = rem[i] - relax[i]; if (ov2 > 0) nsl += Math.ceil(ov2 / maxLv); }
+      if (nsl > supSl) return;
+    }
+    /* 장비가 맡을 수 있는 몫을 뺀 나머지를 아르카나 칸으로 받으려면 칸(스킬 자리)이 몇 개나 필요한지 센다 */
+    var needSl = 0;
+    for (i = 0; i < n; i++) { var ov = rem[i] - relax[i]; if (ov > 0) needSl += Math.ceil(ov / maxLv); }
+    var slotsRest = 0;
+    for (var jc = ci; jc < cards.length; jc++) slotsRest += slotCap[jc];
+    if (needSl > slotsRest) return;
+    if (ci < cards.length - 1 && !flowOk(ci, s0, s1, s2)) return;
+    var ex1 = 0, ex2 = 0;
+    for (i = 0; i < n; i++) {
+      var e = rem[i] - capFrom[ci][i];
+      if (e > 0) { if (!grp[i]) return; if (grp[i] === 1) { if (e > gcap[i]) return; ex1 += e; } else ex2 += e; }
+      if (rem[i] < mustFrom[ci][i]) return;   /* 필수 칸마다 1레벨 이상은 받아야 한다 */
+    }
+    if (ex1 > Dp || ex2 > Da) return;
+    memo[key] = cost;
+
+    var cand = [];
+    for (i = 0; i < n; i++) if (rem[i] > 0 && allowed[ci][i]) cand.push(i);
+    var sg = {};
+    cand.forEach(function (x) { sg[x] = rem[x] + '|' + statSig[x] + '|' + allowSig[ci][x]; });
+    cand.sort(function (a, b) { return (rem[b] - rem[a]) || (sg[a] < sg[b] ? -1 : (sg[a] > sg[b] ? 1 : 0)) || (a - b); });
+    var sameAsPrev = cand.map(function (x, k) { return k > 0 && sg[cand[k - 1]] === sg[x]; });
+    var lvAt = [];
+    var E = cards[ci].E;
+    var pat = [];
+
+    /* 카드들이 합쳐서 받아야 할 몫: 장비 몫을 뺀 나머지를 정확히 채워야 한다(묶음별로도 같다) */
+    var XG = [s0, s1 - Dp, s2 - Da];
+    var X = XG[0] + XG[1] + XG[2];
+    var needHere = X - restTot[ci], lastCard = ci === cards.length - 1;
+    var cl = cand.length, mnL = [], sufHi = [], sufMand = [], sufHiG = [[], [], []];
+    sufHi[cl] = 0; sufMand[cl] = 0; sufHiG[0][cl] = 0; sufHiG[1][cl] = 0; sufHiG[2][cl] = 0;
+    for (var cq = cl - 1; cq >= 0; cq--) {
+      var sq = cand[cq], hq = Math.min(maxLv, rem[sq]), gq = grp[sq];
+      mnL[cq] = Math.max(must[ci][sq] ? 1 : 0, rem[sq] - capAfter[ci][sq] - relax[sq]);
+      sufHi[cq] = sufHi[cq + 1] + hq;
+      sufMand[cq] = sufMand[cq + 1] + (mnL[cq] > 0 ? 1 : 0);
+      for (var gg = 0; gg < 3; gg++) sufHiG[gg][cq] = sufHiG[gg][cq + 1] + (gg === gq ? hq : 0);
+    }
+    var tg = [0, 0, 0];
+
+    function gen(k, used, extra, tot) {
+      if (aborted) return;
+      if (tot > X) return;
+      if (used + sufMand[k] > slotCap[ci]) return;
+      var slotsLeft = slotCap[ci] - used;
+      var cap = Math.min(slotsLeft * maxLv, slotsLeft + E - extra);
+      if (tot + Math.min(sufHi[k], cap) < needHere) return;
+      for (var g3 = 0; g3 < 3; g3++) {
+        if (tg[g3] > XG[g3]) return;
+        if (lastCard && tg[g3] + Math.min(sufHiG[g3][k], cap) < XG[g3]) return;
+      }
+      if (k === cl) {
+        chosen[ci] = pat.slice();
+        for (var p = 0; p < pat.length; p++) rem[pat[p].si] -= pat[p].lv;
+        dfs(ci + 1, cost + extra);
+        for (var q = 0; q < pat.length; q++) rem[pat[q].si] += pat[q].lv;
+        return;
+      }
+      var si = cand[k], gi = grp[si];
+      var minLv = mnL[k];
+      var hi = Math.min(maxLv, rem[si]);
+      var lvs = [], lvCap = sameAsPrev[k] ? lvAt[k - 1] : 99;
+      for (var l0 = Math.min(hi, lvCap); l0 >= minLv; l0--) lvs.push(l0);
+      for (var li = 0; li < lvs.length; li++) {
+        var lv = lvs[li];
+        lvAt[k] = lv;
+        if (lv === 0) { gen(k + 1, used, extra, tot); continue; }
+        if (used >= slotCap[ci]) continue;
+        var ex = extra + (lv - 1);
+        if (ex > E) continue;
+        pat.push({ si: si, lv: lv });
+        tg[gi] += lv;
+        gen(k + 1, used + 1, ex, tot + lv);
+        tg[gi] -= lv;
+        pat.pop();
+      }
+    }
+    gen(0, 0, 0, 0);
+    chosen[ci] = [];
+    if (!aborted && !best.plan) dead[key] = true;
+  }
+
+  dfs(0, 0);
+
+  if (!best.plan) {
+    return { ok: false, reason: aborted ? 'limit' : 'search', nodes: nodes };
+  }
+  var outCards = cards.map(function (c, ci) {
+    var items = best.plan[ci].map(function (p) { return { name: reqs[p.si].name, lv: p.lv }; });
+    var extras = 0;
+    items.forEach(function (it) { extras += it.lv - 1; });
+    return { slot: c.slot, E: c.E, items: items, extras: extras, junk: Math.max(0, maxSk - (c.used || 0) - items.length) };
+  });
+  /* 아르카나가 못 채운 만큼이 장비 몫 */
+  var gear = {}, gaps = {}, rcaps = {};
+  reqs.forEach(function (r, si) {
+    if (grp[si] === 2) rcaps[r.name] = rcp[si];
+    var got = 0;
+    best.plan.forEach(function (card) { card.forEach(function (p) { if (p.si === si) got += p.lv; }); });
+    var g = r.need - got;
+    if (g <= 0) return;
+    if (grp[si] === 1) gear[r.name] = g;
+    else if (grp[si] === 2) gaps[r.name] = g;
+  });
+  var enhCost = 0;
+  outCards.forEach(function (c) { enhCost += c.extras; });
+  return { ok: true, cost: enhCost, c5: av5 ? best.c5 : undefined, cards: outCards, nodes: nodes, exhausted: aborted, gear: gear, gearUsed: Dp, gearFree: gearLevels - Dp,
+    actGear: act ? allocActiveGear(gaps, act.W, act.R, rcaps) : null };
+}
+
+/* 직접 고정한 반지 줄을 필요량 목록에 반영한다: r.pin = 고정한 줄 수(그만큼 필요량 단계가 내려감), r.rcap = 반지로 더 받을 수 있는 레벨.
+ * 한쪽 반지에만 고정한 스킬은 같은 스킬을 다른 반지에 또 넣어야 +1을 더 받는데, 그 반지에 남은 줄이 없으면 더 받을 수 없다. */
+function applyRingPins(reqs, snap, L, rules) {
+  var free = [(+L[0] || 0) - snap[0].length, (+L[1] || 0) - snap[1].length];
+  reqs.forEach(function (r) {
+    var in0 = snap[0].indexOf(r.name) >= 0, in1 = snap[1].indexOf(r.name) >= 0, pc = (in0 ? 1 : 0) + (in1 ? 1 : 0);
+    r.pin = (r.pin || 0) + pc;
+    r.rcap = Math.max(0, rules.ringMax - pc);
+    r.pr = pc === 1 ? (in0 ? 0 : 1) : -1;
+    if (pc === 1 && free[in0 ? 1 : 0] <= 0) r.rcap = 0;
+  });
+  return reqs;
+}
+
+/* 반지 두 개의 줄에 액티브를 나눈다. 두 줄(+2)인 스킬은 두 반지에 모두, 한 줄인 스킬은 남은 줄이 더 많은 반지에 넣는다(직접 고정한 줄이 있는 반지에는 같은 스킬을 또 넣지 않는다).
+ * auto[이름] = 풀이가 정한 반지 레벨, names = 스킬 순서, L = 반지별 줄 수, snap = 반지별로 직접 고정한 줄(액티브 스킬 이름과 스탯 이름 모두, 줄을 차지함)
+ * cap = 반지별로 액티브에 쓸 수 있는 줄 수(풀이가 쓴 장비의 f). 공격력 줄을 남겨 둔 풀이는 반지마다 다르므로 그 값을 따라야 한다. 없으면 고정 줄을 뺀 나머지 전부.
+ * 반환: 반지별 자동 배치 이름 목록 */
+function splitRings(auto, names, L, snap, cap) {
+  var rg = [[], []], singles = [];
+  names.forEach(function (n) {
+    var r = auto[n] || 0;
+    if (r >= 2) { rg[0].push(n); rg[1].push(n); } else if (r === 1) singles.push(n);
+  });
+  function freeOf(i) { return (cap && cap[i] != null ? cap[i] : L[i] - snap[i].length) - rg[i].length; }
+  function okRings(n) { return [0, 1].filter(function (i) { return snap[i].indexOf(n) < 0; }); }
+  /* 갈 수 있는 반지가 하나뿐인 스킬(다른 반지에 고정한 스킬)을 먼저 놓고, 나머지는 남은 줄이 더 많은 반지에 넣는다 */
+  singles.filter(function (n) { return okRings(n).length === 1; }).forEach(function (n) { rg[okRings(n)[0]].push(n); });
+  singles.filter(function (n) { return okRings(n).length === 2; }).forEach(function (n) { rg[freeOf(0) >= freeOf(1) ? 0 : 1].push(n); });
+  return rg;
+}
+
+/* 무기·가더 +1은 난사·난무·연타류 액티브가 필요할 때 가장 먼저 받는다(필요량이 큰 스킬부터 한 개씩 돌아가며).
+ * 받은 몫만큼 그 스킬의 필요량을 줄인 목록과 스킬별 몫을 돌려준다. 해당하는 스킬이 없으면 null. */
+function presetWeapons(reqs, pieces, cards) {
+  var cand = [];
+  /* 카드에 미리 둔 칸(cards의 pre)이 채우는 레벨은 무기 몫에서 뺀다 */
+  function room(r) { return r.need - (cards ? mustCountOf(r, cards) : 0); }
+  reqs.forEach(function (r, i) { if (r.need > 0 && r.agear && !r.gear && isMultiHit(r.name) && room(r) > 0) cand.push(i); });
+  if (!cand.length || pieces <= 0) return null;
+  cand.sort(function (x, y) { return (reqs[y].need - reqs[x].need) || (x - y); });
+  var got = {}, left = pieces, used = 0, progress = true;
+  while (left > 0 && progress) {
+    progress = false;
+    for (var k = 0; k < cand.length && left > 0; k++) {
+      var r = reqs[cand[k]];
+      if ((got[r.name] || 0) < room(r)) { got[r.name] = (got[r.name] || 0) + 1; left--; used++; progress = true; }
+    }
+  }
+  if (!used) return null;
+  return { reqs: reqs.map(function (r) { return got[r.name] ? Object.assign({}, r, { need: r.need - got[r.name] }) : r; }), pre: got, used: used };
+}
+
+/*
+ * 액티브 장비(반지·무기)까지 함께 푼다. 채우는 순서는 무기·가더 > 아르카나 > 반지.
+ * 무기·가더를 고른 경우 +1을 전부 액티브에 쓰고(난사·난무·연타류가 필요하면 그 스킬에 먼저), 남은 몫에서 반지를 가장 적게 쓰는 R을 찾는다. 나머지는 아르카나가 채운다.
+ * rules.gearFirst === 0 이면 예전처럼 무기를 가장 적게 쓰는 W를 먼저 찾는다.
+ * ac : {pieces, lines, twos, f?, noPreset?}  무기·가더 개수, 반지 줄 수 합, 두 반지에 함께 넣을 수 있는 최대 스킬 수, noPreset이면 난사류 먼저 주기를 하지 않고 무기를 자유롭게 나눈다
+ * 장비를 가장 많이 써도 안 되는 목표는 한 번의 탐색으로 불가능 판정한다.
+ */
+function solveBest(reqsIn, cardsIn, rules, nodeLimit, gearLevels, ac, deadline, first) {
+  /* 미리 둔 카드 칸만으로 이미 채워지는 스킬은 풀이에서 뺀다 */
+  if (cardsIn.some(function (c) { return c.pre && c.pre.length; })) reqsIn = reqsIn.filter(function (r) { return !(r.need > 0 && r.need <= mustCountOf(r, cardsIn)); });
+  var pre = null;
+  if (ac && ac.pieces > 0 && rules.gearFirst !== 0 && !ac.noPreset) {
+    pre = presetWeapons(reqsIn, ac.pieces, cardsIn);
+    if (pre) { reqsIn = pre.reqs; ac = Object.assign({}, ac, { pieces: ac.pieces - pre.used }); }
+  }
+  var res = solveBestCore(reqsIn, cardsIn, rules, nodeLimit, gearLevels, ac, deadline, first);
+  if (pre && res.ok) {
+    var ag = res.actGear || (res.actGear = { ring: {}, weapon: {}, W: 0, R: 0 });
+    Object.keys(pre.pre).forEach(function (nm) { ag.weapon[nm] = (ag.weapon[nm] || 0) + pre.pre[nm]; });
+    ag.W += pre.used;
+  }
+  return res;
+}
+
+function solveBestCore(reqsIn, cardsIn, rules, nodeLimit, gearLevels, ac, deadline, first) {
+  var rq = reqsIn.filter(function (r) { return r.need > 0; });
+  var agReqs = rq.filter(function (r) { return r.agear && !r.gear; });
+  if (!ac || !agReqs.length) return solvePlan(reqsIn, cardsIn, rules, nodeLimit, gearLevels, null, deadline, first);
+  var needA = 0, a = 0, b = 0;
+  /* 카드에 미리 둔 칸이 이미 채우는 레벨은 장비가 맡을 몫에서 뺀다 */
+  function eff(r) { return r.need - mustCountOf(r, cardsIn); }
+  agReqs.forEach(function (r) { needA += eff(r); var rc = rcapOf(r, rules); if (rc >= 1) a++; if (eff(r) >= 2 && rc >= 2) b++; });
+  var ringCap = ac.f ? ringMaxLines(agReqs.map(function (r) { return { g: eff(r), rcap: rcapOf(r, rules), pr: r.pr }; }), ac.f, ac.lines) : Math.min(ac.lines, a + Math.min(ac.twos, b));
+  var nodes = 0;
+  function run(W, R, f, av, c5b, lim) {
+    var r = solvePlan(reqsIn, cardsIn, rules, lim || nodeLimit, gearLevels, { W: W, R: R, lines: ac.lines, twos: ac.twos, f: ac.f, avoid5: !!av, c5Bound: c5b }, deadline, f);
+    nodes += r.nodes || 0;
+    return r;
+  }
+  var Wmax = Math.min(ac.pieces, needA);
+  var top = run(Wmax, Math.min(ringCap, needA - Wmax), true);
+  if (!top.ok || first) { top.nodes = nodes; return top; }   /* first: 가능 여부만 본다. 무기·반지를 가장 적게 쓰는 배분은 찾지 않는다 */
+  /* 무기 몫은 최대(gearFirst 끔: 가장 적게)로 정하고, 그 몫에서 반지를 가장 적게 쓰는 배분은 '되는가'만 묻는 탐색으로 찾은 뒤 강화 소모가 가장 적은 배치를 한 번만 끝까지 찾는다 */
+  var okW = Wmax, okR = Math.min(ringCap, needA - Wmax), okRes = top;
+  if (rules.gearFirst === 0) {
+    for (var W = 0; W < Wmax; W++) {
+      var Rh = Math.min(ringCap, needA - W), rw = run(W, Rh, true);
+      if (rw.ok) { okW = W; okR = Rh; okRes = rw; break; }
+    }
+  }
+  var lo = 0, hi = okR;
+  while (lo < hi) {
+    var mid = (lo + hi) >> 1, r = run(okW, mid, true);
+    if (r.ok) { hi = mid; okR = mid; okRes = r; } else lo = mid + 1;
+  }
+  /* 정해진 W·R로 강화 소모가 가장 적은 배치를 끝까지 찾는다 */
+  var fin = run(okW, okR, false, false);
+  var out = fin.ok ? fin : okRes;   /* 끝까지 못 찾았으면 앞서 되는 것을 확인한 배치를 쓴다 */
+  /* 같은 W·R에서 5렙 조합(액티브가 아르카나로 받는 레벨 합이 정확히 5)이 더 적은 배치가 있으면 그것을 쓴다. 강화 소모가 가장 적은 배치(fin)가 이미 아는 상한이다 */
+  if (ac.avoid5 && fin.ok && !fin.exhausted) {
+    var c0 = countC5(fin, rq);
+    if (c0 > 0) {
+      var alt = run(okW, okR, false, true, c0, nodeLimit ? Math.min(nodeLimit, C5_NODES) : C5_NODES);
+      if (alt.ok) out = alt;
+    }
+  }
+  if (ac.avoid5 && out.ok) out.c5 = countC5(out, rq);
+  out.nodes = nodes;
+  return out;
+}
+/* 5렙 조합을 줄이는 두 번째 탐색의 노드 한도. 대부분은 수천 노드 안에 끝나고, 넘으면 그때까지 찾은 가장 나은 배치를 쓴다 */
+var C5_NODES = 4000;
+/* 액티브(반지·무기를 받는 스킬) 가운데 아르카나로 받은 레벨 합이 정확히 5인 스킬의 수 */
+function countC5(res, rq) {
+  var tot = {};
+  res.cards.forEach(function (c) { c.items.forEach(function (it) { tot[it.name] = (tot[it.name] || 0) + it.lv; }); });
+  var c = 0;
+  rq.forEach(function (r) { if (r.agear && !r.gear && r.need > 0 && (r.arc0 || 0) + (tot[r.name] || 0) === 5) c++; });
+  return c;
+}
+
+/*
+ * 목표를 입력하지 않은 스킬의 레벨 분포.
+ * 카드에 목표 스킬을 넣고 남은 자유 칸은 그 카드에 붙을 수 있는 다른 스킬 가운데 무작위로 채워진다고 보고,
+ * 칸마다 +1씩만 더한다 (남는 강화는 반영하지 않는 최소 기준).
+ * planCards : solvePlan 결과의 cards. 스킬이 하나도 없는 카드는 쓰지 않는 카드라 제외한다.
+ * 반환: skills[이름] = { dist: [레벨 +k가 될 확률], mean, max }, cases = 자유 칸이 채워지는 경우의 수
+ */
+function binom(n, k) {
+  k = Math.min(k, n - k);
+  var r = 1;
+  for (var i = 1; i <= k; i++) r = r * (n - k + i) / i;
+  return Math.round(r);
+}
+function randomFill(skills, planCards, excludeNames, type) {
+  var ex = {};
+  (excludeNames || []).forEach(function (n) { ex[n] = true; });
+  var infos = [], cases = 1, slots = 0;
+  planCards.forEach(function (pc) {
+    if (!pc.items.length || pc.junk <= 0) return;
+    var on = {};
+    pc.items.forEach(function (it) { on[it.name] = true; });
+    var cand = skills.filter(function (s) { return !on[s.name] && s.hosts.indexOf(pc.slot) >= 0; });
+    var f = Math.min(pc.junk, cand.length);
+    if (!f) return;
+    /* 이 카드의 자유 칸이 해당 유형(패시브/액티브)의 남은 스킬에 닿지 않으면 경우의 수와 칸 수에서 뺀다 */
+    if (!cand.some(function (s) { return s.type === type && !ex[s.name]; })) return;
+    infos.push({ slot: pc.slot, cand: cand, f: f });
+    cases *= binom(cand.length, f);
+    slots += f;
+  });
+  var out = {};
+  skills.forEach(function (s) {
+    if (s.type !== type || ex[s.name]) return;
+    var dist = [1];
+    infos.forEach(function (c) {
+      if (!c.cand.some(function (x) { return x.name === s.name; })) return;
+      var p = c.f / c.cand.length, nd = [];
+      for (var k = 0; k <= dist.length; k++) nd.push(0);
+      dist.forEach(function (v, k) { nd[k] += v * (1 - p); nd[k + 1] += v * p; });
+      dist = nd;
+    });
+    var mean = 0;
+    dist.forEach(function (v, k) { mean += v * k; });
+    out[s.name] = { dist: dist, mean: mean, max: dist.length - 1 };
+  });
+  return { skills: out, cases: cases, slots: slots, cards: infos.length };
+}
+
+/*
+ * randomFill에 카드의 남는 강화를 더한 분포.
+ * 자유 칸은 그 카드에 붙을 수 있는 다른 스킬이 무작위로 채우고, 카드마다 쓰고 남은 강화(E - 필요 강화)는
+ * 한 단계씩 카드의 스킬 가운데 아직 최대 레벨이 아닌 것에 무작위로 붙는다고 본다.
+ * 자유 칸에 들어간 스킬들은 서로 같은 조건이므로, 카드 모양(목표 스킬 레벨 + 자유 칸 수)만으로 한 칸의 최종 레벨 분포를 구한다.
+ */
+function randomFillEnh(skills, planCards, excludeNames, type, rules) {
+  var ex = {}, maxLv = rules.cardSkillMax;
+  (excludeNames || []).forEach(function (n) { ex[n] = true; });
+  var infos = [], cases = 1, slots = 0, leftover = 0;
+  planCards.forEach(function (pc) {
+    if (pc.junk <= 0) return;
+    var on = {};
+    pc.items.forEach(function (it) { on[it.name] = true; });
+    var cand = skills.filter(function (s) { return !on[s.name] && s.hosts.indexOf(pc.slot) >= 0; });
+    var f = Math.min(pc.junk, cand.length);
+    if (!f) return;
+    if (!cand.some(function (s) { return s.type === type && !ex[s.name]; })) return;
+    /* 카드 위 스킬 레벨: 목표 스킬(계획 그대로) + 자유 칸 f개(+1) */
+    var lv0 = pc.items.map(function (it) { return it.lv; });
+    for (var q = 0; q < f; q++) lv0.push(1);
+    var R = Math.max(0, (pc.E || 0) - (pc.extras || 0));
+    var states = {}; states[lv0.join(',')] = 1;
+    for (var step = 0; step < R; step++) {
+      var nx = {};
+      Object.keys(states).forEach(function (key) {
+        var pr = states[key], lv = key.split(',').map(Number), open = [];
+        lv.forEach(function (v, i) { if (v < maxLv) open.push(i); });
+        if (!open.length) { nx[key] = (nx[key] || 0) + pr; return; }
+        open.forEach(function (i) {
+          var l2 = lv.slice(); l2[i]++;
+          var k2 = l2.join(',');
+          nx[k2] = (nx[k2] || 0) + pr / open.length;
+        });
+      });
+      states = nx;
+    }
+    /* 자유 칸 한 개의 최종 레벨 분포 (칸끼리 같은 조건이라 평균) */
+    var d = [];
+    for (var L = 0; L <= maxLv; L++) d.push(0);
+    Object.keys(states).forEach(function (key) {
+      var lv = key.split(',').map(Number);
+      for (var m = lv0.length - f; m < lv.length; m++) d[lv[m]] += states[key] / f;
+    });
+    infos.push({ slot: pc.slot, cand: cand, f: f, d: d });
+    cases *= binom(cand.length, f);
+    slots += f; leftover += R;
+  });
+  var out = {};
+  skills.forEach(function (s) {
+    if (s.type !== type || ex[s.name]) return;
+    var dist = [1];
+    infos.forEach(function (c) {
+      if (!c.cand.some(function (x) { return x.name === s.name; })) return;
+      var p = c.f / c.cand.length;
+      var step = [1 - p];
+      for (var L = 1; L <= maxLv; L++) step.push(p * c.d[L]);
+      var nd = [];
+      for (var k = 0; k < dist.length + step.length - 1; k++) nd.push(0);
+      dist.forEach(function (v, i) { step.forEach(function (w, j) { nd[i + j] += v * w; }); });
+      dist = nd;
+    });
+    while (dist.length > 1 && dist[dist.length - 1] < 1e-12) dist.pop();
+    var mean = 0;
+    dist.forEach(function (v, k) { mean += v * k; });
+    out[s.name] = { dist: dist, mean: mean, max: dist.length - 1 };
+  });
+  return { skills: out, cases: cases, slots: slots, cards: infos.length, leftover: leftover };
+}
+
+/* 달성 불가 시: 목표를 가장 적게 낮춰 가능한 안을 찾는다.
+ * 패시브 목표를 지키고 액티브를 먼저 낮춘다. 액티브는 ladder(필요량 단계, 예 [6, 2, 0] = 20·16·14레벨)를 따라 한 단계씩 낮추고,
+ * 가능해지면 낮춘 스킬을 패시브 먼저, 액티브 나중 순서로 한 단계씩 다시 올려 본다. */
+function planWithFallback(reqsIn, cardsIn, rules, gearLevels, ac, opts) {
+  opts = opts || {};
+  var ladder = (opts.ladder || []).slice().sort(function (x, y) { return y - x; });
+  var t0 = Date.now(), deadline = t0 + (opts.budgetMs || 5000), firstDeadline = t0 + Math.min(2500, (opts.budgetMs || 5000) / 2);
+  var res = solveBest(reqsIn, cardsIn, rules, 0, gearLevels, ac, firstDeadline);
+  if (res.ok) return { ok: true, plan: res, reqs: reqsIn };
+  var cur = reqsIn.map(function (r) { return Object.assign({}, r); });
+  /* 직접 고정한 반지 줄(r.pin)만큼 필요량 단계도 내려간다 */
+  function lad(r) { var out = []; ladder.forEach(function (x) { var v = Math.max(0, x - (r.pin || 0)); if (out.indexOf(v) < 0) out.push(v); }); return out; }
+  function down(r) {
+    var L = lad(r);
+    if (r.agear && L.length) { for (var i = 0; i < L.length; i++) if (L[i] < r.need) return L[i]; return r.need; }
+    return r.need - 1;
+  }
+  function up(r, orig) {
+    var L = lad(r);
+    if (r.agear && L.length) { for (var i = L.length - 1; i >= 0; i--) if (L[i] > r.need && L[i] <= orig.need) return L[i]; return r.need; }
+    return r.need < orig.need ? r.need + 1 : r.need;
+  }
+  /* 값싼 사전 검사: 장비를 최대로 써도 용량이 모자라면 탐색하지 않는다 */
+  var cardsOrd = SOLVE_ORDER.map(function (id) { return cardsIn.filter(function (c) { return c.slot === id; })[0]; }).filter(Boolean);
+  function structOk(list) {
+    var rq = list.filter(function (r) { return r.need > 0; }), eP = 0, nA = 0, a = 0, b = 0;
+    rq.forEach(function (r) { if (r.gear) eP += Math.min(r.need, capG(r)); else if (r.agear && ac) { nA += r.need; var rc = rcapOf(r, rules); if (rc >= 1) a++; if (r.need >= 2 && rc >= 2) b++; } });
+    var Da = ac ? Math.min(nA, ac.pieces + Math.min(ac.lines, a + Math.min(ac.twos, b))) : 0;
+    return structuralIssues(rq, cardsOrd, rules, Math.min(gearLevels, eP), Da, rules.ringMax + (ac ? ac.pieces : 0)).length === 0;
+  }
+  function attempt(list) {
+    if (!structOk(list)) return { ok: false };
+    return solveBest(list, cardsIn, rules, 30000, gearLevels, ac, deadline);
+  }
+  var found = null;
+  for (var iter = 0; iter < 300 && Date.now() < deadline; iter++) {
+    /* 액티브가 남아 있으면 액티브부터, 없으면 패시브. 필요량이 큰 스킬을 먼저 */
+    var idx = -1, bestNeed = 0, anyAct = cur.some(function (r) { return r.agear && !r.gear && r.need > 0; });
+    cur.forEach(function (r, i) {
+      if (r.need <= 0) return;
+      if (anyAct && !(r.agear && !r.gear)) return;
+      if (r.need >= bestNeed) { bestNeed = r.need; idx = i; }
+    });
+    if (idx < 0) break;
+    cur[idx].need = down(cur[idx]);
+    var r2 = attempt(cur);
+    if (r2.ok) { found = r2; break; }
+  }
+  if (!found) return { ok: false, failure: res, plan: null, reqs: cur, cuts: [] };
+  /* 다시 올려 보기: 패시브 먼저, 액티브 나중 */
+  var changed = true;
+  while (changed && Date.now() < deadline) {
+    changed = false;
+    var order = cur.map(function (_, i) { return i; }).sort(function (x, y) { return (cur[y].gear ? 1 : 0) - (cur[x].gear ? 1 : 0); });
+    for (var oi = 0; oi < order.length && Date.now() < deadline; oi++) {
+      var i2 = order[oi], keep = cur[i2].need, nv = up(cur[i2], reqsIn[i2]);
+      if (nv === keep) continue;
+      cur[i2].need = nv;
+      var r3 = attempt(cur);
+      if (r3.ok) { found = r3; changed = true; } else cur[i2].need = keep;
+    }
+  }
+  var cuts = [];
+  cur.forEach(function (r, i) {
+    var d = reqsIn[i].need - r.need;
+    if (d > 0) cuts.push({ name: r.name, from: reqsIn[i].target, to: reqsIn[i].target - d, d: d });
+  });
+  return { ok: false, failure: res, plan: found, reqs: cur, cuts: cuts, timedOut: Date.now() >= deadline };
+}
+
+/*
+ * 패시브를 우선순위대로 최대로 올린다.
+ * actReqs  : 액티브 목표 (planWithFallback과 같은 형식). 먼저 풀고, 불가능하면 액티브를 낮춘다.
+ * passList : 우선순위 순서의 패시브 [{name, pool, type, hosts, other, gear}]  (other = 기본 + 직접 정한 장비, gear = 남은 장비를 받을 수 있는가)
+ * 1순위 패시브부터 "다른 목표를 모두 지키면서 만들 수 있는 가장 높은 레벨"을 찾고, 그 레벨을 고정한 채 다음 순위를 찾는다.
+ * 목록에 없는 패시브는 아르카나·장비를 받지 않는다 (남는 칸은 무작위).
+ */
+function structOkFor(list, cardsOrd, rules, gearLevels, ac) {
+  var rq = list.filter(function (r) { return r.need > 0; }), eP = 0, nA = 0, a = 0, b = 0;
+  rq.forEach(function (r) { if (r.gear) eP += Math.min(r.need, capG(r)); else if (r.agear && ac) { nA += r.need; var rc = rcapOf(r, rules); if (rc >= 1) a++; if (r.need >= 2 && rc >= 2) b++; } });
+  var Da = ac ? Math.min(nA, ac.pieces + Math.min(ac.lines, a + Math.min(ac.twos, b))) : 0;
+  return structuralIssues(rq, cardsOrd, rules, Math.min(gearLevels, eP), Da, rules.ringMax + (ac ? ac.pieces : 0)).length === 0;
+}
+function planWithPriority(actReqs, passList, cardsIn, rules, gearLevels, ac, opts) {
+  opts = opts || {};
+  var t0 = Date.now(), budget = opts.budgetMs || 5000, deadline = t0 + budget;
+  /* 순위: 액티브 목표 > 패시브 우선순위(최대) > 난사류 무기·가더 먼저 주기 > 반지 공격력 줄 유지 > 반지 줄 최소 > 강화 소모 최소.
+   * 난사류 먼저 주기와 공격력 줄 유지는 패시브 최대를 깎지 않을 때만 지킨다. 패시브 최대는 가장 넉넉한 장비(무기 자유 배분, 반지 줄 전부)에서의 최대이고,
+   * 같은 결과를 내는 설정 가운데 아래 선호 순서에서 가장 앞선 것을 쓴다.
+   *   ① 먼저 주기 O·공격력 줄 유지  ② 먼저 주기 O·공격력 줄 사용  ③ 먼저 주기 X·유지  ④ 먼저 주기 X·사용
+   * opts.acReserve({pieces, lines, twos, f}) = 반지마다 한 줄을 공격력 몫으로 남긴 장비 */
+  var acMax = ac ? Object.assign({}, ac, { noPreset: true }) : ac;
+  var base = planWithFallback(actReqs, cardsIn, rules, 0, acMax, { ladder: opts.ladder, budgetMs: Math.max(1500, Math.floor(budget * 0.5)) });
+  if (!base.plan) return base;
+  var fixed = base.reqs.map(function (r) { return Object.assign({}, r); });
+  var cardsOrd = SOLVE_ORDER.map(function (id) { return cardsIn.filter(function (c) { return c.slot === id; })[0]; }).filter(Boolean);
+  var maxLv = rules.cardSkillMax;
+  var chosen = [], timedOut = !!base.timedOut;
+  function mk(t, n) {
+    return { name: t.name, pool: t.pool, type: t.type, hosts: t.hosts, other: t.other, target: t.other + n, need: n, gear: !!t.gear, gearCap: t.gearCap, agear: false };
+  }
+  function listWith(t, n) {
+    var l = fixed.concat(chosen.map(function (c) { return mk(c.t, c.n); }));
+    if (t) l.push(mk(t, n));
+    return l;
+  }
+
+  /* 선호 순서의 설정 목록 */
+  var cands = [];
+  if (!ac) cands.push({ stage: 'all', ac: ac, wf: false });
+  else {
+    var wfOn = ac.pieces > 0 && rules.gearFirst !== 0 && !!presetWeapons(fixed, ac.pieces, cardsIn);   /* 먼저 주기 대상은 액티브 목표만 보고 정해진다 */
+    var stages = [];
+    if (opts.acReserve) stages.push({ stage: 'reserve', a: opts.acReserve });
+    if (!opts.acReserve || opts.acReserve.lines !== ac.lines) stages.push({ stage: opts.acReserve ? 'released' : 'all', a: ac });
+    (wfOn ? [true, false] : [false]).forEach(function (wf) {
+      stages.forEach(function (sg) { cands.push({ stage: sg.stage, ac: Object.assign({}, sg.a, { noPreset: !wf }), wf: wf }); });
+    });
+  }
+  var lastIdx = cands.length - 1;
+
+  /* 패시브 한 개의 최대 레벨 탐색 (acx 장비 기준, 지금까지 정한 chosen과 액티브 목표를 모두 지키면서) */
+  function hiOf(t, acx) {
+    var hostN = cardsIn.filter(function (c) { return t.hosts.indexOf(c.slot) >= 0; }).length;
+    var hi = hostN * maxLv + (t.gear ? Math.min(gearLevels, capG(t)) : 0);
+    while (hi > 0 && !structOkFor(listWith(t, hi), cardsOrd, rules, gearLevels, acx)) hi--;
+    return hi;
+  }
+  /* 가능 여부만 묻는 탐색(첫 해를 찾으면 끝). 탐색 한도에 걸린 것은 '불가능'이 아니라 '모름'이므로 한도를 키워 다시 확인한다. */
+  function probe(t, n, acx) {
+    var lim = 60000, r;
+    for (;;) {
+      r = solveBest(listWith(t, n), cardsIn, rules, lim, gearLevels, acx, deadline, true);
+      if (r.ok || r.reason !== 'limit') return r;
+      if (Date.now() >= deadline || lim >= 4000000) return r;
+      lim *= 4;
+    }
+  }
+  /* 처음부터: 되는 단계를 찾는 탐색이 되지 않는 단계의 증명보다 훨씬 비싸므로, 위쪽 한계에서 한 단계씩 내려오며 처음 되는 단계를 찾는다.
+   * 증명이 짧게 끝나는 동안만 내려오고, 길어지면 이분 탐색으로 넘긴다. */
+  function findMax(t, acx) {
+    var hi = hiOf(t, acx), lo = 0, best = null, curN = hi, descSteps = 0;
+    while (curN > 0 && descSteps < 12 && Date.now() < deadline) {
+      var r0 = solveBest(listWith(t, curN), cardsIn, rules, 30000, gearLevels, acx, deadline, true);
+      if (r0.ok) { lo = curN; hi = curN; best = r0; break; }
+      if (r0.reason === 'limit') break;
+      hi = curN - 1; curN--; descSteps++;
+    }
+    while (lo < hi && Date.now() < deadline) {
+      var mid = (lo + hi + 1) >> 1, r = probe(t, mid, acx);
+      if (r.ok) { lo = mid; best = r; }
+      else { if (r.reason === 'limit') timedOut = true; hi = mid - 1; }
+    }
+    if (Date.now() >= deadline && lo < hi) timedOut = true;
+    return { lo: lo, best: best };
+  }
+  /* lo가 되는 것을 알 때(더 좁은 장비에서 확인됨): lo+1부터 위로 올라가 본다. 보통은 lo+1이 안 된다는 확인 한 번으로 끝난다. */
+  function raise(t, acx, lo, best) {
+    var hi = hiOf(t, acx);
+    if (hi <= lo) return { lo: lo, best: best };
+    if (Date.now() >= deadline) { timedOut = true; return { lo: lo, best: best }; }
+    var r = probe(t, lo + 1, acx);
+    if (!r.ok) { if (r.reason === 'limit') timedOut = true; return { lo: lo, best: best }; }
+    lo++; best = r;
+    while (lo < hi && Date.now() < deadline) {
+      var mid = (lo + hi + 1) >> 1, r2 = probe(t, mid, acx);
+      if (r2.ok) { lo = mid; best = r2; }
+      else { if (r2.reason === 'limit') timedOut = true; hi = mid - 1; }
+    }
+    if (Date.now() >= deadline && lo < hi) timedOut = true;
+    return { lo: lo, best: best };
+  }
+  /* 패시브를 우선순위대로 정한다. known = 더 좁은 장비에서 이미 확인한 {이름: {lo, best}} (앞 순위가 그대로인 동안만 쓴다) */
+  function runPasses(acx, known) {
+    chosen = [];
+    var lv = {}, lp = null, same = !!known;
+    passList.forEach(function (t) {
+      lv[t.name] = 0;
+      if (Date.now() >= deadline) { timedOut = true; return; }
+      var res, kn = same && known[t.name];
+      if (kn) {
+        res = raise(t, acx, kn.lo, kn.best);
+        if (res.lo > kn.lo) same = false;   /* 앞 순위가 올라갔으면 뒤 순위는 처음부터 다시 구한다 */
+      } else res = findMax(t, acx);
+      if (res.lo > 0 && res.best) { chosen.push({ t: t, n: res.lo }); lp = res.best; lv[t.name] = res.lo; }
+    });
+    return { levels: lv, plan: lp };
+  }
+
+  /* 1) 선호하는 설정부터: 액티브 목표를 만들 수 있는 첫 설정에서 패시브 최대를 구한다(좁은 장비라 빠르다) */
+  var c1 = lastIdx;
+  for (var ci = 0; ci < lastIdx; ci++) {
+    if (!structOkFor(fixed, cardsOrd, rules, gearLevels, cands[ci].ac)) continue;
+    var sl = Math.min(Date.now() + 1500, Math.max(deadline, Date.now() + 600));
+    var rs0 = solveBest(fixed, cardsIn, rules, 300000, gearLevels, cands[ci].ac, sl, true);
+    if (rs0.ok) { c1 = ci; break; }
+  }
+  var pass1 = runPasses(cands[c1].ac, null), levels = pass1.levels, lastPlan = pass1.plan || base.plan, improved = false;
+  /* 2) 더 넉넉한 장비(무기 자유 배분, 반지 줄 전부)에서 패시브가 더 오르는지 확인한다 */
+  if (c1 < lastIdx) {
+    var known = {};
+    var chosen1 = chosen.slice();
+    passList.forEach(function (t) { var c = chosen1.filter(function (x) { return x.t === t; })[0]; known[t.name] = { lo: c ? c.n : 0, best: c ? lastPlan : null }; });
+    var pass2 = runPasses(acMax, known);
+    passList.forEach(function (t) { if ((pass2.levels[t.name] || 0) !== (levels[t.name] || 0)) improved = true; });
+    if (improved) { levels = pass2.levels; lastPlan = pass2.plan || lastPlan; }
+    else chosen = chosen1;
+  }
+
+  /* 3) 설정 고르기: 최종 목표(액티브 + 패시브 최대)를 만들 수 있는 첫 설정. 1)에서 앞선 설정은 액티브만으로도 안 되므로 건너뛴다. */
+  var finReqs = listWith(null, 0), pick = cands[c1], selPlan = null;
+  if (improved) {
+    pick = cands[lastIdx];   /* 마지막은 가장 넉넉한 설정이라 위 탐색에서 이미 되는 것을 확인했다 */
+    for (var cj = c1; cj < lastIdx; cj++) {
+      var cd = cands[cj];
+      if (!structOkFor(finReqs, cardsOrd, rules, gearLevels, cd.ac)) continue;
+      var sl2 = Math.min(Date.now() + 1500, Math.max(deadline, Date.now() + 600));
+      var rs = solveBest(finReqs, cardsIn, rules, 300000, gearLevels, cd.ac, sl2, true);
+      if (rs.ok) { pick = cd; selPlan = rs; break; }
+    }
+    if (selPlan) lastPlan = selPlan;
+  }
+  /* 정해진 설정으로 반지 줄 최소, 강화 소모 최소 배치를 끝까지 다시 구한다. 시간이 모자라면 앞서 찾은 배치를 그대로 쓴다. */
+  {
+    var fin = solveBest(finReqs, cardsIn, rules, 300000, gearLevels, pick.ac ? Object.assign({}, pick.ac, { avoid5: true }) : pick.ac, Math.max(deadline, Date.now() + 1500));
+    if (fin.ok) lastPlan = fin;
+  }
+  return { ok: base.ok, plan: lastPlan, reqs: finReqs, cuts: base.cuts || [], failure: base.failure, timedOut: timedOut, levels: levels, planOnly: !base.ok, ringStage: pick.stage, weaponFirst: !!pick.wf, acUsed: pick.ac };
+}
+
+/*
+ * 카드 구성을 일부 정해 둔 경우(아르카나 -> 스킬 최적화).
+ * cardsSpec : [{slot, items:[{name, fix}]}]  fix = 사용자가 정한 카드 레벨(1~cardSkillMax), 0이면 자동. 정하지 않은 칸(빈칸)은 풀이가 알아서 채운다.
+ * noGL      : 성배·천칭에서 제외한 패시브 이름표. 이 카드에 직접 둔 그 패시브는 강화를 받지 않고 기본 +1만 받는다.
+ * 카드 한 장은 강화 maxEnh단계를 갖고, 정해 둔 레벨이 쓰는 강화를 뺀 나머지(E)를 풀이가 나눠 쓴다.
+ * 반환: cards(풀이에 넘길 [{slot, E, used, fixedNames, pre}]),
+ *       forced[이름] = 풀이가 건드리지 않는 아르카나 레벨(직접 정한 카드 레벨, 강화를 못 받는 칸의 기본 +1),
+ *       invalid = [{slot, reason: 'enh' | 'dup'}], spec(정리한 구성)
+ *   used = 풀이가 못 쓰는 칸 수(고정 레벨 스킬·강화를 못 받는 스킬), fixedNames = 그 카드에 이미 있는 스킬 이름,
+ *   pre = 레벨 자동으로 둔 스킬 이름 — 풀이에서 그 카드에 반드시 들어가는 필수 칸이 된다
+ */
+function fixedCompose(cardsSpec, rules, noGL) {
+  var maxEnh = rules.maxEnh, maxLv = rules.cardSkillMax;
+  var forced = {}, cards = [], invalid = [], spec = [];
+  cardsSpec.forEach(function (cd) {
+    var items = [], seen = {}, fixedEnh = 0, bad = '';
+    (cd.items || []).forEach(function (it) {
+      if (!it || !it.name) return;
+      if (seen[it.name]) { bad = 'dup'; return; }
+      seen[it.name] = true;
+      var fx = it.fix > 0 ? Math.min(maxLv, Math.round(it.fix)) : 0;
+      if (fx) fixedEnh += fx - 1;
+      items.push({ name: it.name, fix: fx });
+    });
+    items = items.slice(0, rules.cardSkills);
+    if (fixedEnh > maxEnh) bad = bad || 'enh';
+    var E = Math.max(0, maxEnh - fixedEnh);
+    var lockGL = cd.slot === 'grail' || cd.slot === 'libra', used = 0, names = [], pre = [];
+    items.forEach(function (it) {
+      names.push(it.name);
+      if (it.fix) { used++; forced[it.name] = (forced[it.name] || 0) + it.fix; }
+      else if (lockGL && noGL && noGL[it.name]) { used++; it.locked = true; forced[it.name] = (forced[it.name] || 0) + 1; }
+      else pre.push(it.name);
+    });
+    cards.push({ slot: cd.slot, E: E, used: used, fixedNames: names, pre: pre });
+    spec.push({ slot: cd.slot, items: items, E: E, fixedEnh: fixedEnh });
+    if (bad) invalid.push({ slot: cd.slot, reason: bad });
+  });
+  return { cards: cards, forced: forced, invalid: invalid, spec: spec };
+}
+
+/* 풀이 결과(카드마다 풀이가 정한 스킬과 레벨)를 카드 구성에 합쳐 최종 카드를 만든다. noGL = 성배·천칭에서 제외한 패시브 이름표.
+ * 카드에 직접 둔 스킬은 그 자리를 지키고(레벨 자동이면 풀이가 정한 레벨), 풀이가 빈칸에 새로 둔 스킬은 opt 표시를 달아 뒤에 붙인다.
+ * 남는 강화는 목표를 정하지 않은 자동 스킬 > 목표를 정한 패시브 > 목표를 정한 액티브 순서로 (needNames = 목표를 정한 스킬 이름), 같은 묶음 안에서는 한 단계씩 돌아가며 붙인다.
+ * typeOf[이름] = 'active' | 'passive' (없으면 패시브로 본다) */
+function fixedDisplayCards(spec, solverCards, rules, needNames, typeOf, noGL) {
+  var maxLv = rules.cardSkillMax, need = {}, by = {};
+  typeOf = typeOf || {};
+  (needNames || []).forEach(function (n) { need[n] = true; });
+  (solverCards || []).forEach(function (c) { by[c.slot] = c; });
+  return spec.map(function (sp) {
+    var sol = by[sp.slot], solLv = {}, placed = [];
+    if (sol) sol.items.forEach(function (it) { solLv[it.name] = it.lv; });
+    var on = {};
+    var items = sp.items.map(function (it) {
+      on[it.name] = true;
+      if (it.fix) return { name: it.name, lv: it.fix, fix: true, auto: false };
+      return { name: it.name, lv: !it.locked && solLv[it.name] ? solLv[it.name] : 1, fix: false, auto: true };
+    });
+    if (sol) sol.items.forEach(function (it) { if (!on[it.name]) placed.push(it); });
+    placed.sort(function (a, b) { return (b.lv - a.lv) || (a.name < b.name ? -1 : 1); });
+    placed.forEach(function (it) { items.push({ name: it.name, lv: it.lv, fix: false, auto: true, opt: true }); });
+    var used = 0;
+    items.forEach(function (it) { if (it.auto) used += it.lv - 1; });
+    var left = Math.max(0, sp.E - used);
+    var lockGL = sp.slot === 'grail' || sp.slot === 'libra';
+    /* 성배·천칭 제외로 정한 패시브는 그 카드에서 남는 강화를 받지 않는다 */
+    var autos = items.filter(function (it) { return it.auto && !(lockGL && noGL && noGL[it.name]); });
+    var groups = [
+      autos.filter(function (it) { return !need[it.name]; }),
+      autos.filter(function (it) { return need[it.name] && typeOf[it.name] !== 'active'; }),
+      autos.filter(function (it) { return need[it.name] && typeOf[it.name] === 'active'; })
+    ];
+    groups.forEach(function (g) {
+      var idx = 0, guard = 0;
+      while (left > 0 && g.length && guard++ < 64) {
+        if (g.every(function (x) { return x.lv >= maxLv; })) break;
+        var it2 = g[idx % g.length]; idx++;
+        if (it2.lv < maxLv) { it2.lv++; left--; }
+      }
+    });
+    var extras = 0;
+    items.forEach(function (it) { extras += it.lv - 1; });
+    return { slot: sp.slot, E: rules.maxEnh, items: items, extras: extras, junk: Math.max(0, rules.cardSkills - items.length), spare: left };
+  });
+}
+
+/*
+ * 무작위 아르카나 한 번 뽑기.
+ * 카드의 자유 칸을 그 카드에 붙을 수 있는 스킬로 채우고(목표로 삼은 스킬은 뒤로 미룸), 카드마다 쓰고 남은 강화(E - 필요 강화)를
+ * 한 단계씩 레벨이 최대가 아닌 스킬 가운데 무작위로 붙인다.
+ * 반환: cards[{slot, E, extras, items[{name, lv, rnd, add}], junk}], add[이름] = 무작위로 더해진 레벨 합, leftover = 남은 강화 합
+ */
+function sampleRandom(skills, planCards, rules, targetNames, rng) {
+  rng = rng || Math.random;
+  var tg = {}, maxLv = rules.cardSkillMax, out = { cards: [], add: {}, leftover: 0, filled: 0 };
+  (targetNames || []).forEach(function (n) { tg[n] = true; });
+  function pick(arr) { return arr.splice(Math.floor(rng() * arr.length), 1)[0]; }
+  planCards.forEach(function (pc) {
+    var items = pc.items.map(function (it) { return { name: it.name, lv: it.lv, rnd: false, add: 0 }; });
+    var on = {};
+    items.forEach(function (it) { on[it.name] = true; });
+    /* 자동으로 고르는 무작위 스킬은 카드 자신의 풀에서만 목표가 아닌 것으로 채운다(양피지·나침반은 액티브, 종·거울은 패시브). 성배·천칭에는 붙지 않고, 스탯은 아르카나에 없다. */
+    var cand = skills.filter(function (s) { return !on[s.name] && !tg[s.name] && s.pool === pc.slot; });
+    var f = Math.min(Math.max(0, pc.junk), cand.length);
+    for (var q = 0; q < f; q++) {
+      var sk = pick(cand);
+      items.push({ name: sk.name, lv: 1, rnd: true, add: 0 });
+    }
+    var rest = Math.max(0, pc.junk - f);
+    var R = Math.max(0, (pc.E || 0) - (pc.extras || 0)), left = 0;
+    for (var step = 0; step < R; step++) {
+      var open = items.filter(function (it) { return it.lv < maxLv && it.rnd; });
+      /* 무작위 칸이 없거나 모두 최대면, 카드에 있는 목표 스킬 가운데 최대가 아닌 것에 붙는다 (카드는 늘 E만큼 강화된다) */
+      if (!open.length) open = items.filter(function (it) { return it.lv < maxLv; });
+      if (!open.length) break;
+      var it2 = open[Math.floor(rng() * open.length)];
+      it2.lv++; left++;
+      if (!it2.rnd) it2.add++;
+    }
+    items.forEach(function (it) {
+      var v = it.rnd ? it.lv : it.add;
+      if (v) out.add[it.name] = (out.add[it.name] || 0) + v;
+    });
+    out.leftover += left; out.filled += f;
+    out.cards.push({ slot: pc.slot, E: pc.E, extras: pc.extras, items: items, junk: rest, leftover: left });
+  });
+  return out;
+}
+
+/* 액티브(반지·무기를 받는 스킬) 가운데 아르카나만으로 6레벨 이상을 받는 스킬의 수 (20렙 목표를 아르카나 +6으로 채우는 경우) */
+function countC6(res, rq) {
+  var tot = {};
+  res.cards.forEach(function (c) { c.items.forEach(function (it) { tot[it.name] = (tot[it.name] || 0) + it.lv; }); });
+  var c = 0;
+  rq.forEach(function (r) { if (r.agear && !r.gear && r.need > 0 && (r.arc0 || 0) + (tot[r.name] || 0) >= 6) c++; });
+  return c;
+}
+
+/*
+ * 구성 목록: 같은 최적(액티브 목표·패시브 최대·무기 몫·반지 줄 수·5렙 조합 수)을 지키면서
+ * 아르카나로 챙기느냐 반지로 챙기느냐만 다른 구성을 모아, 아르카나만으로 6레벨 이상 받는 스킬이 적은 구성을 앞에 둔다
+ * (20렙 목표는 아르카나 +4·반지 +2로 채우는 구성이 있으면 먼저). 같으면 기본 구성이 먼저.
+ * res : planWithPriority 결과 (plan, reqs, acUsed). 반환: [plan, ...] 기본 구성을 포함해 최대 total개 (구성이 하나뿐이면 [기본])
+ * 방법: (1) 아르카나 +6 스킬에 반지 두 줄을 미리 주고 나머지를 푼다(필요량 -2, 두 반지에서 한 줄씩 덜어 낸다). 큰 묶음부터 줄여 가며 시도.
+ *       (2) 기본 구성이 반지로 챙긴 스킬 가운데 일부의 반지 한도를 한 줄 줄여 같은 방식으로 다시 푼다.
+ *       무기 몫·반지 줄 수가 달라지거나 5렙 조합이 늘면 버린다. 입력이 같으면 결과도 같다(고정 난수).
+ */
+function planConfigs(res, cardsIn, rules, gearLevels, opts) {
+  opts = opts || {};
+  var base = res && res.plan, ac0 = res && res.acUsed;
+  if (!base || !base.ok) return base ? [base] : [];
+  if (!ac0 || !base.actGear || !res.reqs) return [base];
+  var total = opts.total == null ? 3 : opts.total, tEnd = Date.now() + (opts.budgetMs || 2500);
+  var reqs = res.reqs, rq = reqs.filter(function (r) { return r.need > 0; });
+  var ring0 = base.actGear.ring || {}, W0 = base.actGear.W, R0 = base.actGear.R;
+  var baseC5 = base.c5 == null ? Infinity : base.c5;
+  function sigOf(p) {
+    var g = p.actGear || {};
+    function flat(o) { return Object.keys(o || {}).sort().filter(function (k) { return o[k]; }).map(function (k) { return k + ':' + o[k]; }).join(','); }
+    return flat(g.ring) + '|' + flat(g.weapon);
+  }
+  base.c6 = countC6(base, rq);
+  var pool = [base], seen = {}; seen[sigOf(base)] = true;
+  var seed = 7;
+  function rng() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function pickSubset(arr, k) { var a = arr.slice(), out = []; while (out.length < k && a.length) out.push(a.splice(Math.floor(rng() * a.length), 1)[0]); return out.sort(); }
+  /* F: 반지 두 줄을 미리 주는 스킬, B: 반지 한도를 한 줄 줄이는 스킬. 새 구성이면 pool에 넣고 true */
+  var tried = {};
+  function attempt(F, B, lim) {
+    var key = F.join('|') + '#' + B.join('|');
+    if (tried[key]) return false;
+    tried[key] = true;
+    var ac = Object.assign({}, ac0, { avoid5: true });
+    if (F.length) {
+      if (!ac0.f) return false;
+      var f = [ac0.f[0] - F.length, ac0.f[1] - F.length];
+      if (f[0] < 0 || f[1] < 0 || ac0.lines - 2 * F.length < 0) return false;
+      ac = Object.assign(ac, { lines: ac0.lines - 2 * F.length, twos: Math.min(f[0], f[1]), f: f });
+    }
+    var alt = reqs.map(function (r) {
+      var c = Object.assign({}, r);
+      if (F.indexOf(r.name) >= 0) { c.need = r.need - 2; c.rcap = 0; }
+      else if (B.indexOf(r.name) >= 0) c.rcap = Math.max(0, (ring0[r.name] || 0) - 1);
+      return c;
+    });
+    var r = solveBest(alt, cardsIn, rules, 300000, gearLevels, ac, Math.min(tEnd, Date.now() + (lim || 1200)));
+    if (!r.ok || !r.actGear) return false;
+    F.forEach(function (n) { r.actGear.ring[n] = (r.actGear.ring[n] || 0) + 2; });
+    r.actGear.R += 2 * F.length;
+    if (r.actGear.W !== W0 || r.actGear.R !== R0) return false;
+    if (r.c5 != null && r.c5 > baseC5) return false;
+    var sg = sigOf(r);
+    if (seen[sg]) return false;
+    seen[sg] = true;
+    r.c6 = countC6(r, rq);
+    pool.push(r);
+    return true;
+  }
+  var bestF = [], bestFc6 = Infinity;
+  /* 부분집합: 가짓수가 적으면 전부(고정 순서), 많으면 고정 난수로 일부 */
+  function subsetsOf(arr, k) {
+    var out = [], idx = [], n = arr.length;
+    function rec(st) { if (idx.length === k) { out.push(idx.map(function (i) { return arr[i]; })); return; } for (var i = st; i < n && out.length < 400; i++) { idx.push(i); rec(i + 1); idx.pop(); } }
+    rec(0);
+    if (out.length <= 14) return out;
+    var pick = [], used = {};
+    for (var t = 0; t < 10; t++) { var j = Math.floor(rng() * out.length); if (!used[j]) { used[j] = 1; pick.push(out[j]); } }
+    return pick;
+  }
+  /* (1) 아르카나 +6 스킬에 반지 두 줄을 미리 준다: 큰 묶음부터 줄여 가며, 아르카나 +6이 가장 적은 묶음을 고른다 */
+  var n6 = rq.filter(function (r) { return r.agear && !r.gear && r.need >= 6 && rcapOf(r, rules) >= 2; }).map(function (r) { return r.name; }).sort();
+  if (base.c6 > 0 && n6.length && ac0.f) {
+    var kmax = Math.min(n6.length, Math.floor(R0 / 2), Math.min(ac0.f[0], ac0.f[1])), tEnd1 = Math.min(tEnd, Date.now() + 1500);
+    outer: for (var k = kmax; k >= 1; k--) {
+      var subs = k === n6.length ? [n6] : subsetsOf(n6, k);
+      for (var si = 0; si < subs.length && Date.now() < tEnd1; si++) {
+        var F = subs[si];
+        if (attempt(F, [], 900)) { var c6F = pool[pool.length - 1].c6; if (c6F < bestFc6) { bestFc6 = c6F; bestF = F; } }
+        if (bestFc6 === 0) break outer;
+      }
+    }
+  }
+  /* (2) 반지로 챙기는 스킬을 바꿔 가며 다른 구성을 더 모은다 (미리 준 반지 두 줄은 그대로 둔다) */
+  var users = rq.filter(function (r) { return r.agear && !r.gear && (ring0[r.name] || 0) >= 1 && bestF.indexOf(r.name) < 0; }).map(function (r) { return r.name; }).sort();
+  function enough() { var m = 0; pool.forEach(function (p) { if (p.c6 === best6()) m++; }); return m >= total; }
+  function best6() { var m = Infinity; pool.forEach(function (p) { if (p.c6 < m) m = p.c6; }); return m; }
+  if (users.length) {
+    var nu = users.length, sizes = [];
+    [Math.ceil(nu / 2), Math.max(1, Math.floor(nu / 2)), 1, 2, 3, nu].forEach(function (k) { if (k >= 1 && k <= nu && sizes.indexOf(k) < 0) sizes.push(k); });
+    for (var att = 0; att < 16 && !enough() && Date.now() < tEnd; att++) attempt(bestF, pickSubset(users, sizes[att % sizes.length]), 1200);
+  }
+  /* 아르카나 +6 스킬이 적은 구성부터 (같으면 찾은 순서) */
+  var order = pool.map(function (p, i) { return { p: p, i: i }; });
+  order.sort(function (x, y) { return (x.p.c6 - y.p.c6) || (x.i - y.i); });
+  return order.slice(0, total).map(function (o) { return o.p; });
+}
+
+
+/* 아이온2 아르카나 계산기 - 화면 */
+(function () {
+  'use strict';
+  var LS_KEY = 'aion2-arcana-calc-v1';
+  var TABS = [
+    { id: 'plan', label: '스킬로 아르카나 구하기' },
+    { id: 'cards', label: '아르카나로 스킬 구하기' },
+    { id: 'data', label: '직업 데이터·조건' }
+  ];
+  var TAB_NOTE = {
+    plan: '목표 스킬 레벨을 입력하여 아르카나와 반지 레벨링을 최적화합니다.',
+    cards: '가지고 있는 아르카나 일부를 입력하여 나머지 아르카나를 최적화합니다.'
+  };
+  var POOL_LABEL = { parchment: '양피지', compass: '나침반', bell: '종', mirror: '거울' };
+  var GLYPH = {
+    grail: 'M9 6h14v5a7 7 0 0 1-14 0V6z M16 18v6 M11 26h10',
+    libra: 'M16 5v20 M8 9h16 M8 9l-4 8a4 4 0 0 0 8 0L8 9z M24 9l-4 8a4 4 0 0 0 8 0l-4-8z M11 26h10',
+    parchment: 'M9 6h15v17a3 3 0 0 1-3 3H8a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h1z M14 12h7 M14 16h7',
+    compass: 'M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24z M20.5 11.5l-3 6-6 3 3-6 6-3z',
+    bell: 'M16 5a1.5 1.5 0 0 1 1.5 1.5V7c3.5.8 5.5 3.6 5.5 7v4l2.5 3.5h-19L9 18v-4c0-3.4 2-6.2 5.5-7v-.5A1.5 1.5 0 0 1 16 5z M13 26a3 3 0 0 0 6 0',
+    mirror: 'M16 4c5 0 8 3.5 8 8.5S21 21 16 21s-8-3.5-8-8.5S11 4 16 4z M16 21v6 M11 27h10 M12 9.5c1-1.4 2.4-2.2 4-2.2'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function glyph(id) {
+    return '<svg class="glyph ' + id + '" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + GLYPH[id] + '"/></svg>';
+  }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ───── 상태 ───── */
+  function blankCards() {
+    var c = {};
+    SLOTS.forEach(function (s) {
+      c[s.id] = { grade: 4, enh: 5, rows: [{ skill: '', lv: 'auto' }, { skill: '', lv: 'auto' }, { skill: '', lv: 'auto' }, { skill: '', lv: 'auto' }] };
+    });
+    return c;
+  }
+  function blankClass() {
+    /* pick: 장비 한 개씩을 스킬에 나눠 준 개수, ring: 반지로 오른 레벨(액티브)
+     * mode: 목표 입력 기준. total = 최종 스킬 레벨, arcana = 아르카나로 채울 레벨 */
+    return { targets: {}, pprio: [], rpin: [[], []], pick: {}, pgear: [], noGL: {}, ring: {}, mode: { active: 'total', passive: 'total' }, cards: blankCards() };
+  }
+  function defaultGear() {
+    var on = {}, n = {};
+    /* 첫 설정은 무기·가더를 쓰지 않는 것으로 시작한다 (체크해야 액티브 +1로 쓴다) */
+    GEAR.forEach(function (g) { on[g.id] = !(g.id === 'weapon' || g.id === 'guarder'); n[g.id] = g.count; });
+    return { on: on, n: n };
+  }
+  function defaultState() {
+    return { ver: 8, classId: CLASSES[0].id, tab: 'plan', rules: JSON.parse(JSON.stringify(DEFAULT_RULES)), gear: defaultGear(), rings: [7, 7], perClass: {}, customPools: {} };
+  }
+  function load() {
+    var st = defaultState();
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (raw) st = merge(st, JSON.parse(raw));
+    } catch (e) { /* 저장소를 쓸 수 없으면 메모리에서만 동작 */ }
+    return st;
+  }
+  function merge(base, inc) {
+    if (!inc || typeof inc !== 'object') return base;
+    if (inc.classId && CLASSES.some(function (c) { return c.id === inc.classId; })) base.classId = inc.classId;
+    if (inc.tab && TABS.some(function (t) { return t.id === inc.tab; })) base.tab = inc.tab;
+    /* 1판(ver 없음)은 기본 10 + 데바니온 4로 나뉘어 저장돼 있어 조건값은 새 기본값을 쓴다. 4판부터 패시브도 기본 14라서 이전 판의 패시브 기본 레벨·상한은 새 기본값으로 */
+    if (inc.rules && inc.ver >= 2) Object.keys(base.rules).forEach(function (k) {
+      if (inc.rules[k] === undefined || (inc.ver < 4 && (k === 'passiveCap' || k === 'passiveBase'))) return;
+      /* 7판부터 패시브 최대 레벨 기본값은 36. 이전 기본값(0)이거나 입력 오류로 뒤집혀 들어간 63은 새 기본값으로 */
+      if (inc.ver < 7 && k === 'passiveCap' && /^(0|63)?$/.test(String(inc.rules[k]).trim())) return;
+      base.rules[k] = inc.rules[k];
+    });
+    if (inc.gear && inc.gear.on && inc.gear.n) {
+      /* 4판까지는 귀걸이 2개와 목걸이 1개가 따로 있었다. 하나로 합쳐 체크와 개수(0~3)를 옮긴다 */
+      if (inc.gear.on.acc === undefined && (inc.gear.on.ear !== undefined || inc.gear.on.neck !== undefined)) {
+        var earOn = inc.gear.on.ear !== false, neckOn = inc.gear.on.neck !== false;
+        var en = earOn ? (parseInt(inc.gear.n.ear, 10) || 2) : 0, nn = neckOn ? 1 : 0;
+        inc.gear.on.acc = earOn || neckOn;
+        inc.gear.n.acc = Math.min(3, en + nn);
+      }
+      GEAR.forEach(function (g) {
+        if (inc.gear.on[g.id] !== undefined) base.gear.on[g.id] = !!inc.gear.on[g.id];
+        var n = parseInt(inc.gear.n[g.id], 10);
+        if (!isNaN(n)) base.gear.n[g.id] = Math.max(g.min === undefined ? 1 : g.min, Math.min(g.count, n));
+      });
+    }
+    /* 8판부터 무기·가더는 처음에 체크하지 않은 상태가 기본이다. 이전 판에서 저장된 값은 한 번만 해제로 되돌린다 */
+    if (!(inc.ver >= 8)) { base.gear.on.weapon = false; base.gear.on.guarder = false; }
+    if (Array.isArray(inc.rings)) {
+      [0, 1].forEach(function (i) {
+        if (RING_GRADES.some(function (r) { return r.lines === +inc.rings[i]; })) base.rings[i] = +inc.rings[i];
+      });
+    }
+    if (inc.perClass) {
+      base.perClass = inc.perClass;
+      /* 2판은 패시브 목표를 아르카나 레벨로 시작했다. 3판은 총 레벨 기준 */
+      if (!(inc.ver >= 3)) Object.keys(base.perClass).forEach(function (id) { var pc = base.perClass[id]; if (pc && pc.mode) pc.mode.passive = 'total'; });
+      /* 6판부터 카드 레벨은 '자동'이 기본이다. 이전 판에서 입력한 카드 레벨은 자동으로 되돌린다 */
+      if (!(inc.ver >= 6)) Object.keys(base.perClass).forEach(function (id) {
+        var pc = base.perClass[id];
+        if (pc && pc.cards) Object.keys(pc.cards).forEach(function (sid) {
+          var cd = pc.cards[sid];
+          if (cd && Array.isArray(cd.rows)) cd.rows.forEach(function (r) { if (r) r.lv = 'auto'; });
+        });
+      });
+    }
+    if (inc.customPools) base.customPools = inc.customPools;
+    /* 패시브 기본 레벨이 0이던 저장값의 패시브 총 레벨 목표는 기준이 달라져 지운다 */
+    if (inc.ver < 4 || inc.ver === undefined) Object.keys(base.perClass).forEach(function (id) {
+      var pc = base.perClass[id], cl = CLASSES.filter(function (x) { return x.id === id; })[0];
+      if (!pc || !pc.targets || !cl || (pc.mode && pc.mode.passive === 'arcana')) return;
+      buildSkills(mergePools(cl, base.customPools)).forEach(function (s) { if (s.type === 'passive') delete pc.targets[s.name]; });
+    });
+    return base;
+  }
+  var S = load();
+  function save() { try { window.localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* 무시 */ } }
+
+  function cls() { return CLASSES.filter(function (c) { return c.id === S.classId; })[0]; }
+  function cs() {
+    if (!S.perClass[S.classId]) S.perClass[S.classId] = blankClass();
+    var c = S.perClass[S.classId], b = blankClass();
+    /* 1판의 '장비 +' 직접 입력값은 반지 칸으로 옮긴다 */
+    if (c.equip && c.ring === undefined) {
+      c.ring = {};
+      Object.keys(c.equip).forEach(function (k) {
+        var v = Math.round(num(c.equip[k]));
+        if (v > 0) c.ring[k] = Math.min(v, DEFAULT_RULES.ringMax);
+      });
+    }
+    delete c.equip;
+    if (!Array.isArray(c.rpin) || c.rpin.length !== 2) c.rpin = [[], []];
+    /* 카드: 강화는 최대 단계 고정, 스킬 레벨은 '자동' 또는 +1~+4 */
+    if (!c.cards || typeof c.cards !== 'object') c.cards = blankCards();
+    var maxEnhC = rulesNum().maxEnh, maxLvC = rulesNum().cardSkillMax;
+    SLOTS.forEach(function (sl) {
+      var cd = c.cards[sl.id];
+      if (!cd || !Array.isArray(cd.rows)) cd = c.cards[sl.id] = blankCards()[sl.id];
+      cd.grade = 4; cd.enh = maxEnhC;
+      for (var ri = 0; ri < 4; ri++) {
+        var rw = cd.rows[ri] || (cd.rows[ri] = { skill: '', lv: 'auto' });
+        if (!rw.skill) rw.lv = 'auto';
+        else if (rw.lv !== 'auto') { var rn = Math.round(num(rw.lv, 0)); rw.lv = rn >= 1 && rn <= maxLvC ? rn : 'auto'; }
+      }
+    });
+    var needPg = c.pgear === undefined;
+    Object.keys(b).forEach(function (k) { if (c[k] === undefined) c[k] = b[k]; });
+    if (!Array.isArray(c.pgear)) c.pgear = [];
+    if (!c.noGL || typeof c.noGL !== 'object' || Array.isArray(c.noGL)) c.noGL = {};
+    /* 이전 판에서 스킬 표의 장비 칸으로 고른 패시브 장비는 패시브 장비 목록의 줄로 옮긴다 */
+    if (needPg && c.pick) curSkills().forEach(function (s) {
+      if (s.type !== 'passive' || c.pick[s.name] === undefined) return;
+      var v = Math.round(num(c.pick[s.name]));
+      if (v > 0) c.pgear.push({ skill: s.name, n: Math.min(10, v) });
+      delete c.pick[s.name];
+    });
+    /* 패시브는 레벨을 입력하지 않고 체크한 순서(우선순위)로 정한다. 이전 판에서 입력한 패시브 목표는 높은 순서대로 옮긴다 */
+    if (!Array.isArray(c.pprio)) c.pprio = [];
+    var passNames = {};
+    curSkills().forEach(function (s) { if (s.type === 'passive') passNames[s.name] = true; });
+    var oldP = [];
+    Object.keys(c.targets).forEach(function (k) {
+      if (!passNames[k]) return;
+      var pv = parseFloat(c.targets[k]);
+      if (!isNaN(pv) && c.pprio.indexOf(k) < 0) oldP.push([k, pv]);
+      delete c.targets[k];
+    });
+    oldP.sort(function (a, b) { return b[1] - a[1]; }).forEach(function (x) { c.pprio.push(x[0]); });
+    c.pprio = c.pprio.filter(function (k, i, arr) { return passNames[k] && arr.indexOf(k) === i; });
+    /* 목표 입력 기준은 총 레벨 하나로 통일. 액티브 목표는 14·16·20 버튼 값으로 맞춘다 */
+    c.mode.active = 'total'; c.mode.passive = 'total';
+    var lvx = specLevels(rulesNum());
+    curSkills().forEach(function (s) {
+      var tv = c.targets[s.name];
+      if (s.type !== 'active' || tv === undefined || tv === '') return;
+      var v = parseFloat(tv);
+      if (isNaN(v) || v < lvx.spec) delete c.targets[s.name];
+      else c.targets[s.name] = String(v >= lvx.max ? lvx.max : lvx.spec);
+    });
+    return c;
+  }
+  function rulesNum() {
+    var r = {}, d = DEFAULT_RULES;
+    Object.keys(d).forEach(function (k) { r[k] = k === 'thresholds' ? String(S.rules[k]) : num(S.rules[k], d[k]); });
+    r.cardSkills = Math.max(1, Math.round(r.cardSkills));
+    r.cardSkillMax = Math.max(1, Math.round(r.cardSkillMax));
+    return r;
+  }
+  function curSkills() { return buildSkills(mergePools(cls(), S.customPools)); }
+
+  /* ───── 장비 레벨 ─────
+   * 장비 한 개는 스킬 한 종에만 레벨을 더한다. 체크한 개수가 나눠 줄 수 있는 총량(pool)이고,
+   * 표의 장비 칸에서 스킬마다 몇 개를 줄지 고른다. 반지는 영각 줄마다 액티브 한 종에 +1. */
+  function gearCount(g) {
+    if (S.gear.on[g.id] === false) return 0;
+    return g.count === 1 ? 1 : Math.max(g.min === undefined ? 0 : g.min, Math.min(g.count, num(S.gear.n[g.id], g.count)));
+  }
+  function gearPool() {
+    var out = { active: 0, passive: 0 };
+    GEAR.forEach(function (g) { out[g.type] += gearCount(g); });
+    return out;
+  }
+  /* 액티브 장비: 표의 장비 칸에서 스킬마다 고른 개수. 체크한 장비보다 많으면 표 위쪽 스킬부터 채우고 나머지는 뺀다 */
+  function gearPicks(skills, c) {
+    var pool = gearPool(), rem = pool.active, want = 0, eff = {};
+    skills.forEach(function (s) {
+      if (s.type !== 'active') return;
+      var w = Math.max(0, Math.round(num(c.pick[s.name])));
+      var e = Math.min(w, rem);
+      want += w; rem -= e; eff[s.name] = e;
+    });
+    return { pool: pool, want: { active: want, passive: 0 }, eff: eff, pg: pgearAlloc(skills, c) };
+  }
+  /* 패시브 장비: 목록의 줄마다 고른 패시브와 개수.
+   * 장비 한 부위에는 서로 다른 패시브를 gearLines종(영웅 제작 7)까지 붙일 수 있어서, 패시브 하나는 장비 개수(pool)까지, 모든 패시브를 합치면 pool × gearLines까지 받는다.
+   * 줄 순서대로 그 한도 안에서 채우고, 넘는 몫은 아래 줄부터 뺀다. */
+  function passiveLines(rules) {
+    var r = rules || rulesNum();
+    return Math.max(1, Math.round(num(r.gearLines, 7)));
+  }
+  function pgearAlloc(skills, c) {
+    var pool = gearPool().passive, total = pool * passiveLines(), rem = total, want = 0, eff = {}, ok = {};
+    skills.forEach(function (s) { if (s.type === 'passive') ok[s.name] = true; });
+    (c.pgear || []).forEach(function (r) {
+      if (!r || !ok[r.skill]) return;
+      var w = Math.max(0, Math.min(pool, Math.round(num(r.n))));
+      var e = Math.min(w, rem);
+      want += w; rem -= e; eff[r.skill] = (eff[r.skill] || 0) + e;
+    });
+    return { pool: pool, total: total, want: want, used: total - rem, free: rem, eff: eff };
+  }
+  /* 패시브 하나에 장비 n개를 붙이려면 서로 다른 부위가 n곳 필요하다. 방어구부터 채우고 모자라면 귀걸이·목걸이 */
+  function pieceSplit(n) {
+    var armor = GEAR.filter(function (g) { return g.id === 'armor'; })[0];
+    var armorN = armor ? gearCount(armor) : 0;
+    var a = Math.min(n, armorN);
+    return { armor: a, acc: Math.max(0, n - a) };
+  }
+  function pieceText(n) {
+    if (n <= 0) return '';
+    var sp = pieceSplit(n), out = [];
+    if (sp.armor) out.push('방어구 ' + sp.armor);
+    if (sp.acc) out.push('귀·목걸이 ' + sp.acc);
+    return out.join(' · ');
+  }
+  function ringLines() {
+    return S.rings.reduce(function (a, l) { return a + (+l || 0); }, 0);
+  }
+  function ringLevel(s, c, rules) {
+    if (s.type !== 'active') return 0;
+    return Math.max(0, Math.min(rules.ringMax, Math.round(num(c.ring[s.name]))));
+  }
+  /* 반지 두 개의 줄 수로 지금 고른 레벨을 만들 수 있는가 (+2는 두 반지에 모두 들어가야 함) */
+  function ringStatus(skills, rules, c) {
+    var used = 0, twos = 0, l1 = +S.rings[0] || 0, l2 = +S.rings[1] || 0;
+    skills.forEach(function (s) { var r = ringLevel(s, c, rules); used += r; if (r >= 2) twos++; });
+    var lines = l1 + l2, minL = Math.min(l1, l2);
+    return { used: used, lines: lines, over: used > lines, twoBad: twos > minL, twos: twos, minL: minL };
+  }
+  /* 스킬별: 기본 + 장비(고른 스킬만) + 반지(액티브만) */
+  function equipMaps(skills, rules, c) {
+    var gp = gearPicks(skills, c), out = { total: {}, gear: {}, ring: {}, gp: gp };
+    skills.forEach(function (s) {
+      var g = s.type === 'active' ? gp.eff[s.name] * rules.gearActive : (gp.pg.eff[s.name] || 0) * rules.gearPassive;
+      var r = ringLevel(s, c, rules);
+      out.gear[s.name] = g; out.ring[s.name] = r; out.total[s.name] = g + r;
+    });
+    return out;
+  }
+  function specLevels(rules) {
+    var thr = parseThresholds(rules.thresholds);
+    return {
+      spec: thr.length >= 2 ? thr[thr.length - 2] : (thr[0] || 0),
+      max: rules.activeCap > 0 ? rules.activeCap : (thr[thr.length - 1] || 0)
+    };
+  }
+
+  /* ───── 최적화 실행 ─────
+   * 최적화 버튼을 눌렀을 때만 계산한다. 결과는 RUN에 두고, 입력이 바뀌면 오래된 결과로 표시한다. */
+  function newRun() { return { P: null, key: '', classId: '', busy: false, error: '' }; }
+  var RUNS = { plan: newRun(), cards: newRun() };   /* 탭마다 결과를 따로 둔다 */
+  var RUN = RUNS.plan;
+  function curRunId() { return S.tab === 'cards' ? 'cards' : 'plan'; }
+  function syncRun() { RUN = RUNS[curRunId()]; }
+  function resetRuns() { RUNS = { plan: newRun(), cards: newRun() }; syncRun(); }
+  function runKey() {
+    var c = cs();
+    if (S.tab === 'cards') return JSON.stringify(['cards', S.classId, S.rules, S.gear, S.rings, c.targets, c.pprio, c.noGL, c.rpin, c.pgear, c.cards, S.customPools[S.classId] || null]);
+    return JSON.stringify([S.classId, S.rules, S.gear, S.rings, c.targets, c.pprio, c.noGL, c.rpin, c.pgear, S.customPools[S.classId] || null]);
+  }
+  /* 카드에 고른 스킬 구성 (아르카나로 스킬 구하기) */
+  function cardSpec(c, skills) {
+    var byName = {};
+    skills.forEach(function (s) { byName[s.name] = s; });
+    return SOLVE_ORDER.map(function (id) {
+      var card = c.cards[id], slot = SLOTS.filter(function (x) { return x.id === id; })[0], items = [];
+      ((card && card.rows) || []).slice(0, 4).forEach(function (r) {
+        var sk = r && byName[r.skill];
+        if (!sk || (slot.kind !== 'any' && sk.pool !== id)) return;
+        items.push({ name: sk.name, fix: r.lv === 'auto' ? 0 : Math.round(num(r.lv, 0)) });
+      });
+      return { slot: id, items: items };
+    });
+  }
+  /* 계산 결과에서 무작위 카드 구성을 한 번 뽑는다 */
+  function drawRandom(P, skills, rules) {
+    var plan = P.res && P.res.plan;
+    if (!plan || !plan.ok) return null;
+    var target = (P.res.reqs || []).filter(function (r) { return r.need > 0; }).map(function (r) { return r.name; });
+    return sampleRandom(skills, plan.cards, rules, target, Math.random);
+  }
+  /* 직접 고정한 반지 줄: 반지마다 (액티브 스킬 또는 공격력·치명타·명중, 중복 없음, 줄 수 이내)만 남긴다 */
+  function ringPins(skills) {
+    var c = cs(), L = [+S.rings[0] || 0, +S.rings[1] || 0];
+    return [0, 1].map(function (i) {
+      var seen = {}, out = [];
+      (c.rpin[i] || []).forEach(function (n) {
+        if (out.length < L[i] && !seen[n] && (RING_STATS.indexOf(n) >= 0 || skills.some(function (s) { return s.type === 'active' && s.name === n; }))) { seen[n] = true; out.push(n); }
+      });
+      return out;
+    });
+  }
+  /* 다른 구성 보기 버튼: 아르카나로 챙기느냐 반지로 챙기느냐만 다른 구성이 둘 이상이면 눌러서 돌려 보고(남는 강화 칸은 누를 때마다 새로 뽑는다), 하나뿐이면 흐리게 둔다 */
+  function rerollBtn(P) {
+    var n = P.alts ? P.alts.length : 1;
+    if (n > 1)
+      return '<button class="btn altbtn" data-act="reroll" title="목표는 같고, 아르카나로 챙기는 스킬과 반지로 챙기는 스킬이 다른 구성을 번갈아 보여 줍니다. 남는 강화 칸은 누를 때마다 새로 뽑습니다.">다른 구성 보기 (' + (P.altIdx + 1) + '/' + n + ')</button>';
+    return '<button class="btn altbtn" data-act="reroll" disabled title="같은 조건에서 아르카나·반지 배분이 다른 구성이 없습니다.">다른 구성 보기 (1/1)</button>';
+  }
+  function computePlan(skills, rules) {
+    var c = cs();
+    var fixedMode = S.tab === 'cards';
+    var fc = fixedMode ? fixedCompose(cardSpec(c, skills), rules, c.noGL) : null, rulesS = rules;
+    var forced = fc ? fc.forced : {};
+    /* 패시브 장비: 장비 레벨 패널의 목록에서 개수를 정한 패시브는 그대로 두고, 체크한 패시브는 우선순위대로 올리면서 남은 장비 한도를 풀이가 나눠 준다.
+     * 액티브 무기·가더·반지는 정해진 것이 없고 풀이가 나눠 준다: 고른 무기·가더는 전부 액티브에 쓰고(난사·난무·연타류가 필요하면 그 스킬에 먼저. 단 패시브 최대를 깎으면 자유 배분), 반지는 필요한 만큼만, 나머지는 아르카나가 채운다 */
+    var eqm = equipMaps(skills, rules, c), pinned = {}, pinnedLv = 0, per = rules.gearPassive || 1;
+    var pg = pgearAlloc(skills, c);
+    skills.forEach(function (s) { if (s.type === 'passive' && eqm.gear[s.name] > 0) { pinned[s.name] = eqm.gear[s.name]; pinnedLv += eqm.gear[s.name]; } });
+    var gearLv = Math.max(0, pg.total * per - pinnedLv);
+    var actSkills = skills.filter(function (s) { return s.type === 'active'; });
+    var actEq = {};
+    /* pins: 고정한 줄 전부(스탯 포함, 줄을 차지함). pinCnt·pinAct: 그중 액티브 스킬로 고정한 것(레벨을 줌) */
+    var pins = ringPins(skills), pinCnt = {}, pinTot = 0, pinAct = 0;
+    pins.forEach(function (l) { l.forEach(function (n) { pinTot++; if (RING_STATS.indexOf(n) >= 0) return; pinCnt[n] = (pinCnt[n] || 0) + 1; pinAct++; }); });
+    actSkills.forEach(function (s) { actEq[s.name] = (pinCnt[s.name] || 0) + (forced[s.name] || 0); });
+    var actReqs = buildRequirements(actSkills, rules, c.targets, actEq, { active: 'total' });
+    /* pin: 필요량 단계(14·16·20)를 맞추려고 미리 채워진 레벨(고정한 반지 줄 + 카드 구성이 이미 주는 레벨). rcap: 반지로 더 받을 수 있는 레벨 */
+    actReqs.forEach(function (r) { r.pin = forced[r.name] || 0; r.arc0 = forced[r.name] || 0; });
+    applyRingPins(actReqs, pins, [+S.rings[0] || 0, +S.rings[1] || 0], rules);
+    var passList = [];
+    (c.pprio || []).forEach(function (name) {
+      var s = skills.filter(function (x) { return x.type === 'passive' && x.name === name; })[0];
+      if (!s) return;
+      var ph = s.hosts;
+      if (c.noGL && c.noGL[s.name]) ph = ph.filter(function (h) { return h !== 'grail' && h !== 'libra'; });
+      passList.push({ name: s.name, pool: s.pool, type: 'passive', hosts: ph, other: rules.passiveBase + (pinned[s.name] || 0) + (forced[s.name] || 0), gear: !pinned[s.name], gearCap: pg.pool * per });
+    });
+    var ringFree = [(+S.rings[0] || 0) - pins[0].length, (+S.rings[1] || 0) - pins[1].length];
+    var ac = { pieces: gearPool().active * rules.gearActive, lines: ringLines() - pinTot, twos: Math.min(ringFree[0], ringFree[1]), f: ringFree };
+    /* 반지 영각은 공격력이 가장 먼저 자리를 잡는다: 반지마다 한 줄을 남기는 설정을 먼저 시험하고, 액티브 목표나 패시브 최대를 그래야 맞출 수 있을 때만 공격력 자리까지 쓴다 */
+    /* 공격력을 직접 고정한 반지는 그 줄이 이미 공격력 자리라 따로 남기지 않는다 */
+    var rsv = [0, 1].map(function (i) { return Math.max(0, (+S.rings[i] || 0) - pins[i].length - (pins[i].indexOf(RING_STATS[0]) >= 0 ? 0 : 1)); });
+    var acReserve = { pieces: ac.pieces, lines: rsv[0] + rsv[1], twos: Math.min(rsv[0], rsv[1]), f: rsv };
+    var lv = specLevels(rules), ladder = [];
+    [lv.max, lv.spec, rules.baseLevel].forEach(function (x) { var nd = x - rules.baseLevel; if (nd >= 0 && ladder.indexOf(nd) < 0) ladder.push(nd); });
+    var cards = fc ? fc.cards : SOLVE_ORDER.map(function (id) { return { slot: id, E: Math.max(0, rules.maxEnh) }; });   /* 카드 6장 모두, 강화는 최대 단계 */
+    var t0 = Date.now();
+    var res = planWithPriority(actReqs, passList, cards, rulesS, gearLv, ac, { ladder: ladder, budgetMs: 5000, acReserve: acReserve });
+    var rp = res && res.plan;
+    if (rp && fc) {
+      /* 풀이는 자동 스킬에 더한 강화만 돌려준다. 카드 구성과 합쳐 카드마다 최종 레벨로 바꾼다 */
+      var needNames = actReqs.map(function (r) { return r.name; }).concat(passList.map(function (t) { return t.name; }));
+      rp.solverCards = rp.cards;
+      var typeOf = {};
+      skills.forEach(function (sk) { typeOf[sk.name] = sk.type; });
+      rp.cards = fixedDisplayCards(fc.spec, rp.cards, rules, needNames, typeOf, c.noGL);
+    }
+    /* 구성 목록(아르카나로 챙기느냐 반지로 챙기느냐만 다른 배치, 아르카나 +6 스킬이 적은 구성부터)은 고정한 반지 줄을 더하기 전에 구한다 */
+    var cfgs = rp ? [rp] : [];
+    if (rp && rp.ok && !fc && res.acUsed) { cfgs = planConfigs(res, cards, rulesS, gearLv, { total: 3, budgetMs: 2500 }); rp = res.plan = cfgs[0]; }
+    function finishGear(plan) {
+      var ag0 = plan.actGear || (plan.actGear = { ring: {}, weapon: {}, W: 0, R: 0 });
+      ag0.ringAuto = Object.assign({}, ag0.ring); ag0.pins = pins; ag0.pinTot = pinAct;
+      Object.keys(pinCnt).forEach(function (n) { ag0.ring[n] = (ag0.ring[n] || 0) + pinCnt[n]; });
+    }
+    cfgs.forEach(finishGear);
+    var P = { reqs: actReqs, passList: passList, cards: cards, gearLv: gearLv, pinned: pinned, ac: ac, res: res, ms: Date.now() - t0, rnd: null, fc: fc, alts: rp && rp.ok && cfgs.length > 1 ? cfgs : null, altIdx: 0 };
+    if (!fc) P.rnd = drawRandom(P, skills, rules);
+    return P;
+  }
+  function startOptimize() {
+    var id = curRunId(), run = RUNS[id] = { P: null, key: '', classId: S.classId, busy: true, error: '' };
+    RUN = run;
+    render();
+    window.setTimeout(function () {
+      var skills = curSkills(), rules = rulesNum();
+      try { run.P = computePlan(skills, rules); run.key = runKey(); }
+      catch (err) { run.error = String(err && err.message || err); }
+      run.busy = false;
+      render();
+    }, 30);
+  }
+
+  /* ───── 화면: 공통 ───── */
+  function renderChrome() {
+    document.getElementById('tabs').innerHTML = TABS.map(function (t) {
+      return '<button class="tab" role="tab" aria-selected="' + (S.tab === t.id) + '" data-act="tab" data-id="' + t.id + '">' + t.label + '</button>';
+    }).join('');
+    var tn = document.getElementById('tabnote'), tx = TAB_NOTE[S.tab] || '';
+    tn.textContent = tx; tn.hidden = !tx;
+    document.getElementById('classbar').innerHTML = CLASSES.map(function (c) {
+      return '<button class="cls" aria-pressed="' + (S.classId === c.id) + '" data-act="class" data-id="' + c.id + '">' + c.name + (c.verified ? '' : '<span class="flag" title="일부 미확인">확인 필요</span>') + '</button>';
+    }).join('');
+  }
+
+  function groupRows(skills, rules, rowFn, colspan, passCol) {
+    var groups = [
+      ['active', '액티브 스킬 (' + skills.filter(function (s) { return s.type === 'active'; }).length + '종)'],
+      ['passive', '패시브 스킬 (' + skills.filter(function (s) { return s.type === 'passive'; }).length + '종)']
+    ];
+    return groups.map(function (g) {
+      var list = skills.filter(function (s) { return s.type === g[0]; });
+      if (!list.length) return '';
+      /* 패시브 묶음 줄에는 패시브에만 있는 칸의 제목(passCol)을 그 칸 위에 둔다 */
+      var head = g[0] === 'passive' && passCol
+        ? '<td colspan="' + passCol.at + '">' + g[1] + '</td><td class="r gl">' + passCol.label + '</td>' + (colspan - passCol.at - 1 > 0 ? '<td colspan="' + (colspan - passCol.at - 1) + '"></td>' : '')
+        : '<td colspan="' + colspan + '">' + g[1] + '</td>';
+      return '<tr class="grp">' + head + '</tr>' + list.map(rowFn).join('');
+    }).join('');
+  }
+
+  function skillCell(s) {
+    return '<div class="sk"><span class="dot ' + s.pool + '"></span>' + esc(s.name) + '</div>';
+  }
+  /* 패시브 장비 목록: 줄마다 패시브를 고르고 개수를 정한다. 방어구·귀걸이·목걸이는 붙일 수 있는 패시브가 같아 부위는 나누지 않고,
+   * 개수마다 방어구·귀걸이·목걸이가 몇 개 필요한지만 옆에 작게 적는다 */
+  function passiveGearBlock(skills, c, tag, auto) {
+    var pg = pgearAlloc(skills, c), passives = skills.filter(function (s) { return s.type === 'passive'; });
+    var armor = GEAR.filter(function (g) { return g.id === 'armor'; })[0], acc = GEAR.filter(function (g) { return g.id === 'acc'; })[0];
+    var armorN = armor ? gearCount(armor) : 0, accN = acc ? gearCount(acc) : 0, lines = passiveLines();
+    var taken = {};
+    (c.pgear || []).forEach(function (r) { if (r && r.skill) taken[r.skill] = (taken[r.skill] || 0) + 1; });
+    var rows = (c.pgear || []).map(function (r, i) {
+      var n = Math.max(0, Math.min(pg.pool, Math.round(num(r.n))));
+      var eff = r.skill ? (pg.eff[r.skill] || 0) : 0;
+      var o = '<option value=""' + (r.skill ? '' : ' selected') + '>패시브 선택</option>' + passives.map(function (s) {
+        var used = taken[s.name] && r.skill !== s.name;
+        return '<option value="' + esc(s.name) + '"' + (r.skill === s.name ? ' selected' : '') + (used ? ' disabled' : '') + '>' + esc(s.name) + '</option>';
+      }).join('');
+      var need = pieceText(eff);
+      var cut = r.skill && eff < n ? ' <span class="bad-txt">(한도를 넘어 ' + eff + '개만 적용)</span>' : '';
+      return '<div class="pgrow"><select class="pgsel" data-act="pgSkill" data-i="' + i + '" data-focus="' + tag + 'pgs-' + i + '" aria-label="패시브 ' + (i + 1) + ' 선택">' + o + '</select>' +
+        '<div class="stepper"><button class="btn small" data-act="pgStep" data-i="' + i + '" data-d="-1" aria-label="개수 줄이기">−</button><span class="pgn"><b>' + n + '</b>개</span><button class="btn small" data-act="pgStep" data-i="' + i + '" data-d="1" aria-label="개수 늘리기">+</button></div>' +
+        '<button class="btn small" data-act="pgFill" data-i="' + i + '">최대</button>' +
+        '<span class="pgneed">' + (need ? esc(need) + ' 필요' : '') + cut + '</span>' +
+        '<button class="btn small ghost" data-act="pgDel" data-i="' + i + '" aria-label="이 줄 지우기">지우기</button></div>';
+    }).join('');
+    var over = pg.want > pg.total;
+    var stat = '패시브 하나에 최대 <b>' + pg.pool + '개</b>, 모두 합쳐 <b>' + pg.total + '개</b>까지 · 지금 정한 합 <b>' + pg.want + '개</b>' + (over ? ' (한도를 넘어 아래 줄부터 빠집니다)' : '');
+    var canAdd = (c.pgear || []).length < passives.length;
+    return '<div class="pgear"><div class="pghead"><b>패시브 장비</b><span>방어구 ' + armorN + '개 · 귀걸이·목걸이 ' + accN + '개 · 부위마다 패시브 ' + lines + '종까지</span></div>' +
+      '<div class="sum-line' + (over ? ' bad' : '') + '" style="margin:0 0 8px">' + stat + '</div>' +
+      (rows || '<p class="hint" style="margin:0 0 8px">' + (auto ? '아래 목표 표에서 체크한 패시브는 우선순위대로 장비를 자동으로 받습니다. 패시브마다 개수를 직접 정하려면 줄을 추가하세요.' : '줄을 추가해 패시브마다 장비를 몇 개 붙일지 정하세요.') + '</p>') +
+      '<div class="tools" style="margin-top:6px">' + (canAdd ? '<button class="btn small" data-act="pgAdd">패시브 줄 추가</button>' : '') + '</div></div>';
+  }
+
+  /* 장비 레벨 패널 (탭 1·2 공용) */
+  function gearPanel(rules, skills, c, tag, auto) {
+    var gp = gearPicks(skills, c), rs = ringStatus(skills, rules, c);
+    var rows = GEAR.map(function (g) {
+      var on = S.gear.on[g.id] !== false;
+      var min = g.min === undefined ? 1 : g.min;
+      var n = g.count === 1 ? 1 : Math.max(min, Math.min(g.count, num(S.gear.n[g.id], g.count)));
+      var sel = '';
+      if (g.count > 1) {
+        var o = '';
+        for (var i = min; i <= g.count; i++) o += '<option value="' + i + '"' + (i === n ? ' selected' : '') + '>' + i + '개</option>';
+        sel = '<select class="mini" data-act="gearN" data-gear="' + g.id + '" data-focus="' + tag + 'gn-' + g.id + '" aria-label="' + g.name + ' 개수">' + o + '</select>';
+      }
+      return '<div class="slotopt"><input type="checkbox" id="' + tag + 'g-' + g.id + '" data-act="gearOn" data-gear="' + g.id + '" data-focus="' + tag + 'go-' + g.id + '"' + (on ? ' checked' : '') + '><label for="' + tag + 'g-' + g.id + '">' + g.name + '<span class="gtype ' + g.type + '">' + (g.type === 'active' ? '액티브' : '패시브') + '</span></label>' + sel + '</div>';
+    }).join('');
+    var ringSel = [0, 1].map(function (i) {
+      var o = RING_GRADES.map(function (r) { return '<option value="' + r.lines + '"' + (+S.rings[i] === r.lines ? ' selected' : '') + '>' + r.name + '</option>'; }).join('');
+      return '<div class="slotopt"><label for="' + tag + 'rg' + i + '">반지 ' + (i + 1) + '<span class="gtype active">액티브</span></label><select id="' + tag + 'rg' + i + '" data-act="ringGrade" data-i="' + i + '" data-focus="' + tag + 'rg' + i + '">' + o + '</select></div>';
+    }).join('');
+    function line(label, got, max, extra, bad) {
+      return '<div class="sum-line' + (bad ? ' bad' : '') + '">' + label + ' <b>' + got + ' / ' + max + '</b>' + (extra || '') + '</div>';
+    }
+    var sums = auto
+      ? ''
+      : line('액티브 장비 배분', gp.want.active, gp.pool.active, gp.want.active > gp.pool.active ? ' (체크한 장비보다 많아 표 아래쪽 스킬부터 빠집니다)' : '', gp.want.active > gp.pool.active) +
+        line('반지 레벨', rs.used, rs.lines, rs.over ? ' (영각 줄 수를 넘었습니다)' : rs.twoBad ? ' (+2는 두 반지에 모두 있어야 하므로 최대 ' + rs.minL + '종입니다)' : '', rs.over || rs.twoBad);
+    return '<div class="panel"><h2>장비 레벨</h2><p class="hint">무기·가더는 한 개마다 액티브 스킬 한 종에 +1, 반지는 영각 줄마다 액티브 한 종에 +1이라 두 반지에 같은 스킬을 넣으면 +2입니다. ' + (auto ? '액티브 장비는 최적화가 나눠 주고, ' : '액티브 장비는 스킬 표의 장비·반지 칸에서 고르고, ') + '방어구·귀걸이·목걸이는 패시브라서 ' + (auto ? '스킬 표의 장비 칸에서 패시브마다 몇 개를 붙일지 고릅니다(체크한 패시브는 장비 칸에서 고른 값 외에 남는 장비도 자동으로 배분).' : '아래 목록에서 정합니다.') + '</p>' +
+      '<div class="slotbar">' + rows + '</div>' +
+      '<div class="slotbar ringbar">' + ringSel + '</div>' + sums +
+      (auto ? '' : passiveGearBlock(skills, c, tag, auto)) + '</div>';
+  }
+
+  /* ───── 탭 1: 스킬 → 아르카나 ───── */
+  function arcanaOf(plan, name) {
+    var t = 0;
+    plan.cards.forEach(function (pc) { pc.items.forEach(function (it) { if (it.name === name) t += it.lv; }); });
+    return t;
+  }
+  function viewPlan() {
+    var rules = rulesNum(), skills = curSkills(), c = cs();
+    var fixed = S.tab === 'cards';   /* 아르카나로 스킬 구하기: 카드 구성은 사용자가 정하고, 자동 레벨·장비·반지를 최적화한다 */
+    var lv = specLevels(rules);
+    var P = RUN.P && RUN.classId === S.classId ? RUN.P : null;
+    var stale = !!P && RUN.key !== runKey();
+    var plan1 = P && !stale && P.res.plan && P.res.plan.ok ? P.res.plan : null;
+    var rnd = plan1 && P.rnd ? P.rnd : null;
+    var eq = equipMaps(skills, rules, c);
+    var cutMap = {};
+    if (P && !stale) (P.res.cuts || []).forEach(function (x) { cutMap[x.name] = x; });
+
+
+    var aLevels = [rules.baseLevel];
+    if (lv.spec > rules.baseLevel) aLevels.push(lv.spec);
+    if (lv.max > lv.spec) aLevels.push(lv.max);
+    var dash = '<span class="need zero">-</span>';
+    var prio = c.pprio || [], pcsMax = gearPool().passive;
+    var rowFn = function (s) {
+      var tv = c.targets[s.name] === undefined ? '' : c.targets[s.name], tnum = parseFloat(tv);
+      var hasT = !isNaN(tnum), isAct = s.type === 'active';
+      var base = isAct ? rules.baseLevel : rules.passiveBase;
+      var tcell, arcC = dash, ringC = dash, gearC = dash, finC = dash;
+      var fix = !isAct ? (eq.gear[s.name] || 0) : 0;
+      var rank = isAct ? -1 : prio.indexOf(s.name);
+      if (isAct) {
+        var cur = hasT ? tnum : rules.baseLevel;
+        tcell = '<div class="seg lv3" role="group" aria-label="' + esc(s.name) + ' 목표 레벨">' + aLevels.map(function (L) {
+          return '<button class="segbtn" data-act="aTarget" data-skill="' + esc(s.name) + '" data-v="' + L + '" aria-pressed="' + (cur === L) + '">' + L + '</button>';
+        }).join('') + '</div>';
+      } else {
+        tcell = '<div class="pprio"><span class="rank">' + (rank >= 0 ? (rank + 1) + '순위' : '') + '</span><input type="checkbox" class="pchk" data-act="pToggle" data-skill="' + esc(s.name) + '" data-focus="pc-' + esc(s.name) + '" aria-label="' + esc(s.name) + ' 우선순위로 올리기"' + (rank >= 0 ? ' checked' : '') + '>' +
+          (rank >= 0 ? '<button class="btn small mv" data-act="pMove" data-skill="' + esc(s.name) + '" data-d="-1" aria-label="우선순위 올리기"' + (rank === 0 ? ' disabled' : '') + '>▲</button><button class="btn small mv" data-act="pMove" data-skill="' + esc(s.name) + '" data-d="1" aria-label="우선순위 내리기"' + (rank === prio.length - 1 ? ' disabled' : '') + '>▼</button>' : '<span class="mvph"></span>') + '</div>';
+        gearC = '';   /* 아래에서 선택칸으로 채운다 */
+      }
+      if (plan1) {
+        var arc = arcanaOf(plan1, s.name), ra = rnd && rnd.add[s.name] || 0;
+        if (arc || ra) arcC = (arc ? '<b class="arc">+' + arc + '</b>' : '') + (ra ? '<span class="rnd" title="무작위로 붙은 레벨">+' + ra + '</span>' : '');
+        var ag = plan1.actGear;
+        var rg = ag && ag.ring[s.name] || 0, wp = ag && ag.weapon[s.name] || 0, pa = plan1.gear && plan1.gear[s.name] || 0;
+        if (rg) ringC = '<span class="fixgear">+' + rg + '</span>';
+        if (isAct && wp) gearC = '<span class="fixgear">+' + wp + '</span>';
+        if (!isAct) gearC = '';
+        var tot = base + arc + ra + rg + wp + pa + fix, cap = isAct ? rules.activeCap : rules.passiveCap;
+        if (cap > 0) tot = Math.min(tot, cap);
+        finC = '<span class="total' + (tot === base ? ' plain' : '') + '">' + tot + '</span>';
+        var ct = cutMap[s.name];
+        if (ct && fixed) finC += '<span class="bang" title="고정한 카드와 빈칸 배치, 장비를 모두 써도 목표 ' + ct.from + '레벨에 닿을 수 없습니다">!</span><span class="sub" style="color:var(--warn)">목표 ' + ct.from + ' 불가</span>';
+        else if (ct) finC += '<span class="sub" style="color:var(--warn)">' + ct.to + '으로 낮춤</span>';
+        if (fixed && !isAct && rank >= 0 && !arc && !pa && !fix) finC += '<span class="bang" title="카드에 없고 방어구·귀걸이·목걸이로도 올릴 수 없습니다">!</span>';
+      }
+      if (!isAct) {
+        var pinN = (c.pgear || []).filter(function (r) { return r && r.skill === s.name; })[0];
+        var pv = pinN ? Math.max(0, Math.min(pcsMax, Math.round(num(pinN.n)))) : 0;
+        var autoLv = plan1 && plan1.gear && plan1.gear[s.name] || 0;
+        var o2 = '<option value=""' + (pv ? '' : ' selected') + '>' + (rank >= 0 ? (autoLv ? '자동 +' + autoLv : '자동') : '-') + '</option>';
+        for (var gi = 1; gi <= pcsMax; gi++) o2 += '<option value="' + gi + '"' + (gi === pv ? ' selected' : '') + '>+' + gi * (rules.gearPassive || 1) + '</option>';
+        gearC = '<select class="mini" data-act="pgSel" data-skill="' + esc(s.name) + '" data-focus="pgs-' + esc(s.name) + '" aria-label="' + esc(s.name) + ' 장비로 올릴 레벨(방어구·귀걸이·목걸이 개수)">' + o2 + '</select>';
+      }
+      var glC = isAct ? '' : '<label class="glx' + (rank >= 0 ? '' : ' dim') + '" title="체크하면 이 패시브를 올릴 때 성배·천칭 카드를 쓰지 않습니다"><input type="checkbox" class="glchk" data-act="noGL" data-skill="' + esc(s.name) + '" data-focus="gl-' + esc(s.name) + '" aria-label="' + esc(s.name) + ' 성배·천칭 제외"' + (c.noGL && c.noGL[s.name] ? ' checked' : '') + '></label>';
+      return '<tr><td>' + skillCell(s) + '</td><td class="r">' + tcell + '</td><td class="r">' + arcC + '</td><td class="r">' + ringC + '</td><td class="r">' + gearC + '</td><td class="r gl">' + glC + '</td><td class="r">' + finC + '</td></tr>';
+    };
+    var pOrder = prio.map(function (n) { return skills.filter(function (x) { return x.type === 'passive' && x.name === n; })[0]; }).filter(Boolean);
+    var sorted = skills.filter(function (x) { return x.type === 'active'; }).concat(pOrder, skills.filter(function (x) { return x.type === 'passive' && prio.indexOf(x.name) < 0; }));
+    var rows = groupRows(sorted, rules, rowFn, 7, { at: 5, label: '성배·천칭 제외' });
+
+    var btns = '<div class="tools runbar"><button class="btn primary" data-act="optimize"' + (RUN.busy ? ' aria-busy="true"' : '') + '>' + (RUN.busy ? '계산 중…' : '최적화') + '</button><button class="btn" data-act="resetRun">초기화</button></div>';
+
+    var left =
+      gearPanel(rules, skills, c, 'p', { used: 0 }) +
+      '<div class="panel tblpanel"><h2>목표 스킬 레벨</h2>' +
+      '<p class="hint">성배 천칭 제외된 패시브는 성배 천칭에 패시브를 부여하지 않습니다</p>' +
+      '<table class="grid plan"><thead><tr><th>스킬</th><th class="r">목표</th><th class="r">아르카나</th><th class="r">반지</th><th class="r">무기·장비</th><th class="r gl"></th><th class="r">최종</th></tr></thead><tbody>' + rows + '</tbody></table>' + btns + '</div>';
+
+    var right;
+    if (RUN.busy) right = '<div class="panel"><h2>최적화</h2><p class="hint">계산 중입니다. 목표가 많으면 몇 초 걸릴 수 있습니다.</p></div>';
+    else if (RUN.error) right = '<div class="status bad"><strong>계산 중 오류가 났습니다.</strong><div class="hint" style="margin:6px 0 0">' + esc(RUN.error) + '</div></div>';
+    else if (!P) right = fixed ? '' : '<div class="panel"><h2>필요한 아르카나</h2><p class="hint">왼쪽에서 목표를 정하고 최적화를 누르면 이 자리에 카드 구성이 나옵니다.</p></div>';
+    else right = (stale ? '<div class="notice">입력이 바뀌었습니다. 최적화를 다시 눌러야 결과가 갱신됩니다.</div>' : '') + planResult(P, skills, rules);
+    if (fixed) right = cardsEditor(plan1, skills, rules, c) + (P ? '' : '<p class="hint">스킬을 고른 칸은 그대로 두고, 고르지 않은 빈칸은 왼쪽에서 정한 목표에 맞게 최적화가 채웁니다. 최적화를 누르면 카드 레벨과 장비·반지가 이 아래에 나옵니다.</p>') + right;
+
+    /* 아르카나로 스킬 구하기: 카드(아르카나)를 맨 위·왼쪽에 두고 목표 표와 장비 설정을 옆으로 */
+    if (fixed) return '<div class="cols swap"><div>' + right + '</div><div>' + left + '</div></div>';
+    return '<div class="cols"><div>' + left + '</div><div>' + right + '</div></div>';
+  }
+
+  /* 아르카나로 스킬 구하기: 카드마다 스킬을 고르고 레벨은 자동(기본) 또는 +1~+4. 강화는 최대 단계로 고정 */
+  function cardsEditor(plan1, skills, rules, c) {
+    var SHOW = ['grail', 'parchment', 'compass', 'bell', 'mirror', 'libra'];
+    var fc = fixedCompose(cardSpec(c, skills), rules, c.noGL), inv = {};
+    fc.invalid.forEach(function (x) { inv[x.slot] = x.reason; });
+    var auto = {}, placed = {};
+    /* 최적화가 빈칸에 새로 넣은 스킬(opt)은 비어 있는 줄에 차례로 보여 준다 */
+    if (plan1) plan1.cards.forEach(function (pc) { pc.items.forEach(function (it) { if (it.opt) (placed[pc.slot] = placed[pc.slot] || []).push(it); else if (it.auto) auto[pc.slot + '|' + it.name] = it.lv; }); });
+    var html = SHOW.map(function (id) {
+      var slot = SLOTS.filter(function (x) { return x.id === id; })[0], card = c.cards[id];
+      var allowed = slot.kind === 'any' ? skills : skills.filter(function (s) { return s.pool === id; });
+      var rowsHtml = '', pk = 0;
+      for (var i = 0; i < 4; i++) {
+        var r = card.rows[i] || { skill: '', lv: 'auto' }, taken = {};
+        card.rows.forEach(function (o, j) { if (j !== i && o && o.skill) taken[o.skill] = true; });
+        function opt(sk) { return '<option value="' + esc(sk.name) + '"' + (r.skill === sk.name ? ' selected' : '') + '>' + esc(sk.name) + '</option>'; }
+        var pl = !r.skill && placed[id] && placed[id][pk] ? placed[id][pk++] : null;
+        var so = '<option value=""' + (pl ? ' selected' : '') + '>' + (pl ? '자동 · ' + esc(pl.name) : '(빈칸)') + '</option>';
+        if (slot.kind === 'any') {
+          so += '<optgroup label="액티브">' + allowed.filter(function (sk) { return sk.type === 'active' && !taken[sk.name]; }).map(opt).join('') + '</optgroup>';
+          so += '<optgroup label="패시브">' + allowed.filter(function (sk) { return sk.type === 'passive' && !taken[sk.name]; }).map(opt).join('') + '</optgroup>';
+        } else so += allowed.filter(function (sk) { return !taken[sk.name]; }).map(opt).join('');
+        var al = auto[id + '|' + r.skill], isAuto = r.lv === 'auto';
+        var lo = '<option value="auto"' + (isAuto ? ' selected' : '') + '>' + (al ? 'LV+' + al + ' 자동' : '자동') + '</option>';
+        for (var l = 1; l <= rules.cardSkillMax; l++) lo += '<option value="' + l + '"' + (!isAuto && +r.lv === l ? ' selected' : '') + '>LV+' + l + '</option>';
+        rowsHtml += '<div class="chip erow' + (r.skill || pl ? '' : ' free') + '"><i class="bk"></i><select class="csel' + (r.skill ? '' : ' empty') + (pl ? ' placed' : '') + '" data-act="cardSkill" data-slot="' + id + '" data-row="' + i + '" data-focus="cs-' + id + i + '" aria-label="' + slot.name + ' 스킬 ' + (i + 1) + '">' + so + '</select>' +
+          '<select class="clv' + (isAuto ? ' auto' : '') + (pl ? ' placed' : '') + '" data-act="cardLv" data-slot="' + id + '" data-row="' + i + '" data-focus="cl-' + id + i + '" aria-label="' + slot.name + ' 스킬 ' + (i + 1) + ' 레벨"' + (r.skill ? '' : ' disabled') + '>' + (pl ? '<option>LV+' + pl.lv + '</option>' : lo) + '</select></div>';
+      }
+      var msg = inv[id] === 'enh' ? '<div class="check bad">! 강화 합이 ' + rules.maxEnh + '을 넘었습니다</div>' : inv[id] === 'dup' ? '<div class="check bad">! 같은 스킬이 두 번 들어갔습니다</div>' : '';
+      return '<div class="tarot res' + (inv[id] ? ' badcard' : '') + '"><div class="head">' + glyph(id) + '<div class="name">' + slot.name + '</div></div><div class="chips">' + rowsHtml + '</div>' + msg + '</div>';
+    }).join('');
+    return '<div class="spread resgrid edit">' + html + '</div>' +
+      '<div class="tools"><button class="btn primary" data-act="optimize"' + (RUN.busy ? ' aria-busy="true"' : '') + '>' + (RUN.busy ? '계산 중…' : '최적화') + '</button><button class="btn" data-act="clearCards">카드 모두 비우기</button></div>';
+  }
+
+  function planResult(P, skills, rules) {
+    var res = P.res, plan = res.plan, html = '';
+    if (P.fc) {
+      /* 아르카나로 스킬 구하기: 카드는 위의 입력 카드에 자동 레벨로 표시하고, 여기에는 도달 여부와 장비·반지 결과만 둔다 */
+      if (!plan || !plan.ok) return '<div class="status bad"><strong>! 이 카드 구성으로는 계산할 수 없습니다.</strong><div class="hint" style="margin:6px 0 0">카드 구성(강화 합이 5를 넘었거나 같은 스킬이 두 번 들어갔는지)을 확인하세요.</div></div>';
+      if (!res.ok) {
+        var cl = (res.cuts || []).map(function (x) { return '<li>' + esc(x.name) + ': 목표 ' + x.from + ' → 가능한 최대 ' + x.to + '레벨</li>'; }).join('');
+        html += '<div class="status bad"><strong>! 고정한 카드와 빈칸 배치로는 닿을 수 없는 목표가 있습니다.</strong><ul>' + cl + '</ul><div class="hint" style="margin:6px 0 0">아래는 가능한 최대로 맞춘 결과입니다.</div></div>';
+      }
+      if (plan.exhausted || res.timedOut) html += '<div class="notice">시간·탐색 한도에 닿아 더 좋은 조합이 있을 수 있습니다.</div>';
+      return html + gearAllocBlock(P, plan, skills, rules) + priorityBlock(P, plan, skills, rules);
+    }
+    var allReq = res.reqs || P.reqs;
+    var anyReq = allReq.some(function (r) { return r.need > 0; });
+    var noteT = res.timedOut ? '<div class="hint" style="margin:6px 0 0">시간 제한(5초)에 닿아 더 좋은 조합이 있을 수 있습니다.</div>' : '';
+    var c = cs();
+
+    if (res.ok && !anyReq) {
+      if (P.passList.length) html += '<div class="status bad"><strong>체크한 패시브를 올릴 수 있는 카드가 없습니다.</strong><div class="hint" style="margin:6px 0 0">패시브의 성배·천칭 제외 체크를 확인하세요.</div></div>';
+    } else if (res.ok) {
+      var exh = plan.exhausted ? '<div class="hint" style="margin:6px 0 0">탐색 한도에 닿아 최소라는 보장은 없습니다.</div>' : '';
+      if (plan.exhausted || res.timedOut) html += '<div class="notice">시간·탐색 한도에 닿아 더 좋은 조합이 있을 수 있습니다.</div>';
+    } else if (plan && plan.ok) {
+      var lines = res.cuts.map(function (x) { return '<li>' + esc(x.name) + ' ' + x.from + ' → ' + x.to + '레벨 (' + x.d + ' 낮춤)</li>'; }).join('');
+      html += '<div class="status bad"><strong>입력한 액티브 목표 전체는 달성할 수 없습니다.</strong>' + failureText(res.failure, P) +
+        '<div style="margin-top:8px">액티브를 낮춰, 아래처럼 하면 가능합니다.</div><ul>' + lines + '</ul>' + noteT + statsBlock(plan) + '</div>';
+    } else {
+      html += '<div class="status bad"><strong>입력한 목표를 달성할 수 없습니다.</strong>' + failureText(res.failure, P) + noteT + '</div>';
+    }
+
+    if (plan && plan.ok) {
+      var sampleBy = {};
+      ((P.rnd && P.rnd.cards) || []).forEach(function (cd) { sampleBy[cd.slot] = cd; });
+      var SHOW = ['grail', 'parchment', 'compass', 'bell', 'mirror', 'libra'];
+      var cardsHtml = plan.cards.slice().sort(function (a, b) { return SHOW.indexOf(a.slot) - SHOW.indexOf(b.slot); }).map(function (pc) {
+        var sc = sampleBy[pc.slot], name = slotName(pc.slot);
+        var items = sc ? sc.items : pc.items.map(function (it) { return { name: it.name, lv: it.lv, rnd: false, add: 0 }; });
+        var plain = items.filter(function (it) { return !it.rnd; }).sort(function (a, b) { return b.lv - a.lv; });
+        var rand = items.filter(function (it) { return it.rnd; }).sort(function (a, b) { return b.lv - a.lv; });
+        var chips = plain.map(function (it) {
+          return '<div class="chip"><span><i class="bk"></i>' + esc(it.name) + '</span><b' + (it.add ? ' class="addlv" title="남는 강화 ' + it.add + '단계가 무작위로 붙은 레벨"' : '') + '>LV+' + it.lv + '</b></div>';
+        }).join('') + rand.map(function (it) {
+          return '<div class="chip rndchip"><span><i class="bk"></i>' + esc(it.name) + '<em>무작위</em></span><b>LV+' + it.lv + '</b></div>';
+        }).join('');
+        var junk = sc ? sc.junk : pc.junk;
+        for (var jn = 0; jn < junk; jn++) chips += '<div class="chip free"><span>빈칸</span><b></b></div>';
+        return '<div class="tarot res' + (plain.length ? '' : ' allrnd') + '"><div class="head">' + glyph(pc.slot) + '<div class="name">' + name + '</div></div><div class="chips">' + chips + '</div></div>';
+      }).join('');
+      html += '<div class="spread resgrid">' + cardsHtml + '</div>';
+      html += '<div class="tools"><button class="btn primary" data-act="applyPlan">이 구성을 아르카나 입력에 적용</button>' + (P.rnd ? rerollBtn(P) : '') + '</div>';
+      html += gearAllocBlock(P, plan, skills, rules) + priorityBlock(P, plan, skills, rules);
+    }
+    return html;
+  }
+
+  /* 패시브 우선순위 결과 */
+  function priorityBlock(P, plan, skills, rules) {
+    if (!P.passList.length) return '';
+    var lv = (P.res.levels || {}), fixed = P.pinned || {};
+    var items = P.passList.map(function (t, i) {
+      var need = lv[t.name] || 0, gear = (plan.gear && plan.gear[t.name]) || 0, fix = fixed[t.name] || 0, arc = arcanaOf(plan, t.name);
+      var total = rules.passiveBase + fix + gear + arc;
+      var cap = rules.passiveCap;
+      var det = [];
+      if (fix + gear) det.push('장비 +' + (fix + gear));
+      if (arc) det.push('아르카나 +' + arc);
+      if (!need) det.push('더 올릴 수 없음');
+      return '<li><span class="rk">' + (i + 1) + '</span><b>' + esc(t.name) + '</b><span class="lvl">' + (cap > 0 ? Math.min(total, cap) : total) + '</span><span class="sub">' + det.join(' · ') + '</span></li>';
+    }).join('');
+    return '<div class="panel"><h2>패시브 우선순위 결과</h2><ol class="prlist">' + items + '</ol></div>';
+  }
+
+  /* 장비 부여 결과: 방어구·귀걸이·목걸이에 붙은 패시브와 무기·가더·반지에 붙은 액티브 */
+  function gearAllocBlock(P, plan, skills, rules) {
+    var per = rules.gearPassive || 1, pgA = pgearAlloc(skills, cs()), ag = plan.actGear;
+    var pr = [], maxP = 0;
+    skills.forEach(function (s) {
+      if (s.type !== 'passive') return;
+      var lv = ((plan.gear && plan.gear[s.name]) || 0) + (pgA.eff[s.name] || 0) * per;
+      if (!lv) return;
+      var pcs = Math.ceil(lv / per); maxP = Math.max(maxP, pcs);
+      pr.push('<li><b>' + esc(s.name) + '</b><span>' + esc(pieceText(pcs)) + '</span></li>');
+    });
+    var ac = [], wUsed = ag ? ag.W : 0;
+    var L = [+S.rings[0] || 0, +S.rings[1] || 0], rg = [[], []], snap = (ag && ag.pins) || [[], []], pins = ringPins(skills), auto = (ag && (ag.ringAuto || ag.ring)) || {};
+    if (ag) rg = splitRings(auto, skills.map(function (s) { return s.name; }), L, snap, P.res && P.res.acUsed && P.res.acUsed.f);
+    var STATS = RING_STATS, acts = skills.filter(function (s) { return s.type === 'active'; });
+    function lineSel(i, k, cur, label, pinned) {
+      var taken = {};
+      pins[i].forEach(function (n, j) { if (!(pinned && j === k)) taken[n] = true; });
+      var o = '<option value=""' + (pinned ? '' : ' selected') + '>' + (pinned ? '자동으로 되돌리기' : label) + '</option>';
+      function opt(n) { return '<option value="' + esc(n) + '"' + (pinned && n === cur ? ' selected' : '') + '>' + esc(n) + '</option>'; }
+      var oa = acts.filter(function (a) { return !taken[a.name]; }).map(function (a) { return opt(a.name); }).join('');
+      var os = STATS.filter(function (n) { return !taken[n]; }).map(opt).join('');
+      /* 같은 반지 안에서 이미 고른 옵션은 목록에서 뺀다 */
+      if (oa) o += '<optgroup label="액티브 스킬">' + oa + '</optgroup>';
+      if (os) o += '<optgroup label="스탯">' + os + '</optgroup>';
+      return '<select class="mini rpsel' + (pinned ? ' pinned' : '') + '" data-act="rpin" data-ring="' + i + '" data-line="' + k + '" aria-label="반지 ' + (i + 1) + ' ' + (k + 1) + '번째 줄">' + o + '</select>';
+    }
+    [0, 1].forEach(function (i) {
+      if (!L[i]) return;
+      var g = RING_GRADES.filter(function (x) { return x.lines === L[i]; })[0];
+      var li = [];
+      pins[i].forEach(function (n, k) { li.push('<li><b>' + lineSel(i, k, n, '', true) + '</b><span class="pinmark">' + (STATS.indexOf(n) >= 0 ? '고정 · 스탯' : '고정 · 액티브 +1') + '</span></li>'); });
+      /* 영각 줄은 같은 옵션이 겹치지 않는다. 남는 줄이 있으면 공격력이 가장 먼저 자리를 잡고(직접 고정했거나 액티브가 모든 줄을 쓰면 따로 없다), 그다음 액티브, 남는 줄은 치명타·명중 순이며 이미 있는 옵션은 건너뛰고 세 가지가 다 있으면 빈 줄로 둔다 */
+      var nAct = Math.min(rg[i].length, L[i] - pins[i].length), nFree = Math.max(0, L[i] - pins[i].length - nAct), k0 = pins[i].length;
+      var rows = [], statSeq = STATS.filter(function (n) { return pins[i].indexOf(n) < 0; });   /* 직접 고정한 스탯은 건너뛴다 */
+      var lead = nFree > 0 && statSeq[0] === STATS[0] ? 1 : 0;   /* 공격력이 아직 없으면 가장 먼저 한 줄 */
+      if (lead) rows.push({ stat: STATS[0] });
+      for (var ai = 0; ai < nAct; ai++) rows.push({ act: rg[i][ai] });
+      for (var fi = lead; fi < nFree; fi++) rows.push({ stat: statSeq[fi] || '' });
+      rows.forEach(function (rw, ri) {
+        var k = k0 + ri;
+        if (rw.act) li.push('<li><b>' + lineSel(i, k, '', '자동 · ' + rw.act + ' +1', false) + '</b><span>액티브 +1</span></li>');
+        else li.push('<li><b>' + lineSel(i, k, '', '자동 · ' + (rw.stat || '없음'), false) + '</b><span>' + (rw.stat ? '스탯' : '') + '</span></li>');
+      });
+      ac.push('<li class="ringh"><b>반지 ' + (i + 1) + '</b><span>' + (g ? g.name : L[i] + '줄') + ' · 액티브 ' + Math.min(L[i], pins[i].length + nAct) + '줄</span></li>' + li.join(''));
+    });
+    if (wUsed && ag) {
+      var wl = [];
+      skills.forEach(function (s) { var w = ag.weapon[s.name] || 0; if (w) wl.push(esc(s.name) + ' +' + w); });
+      ac.push('<li class="ringh"><b>무기·가더 ' + wUsed + '개</b><span>' + wl.join(' · ') + '</span></li>');
+    }
+    if (!pr.length && !ac.length && !P.passList.length) return '';
+    var sp = pieceSplit(maxP);
+    var sum = '방어구 ' + sp.armor + '개 · 귀걸이·목걸이 ' + sp.acc + '개 / 무기·가더 ' + wUsed + '개 · 반지 ' + (ag ? ag.R + (ag.pinTot || 0) : 0) + '줄 사용';
+    return '<div class="panel"><h2>장비 부여</h2><div class="hint" style="margin:0 0 4px">' + sum + '</div>' + '' + '' +
+      '<div class="eqcols"><ul class="eqlist">' + (pr.join('') || '<li><span>패시브 없음</span></li>') + '</ul><ul class="eqlist">' + (ac.join('') || '<li><span>액티브 없음</span></li>') + '</ul></div>' +
+      '<div class="tools" style="margin-top:10px"><button class="btn primary" data-act="optimize">' + (P.fc ? '반지 고정하고 다시 최적화' : '반지 기준으로 아르카나 다시 뽑기') + '</button>' + (P.rnd ? rerollBtn(P) : '') + '</div></div>';
+  }
+
+  /* 목표를 정하지 않은 패시브: 체크한 카드의 자유 칸과 남는 강화가 무작위로 붙을 때의 레벨 분포 */
+  function randomBlock(P, plan, skills, rules) {
+    var target = (P.res.reqs || P.reqs).filter(function (r) { return r.need > 0; }).map(function (r) { return r.name; });
+    var rf = randomFillEnh(skills, plan.cards.filter(function (c) { return c.slot === 'bell' || c.slot === 'mirror'; }), target, 'passive', rules);
+    if (!rf.cards) return '';
+    var rows = skills.filter(function (s) { return rf.skills[s.name]; }).map(function (s) { return { s: s, v: rf.skills[s.name] }; });
+    var fixed = rows.filter(function (x) { return x.v.max === 0; }).length;
+    var shown = rows.filter(function (x) { return x.v.max > 0; }).sort(function (a, b) { return b.v.mean - a.v.mean; });
+    if (!shown.length) return '';
+    var base = rules.passiveBase, pgA = pgearAlloc(skills, cs());
+    var body = shown.map(function (x) {
+      var off = base + (pgA.eff[x.s.name] || 0) * rules.gearPassive + ((plan.gear && plan.gear[x.s.name]) || 0);   /* 장비를 받은 패시브는 그만큼 위에서 시작 */
+      var chips = x.v.dist.map(function (p, k) {
+        if (p < 0.0005) return '';
+        var pct = Math.round(p * 1000) / 10;
+        return '<span class="pchip" style="--p:' + (p * 100).toFixed(1) + '%"><span>' + (off + k) + '레벨</span><b>' + pct + '%</b></span>';
+      }).join('');
+      return '<tr><td>' + skillCell(x.s) + '</td><td><div class="pchips">' + chips + '</div></td><td class="r">' + (off + x.v.mean).toFixed(2) + '</td></tr>';
+    }).join('');
+    var cases = rf.cases > 1e15 ? '1000조 이상' : fmt(rf.cases);
+    return '<details class="panel"><summary>무작위 패시브 분포 (참고)</summary>' +
+      '<p class="hint" style="margin-top:8px">체크하지 않은 패시브는 기본 ' + base + '레벨에서 시작합니다. 카드 ' + rf.cards + '장의 자유 칸 ' + rf.slots + '개가 무작위 스킬로 채워지고, 쓰고 남은 강화 ' + rf.leftover + '단계가 카드 안의 스킬에 무작위로 붙을 때의 확률입니다. 자유 칸을 채우는 경우의 수는 ' + cases + '가지입니다.</p>' +
+      '<table class="grid"><thead><tr><th>스킬</th><th>레벨별 확률</th><th class="r">기대 레벨</th></tr></thead><tbody>' + body + '</tbody></table>' +
+      (fixed ? '<p class="hint" style="margin:8px 0 0">나머지 ' + fixed + '종은 이 카드들에 붙을 수 없어 기본 ' + base + '레벨 그대로입니다.</p>' : '') + '</details>';
+  }
+
+  function statsBlock(plan) {
+    var used = 0, maxG = 0, per = rulesNum().gearPassive || 1;
+    plan.cards.forEach(function (c) { if (c.items.length) used++; });
+    Object.keys(plan.gear || {}).forEach(function (n) { maxG = Math.max(maxG, Math.ceil(plan.gear[n] / per)); });
+    var ag = plan.actGear, W = ag ? ag.W : 0, sp = pieceSplit(maxG);
+    function st(v, l) { return '<div class="stat"><b>' + v + '</b><span>' + l + '</span></div>'; }
+    return '<div class="stats">' + st(used + '장', '목표에 쓰는 카드') + st((ag ? ag.R : 0) + '줄', '반지 줄') +
+      st(Math.min(W, 1) + '개 · ' + Math.max(0, W - 1) + '개', '무기 · 가더') + st(sp.armor + '개 · ' + sp.acc + '개', '방어구 · 귀걸이·목걸이') + '</div>';
+  }
+
+  function failureText(f, P) {
+    if (!f) return '';
+    var out = [];
+    if (f.reason === 'structure') {
+      f.issues.forEach(function (i) {
+        if (i.type === 'skill') out.push('<li>' + esc(i.name) + ': +' + i.need + ' 채워야 하지만, 쓸 수 있는 카드 ' + i.hosts + '장으로는 최대 +' + i.cap + '입니다' + (i.gear ? ' (장비로 최대 +' + i.gear + '까지 더해도 부족)' : '') + '.</li>');
+        else out.push('<li>' + i.pools.map(function (p) { return POOL_LABEL[p]; }).join('·') + ' 계열 스킬을 합치면 +' + i.need + ' 채워야 하지만, 쓸 수 있는 카드로는 최대 +' + i.cap + '입니다' + (i.gear ? ' (장비로 최대 +' + i.gear + '까지 더해도 부족)' : '') + '.</li>');
+      });
+    } else if (f.reason === 'limit') {
+      out.push('<li>탐색 한도를 넘어 구성을 찾지 못했습니다. 목표를 줄이거나 카드를 더 쓰도록 설정해 보세요.</li>');
+    } else {
+      out.push('<li>카드 1장에 붙는 스킬 수와 스킬당 최대 레벨 제한 때문에 이 조합은 만들 수 없습니다.</li>');
+    }
+    return '<ul>' + out.slice(0, 6).join('') + '</ul>';
+  }
+
+  /* ───── 탭 3: 데이터·조건 ───── */
+  function ruleField(key, label, help) {
+    return '<div class="field"><label for="r-' + key + '">' + label + '</label><input id="r-' + key + '" data-act="rule" data-key="' + key + '" data-focus="rule-' + key + '" value="' + esc(S.rules[key]) + '"' + (key === 'thresholds' ? '' : ' type="text" inputmode="numeric" autocomplete="off"') + '><small>' + help + '</small></div>';
+  }
+  function viewData() {
+    var k = cls(), pools = mergePools(k, S.customPools);
+    var expect = { parchment: 6, compass: 6, bell: 5, mirror: 5 };
+    var poolHtml = ['parchment', 'compass', 'bell', 'mirror'].map(function (p) {
+      var n = pools[p].filter(function (x) { return x && x.trim(); }).length;
+      var cnt = n === expect[p] ? '<span class="count-ok">' + n + '개</span>' : '<span class="count-bad">' + n + '개 (보통 ' + expect[p] + '개)</span>';
+      return '<div><label for="p-' + p + '"><span class="dot ' + p + '" style="display:inline-block;margin-right:6px"></span>' + POOL_LABEL[p] + (p === 'parchment' || p === 'compass' ? ' (액티브)' : ' (패시브)') + cnt + '</label><textarea class="pool" id="p-' + p + '" data-act="pool" data-pool="' + p + '" spellcheck="false">' + esc(pools[p].join('\n')) + '</textarea></div>';
+    }).join('');
+
+    return '<div class="panel"><h2>' + esc(k.name) + ' 아르카나 스킬 풀</h2>' +
+      (k.note ? '<div class="notice">' + esc(k.note) + '</div>' : '') +
+      '<p class="hint">슬롯마다 붙을 수 있는 스킬 목록입니다. 한 줄에 스킬 하나씩 적습니다. 성배와 천칭에는 네 목록의 모든 스킬이 붙습니다. 고친 뒤 입력창 밖을 누르면 계산에 바로 반영됩니다.</p>' +
+      '<div class="pool-grid">' + poolHtml + '</div><div class="tools"><button class="btn small" data-act="resetPools">이 직업 스킬 풀을 기본값으로 되돌리기</button></div></div>' +
+
+      '<div class="panel"><h2>게임 조건</h2><p class="hint">패치로 수치가 바뀌면 여기서 고칩니다. 모든 직업에 공통으로 적용됩니다.</p><div class="form-grid">' +
+      ruleField('baseLevel', '액티브 기본 레벨', '스킬북 10 + 데바니온 4 = 14') +
+      ruleField('passiveBase', '패시브 기본 레벨', '장비·아르카나로 오르기 전 레벨') +
+      ruleField('activeCap', '액티브 최대 레벨', '0이면 제한 없음') +
+      ruleField('passiveCap', '패시브 최대 레벨', '0이면 제한 없음') +
+      ruleField('gearActive', '무기·가더 1개가 올리는 레벨', '고른 액티브 스킬 한 종에 더해집니다') +
+      ruleField('gearPassive', '방어구·귀걸이·목걸이 1개가 올리는 레벨', '붙인 패시브 한 종마다 이만큼 더해집니다') +
+      ruleField('gearLines', '방어구·귀걸이·목걸이 한 부위에 붙일 패시브 수', '영웅 제작 기준 7종, 한 부위에 같은 패시브는 한 번만') +
+      ruleField('ringMax', '반지로 스킬 하나가 받는 최대 레벨', '영각 줄마다 +1이고 반지가 두 개라 보통 2') +
+      ruleField('maxEnh', '카드 최대 강화 단계', '유일 등급 기준') +
+      ruleField('cardSkills', '카드당 스킬 수', '유일 등급 기준') +
+      ruleField('cardSkillMax', '카드 1장에서 스킬 하나의 최대 레벨', '기본 +4') +
+      ruleField('thresholds', '특화 해금 레벨', '쉼표로 구분 (예: 8,12,16,20)') +
+      '</div><div class="tools"><button class="btn small" data-act="resetRules">조건을 기본값으로 되돌리기</button></div></div>' +
+
+      '<div class="panel"><h2>계산 방식</h2><ul class="rules-list">' +
+      '<li>스킬 최종 레벨 = 기본 + 장비 + 반지 + 아르카나 카드 레벨의 합입니다. 기본은 액티브·패시브 모두 14(스킬북 10 + 데바니온 4)이고, 액티브 최대는 20입니다.</li>' +
+      '<li>무기·가더는 한 개마다 액티브 스킬 한 종에 +1입니다. 방어구 7·귀걸이·목걸이 3은 패시브용이고 한 부위에 서로 다른 패시브를 7종까지 붙일 수 있어, 패시브 하나는 장비 개수(최대 10)만큼, 모든 패시브를 합치면 부위 수 × 7까지 레벨을 받습니다.</li>' +
+      '<li>반지는 영각 줄마다 액티브 스킬 한 종에 +1입니다. 줄 수는 유일 5, 영웅 6, 영웅 제작 7이고 반지는 두 개라, 같은 스킬을 두 반지에 넣으면 +2입니다.</li>' +
+      '<li>계산 순서는 액티브 목표, 패시브 우선순위(가능한 최대), 난사·난무·연타류에 무기·가더 먼저 주기, 반지 공격력 줄 유지, 반지 액티브 줄 최소, 5렙 조합 피하기, 강화 소모 최소입니다. 앞 순위를 지키려면 뒤 순위는 양보합니다. 5렙 조합은 액티브 스킬 하나가 아르카나로만 합계 5레벨을 받는 경우(카드 두 장에 4+1, 3+2로 나눔)로, 예를 들어 A 5레벨·B 1레벨 대신 A 4레벨(+반지 2줄)·B 2레벨처럼 되는 방법이 있으면 그쪽을 먼저 씁니다. 패시브 최대와 반지 줄 최소를 깎지는 않으며, 피할 수 없을 때만 5렙 조합을 씁니다. 반지 영각은 공격력이 가장 먼저 한 줄(반지마다) 자리를 잡고 아르카나가 못 채우는 만큼만 남은 줄을 액티브에 쓰며, 액티브 목표나 패시브 최대를 맞추려면 공격력 자리까지 씁니다. 목표를 다 채운 뒤 남는 줄은 공격력, 치명타, 명중 순으로 채우고, 한 반지 안에서 같은 옵션은 겹치지 않아 이미 있으면 건너뜁니다. 반지 줄은 액티브 스킬 말고 공격력·치명타·명중도 직접 고정할 수 있고, 공격력을 고정한 반지는 그 줄이 공격력 자리라 따로 남기지 않습니다.</li>' +
+      '<li>아르카나는 성배, 천칭, 양피지, 나침반, 종, 거울 6슬롯입니다. 성배와 천칭에는 액티브·패시브 모두, 양피지와 나침반에는 액티브, 종과 거울에는 패시브만 붙습니다.</li>' +
+      '<li>카드 하나에는 스킬 4개가 +1로 붙고 강화 5단계까지 +1씩 더 나뉘어 붙습니다. 스킬 하나는 카드 한 장에서 최대 +4입니다.</li>' +
+      '<li>스킬로 아르카나를 구하는 탭은 강화 분배를 원하는 대로 할 수 있다고 가정하고, 필요한 강화 합이 가장 작은 카드 구성을 찾습니다.</li>' +
+      '<li>아르카나로 스킬을 구하는 탭은 카드에 직접 고른 스킬을 그대로 두고(레벨을 정하면 그 레벨 고정, 자동이면 필요한 만큼 최적화가 정함), 고르지 않은 빈칸은 목표에 맞게 최적화가 스킬을 골라 채웁니다. 목표에 쓸 스킬이 없으면 빈칸으로 남습니다.</li>' +
+      '<li>열쇠·모래시계·주사위·등불 같은 스탯 아르카나와 세트 효과는 스킬 레벨에 영향이 없어 계산에 넣지 않았습니다.</li></ul></div>' +
+
+      '<div class="panel"><h2>설정 저장</h2><p class="hint">입력한 값은 이 브라우저에 자동 저장됩니다. 다른 기기로 옮기려면 파일로 내보냈다가 불러오세요.</p><div class="tools"><button class="btn" data-act="export">설정 파일로 내보내기</button><button class="btn" data-act="import">설정 파일 불러오기</button><button class="btn" data-act="resetAll">전체 초기화</button><input type="file" id="importFile" accept="application/json,.json" hidden></div></div>';
+
+
+  }
+
+  /* ───── 렌더 ───── */
+  function render() {
+    var f = captureFocus();
+    renderChrome();
+    syncRun();
+    var html = S.tab === 'data' ? viewData() : viewPlan();
+    if (S.tab !== 'data' && !cls().verified && cls().note) html = '<div class="notice">' + esc(cls().note) + '</div>' + html;
+    document.getElementById('main').innerHTML = html;
+    restoreFocus(f);
+  }
+  function captureFocus() {
+    var a = document.activeElement;
+    if (!a || !a.getAttribute) return null;
+    var key = a.getAttribute('data-focus');
+    if (!key) return null;
+    return { key: key, start: a.selectionStart, end: a.selectionEnd };
+  }
+  function restoreFocus(f) {
+    if (!f) return;
+    var els = document.querySelectorAll('[data-focus]');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getAttribute('data-focus') === f.key) {
+        els[i].focus();
+        try { if (f.start !== null && f.start !== undefined) els[i].setSelectionRange(f.start, f.end); } catch (e) { /* number 입력은 무시 */ }
+        return;
+      }
+    }
+  }
+
+  /* ───── 이벤트 ───── */
+  function onClick(e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act'), c;
+    if (act === 'tab') { S.tab = t.getAttribute('data-id'); }
+    else if (act === 'class') { S.classId = t.getAttribute('data-id'); }
+    else if (act === 'aTarget') {
+      c = cs();
+      var av = +t.getAttribute('data-v'), an = t.getAttribute('data-skill');
+      if (av <= rulesNum().baseLevel) delete c.targets[an]; else c.targets[an] = String(av);
+    }
+    else if (act === 'optimize') { if (!RUN.busy) startOptimize(); return; }
+    else if (act === 'resetRun') { c = cs(); c.targets = {}; c.pprio = []; c.rpin = [[], []]; RUNS[curRunId()] = newRun(); syncRun(); }
+    else if (act === 'reroll') {
+      if (RUN.P && RUN.key === runKey()) {
+        var P1 = RUN.P;
+        if (P1.alts && P1.alts.length > 1) { P1.altIdx = (P1.altIdx + 1) % P1.alts.length; P1.res.plan = P1.alts[P1.altIdx]; }
+        P1.rnd = drawRandom(P1, curSkills(), rulesNum());
+      }
+      render(); return;
+    }
+    else if (act === 'pMove') {
+      c = cs();
+      var mk = t.getAttribute('data-skill'), mi = c.pprio.indexOf(mk), md = +t.getAttribute('data-d'), mj = mi + md;
+      if (mi < 0 || mj < 0 || mj >= c.pprio.length) return;
+      var tmpP = c.pprio[mi]; c.pprio[mi] = c.pprio[mj]; c.pprio[mj] = tmpP;
+    }
+    else if (act === 'applyPlan') { applyPlan(); }
+    else if (act === 'pgAdd') { cs().pgear.push({ skill: '', n: 0 }); }
+    else if (act === 'pgDel') { cs().pgear.splice(+t.getAttribute('data-i'), 1); }
+    else if (act === 'pgStep' || act === 'pgFill') {
+      c = cs();
+      var pr = c.pgear[+t.getAttribute('data-i')], pa = pgearAlloc(curSkills(), c);
+      if (!pr) return;
+      var cur = Math.max(0, Math.min(pa.pool, Math.round(num(pr.n)))), room = Math.max(0, pa.total - pa.want);
+      var nv = act === 'pgFill' ? pa.pool : cur + (+t.getAttribute('data-d'));
+      pr.n = Math.max(0, Math.min(pa.pool, Math.min(nv, cur + room)));
+    }
+    else if (act === 'clearCards') { cs().cards = blankCards(); }
+    else if (act === 'resetPools') { delete S.customPools[S.classId]; }
+    else if (act === 'resetRules') { S.rules = JSON.parse(JSON.stringify(DEFAULT_RULES)); }
+    else if (act === 'resetAll') { if (!window.confirm('저장된 입력과 설정을 모두 지울까요?')) return; S = defaultState(); resetRuns(); }
+    else if (act === 'export') { exportState(); return; }
+    else if (act === 'import') { document.getElementById('importFile').click(); return; }
+    else return;
+    save(); render();
+  }
+
+  function onInput(e) {
+    var t = e.target, act = t.getAttribute && t.getAttribute('data-act');
+    if (!act) return;
+    var c = cs();
+    if (act === 'target') { c.targets[t.getAttribute('data-skill')] = t.value; }
+    else if (act === 'rule') { S.rules[t.getAttribute('data-key')] = t.value; }
+    else return;
+    save(); render();
+  }
+
+  function onChange(e) {
+    var t = e.target, act = t.getAttribute && t.getAttribute('data-act');
+    if (!act) {
+      if (t.id === 'importFile') importState(t);
+      return;
+    }
+    var c = cs(), slot = t.getAttribute('data-slot'), row = +t.getAttribute('data-row');
+    if (act === 'pToggle') {
+      var pk2 = t.getAttribute('data-skill'), pi2 = c.pprio.indexOf(pk2);
+      if (t.checked && pi2 < 0) c.pprio.push(pk2);
+      else if (!t.checked && pi2 >= 0) c.pprio.splice(pi2, 1);
+    }
+    else if (act === 'noGL') {
+      var nk = t.getAttribute('data-skill');
+      if (t.checked) c.noGL[nk] = true; else delete c.noGL[nk];
+    }
+    else if (act === 'pgSel') {
+      var gk = t.getAttribute('data-skill'), gv = +t.value;
+      c.pgear = (c.pgear || []).filter(function (r) { return r && r.skill !== gk; });
+      if (gv > 0) c.pgear.push({ skill: gk, n: gv });
+    }
+    else if (act === 'gearOn') { S.gear.on[t.getAttribute('data-gear')] = t.checked; }
+    else if (act === 'gearN') { var gid = t.getAttribute('data-gear'); S.gear.n[gid] = +t.value; S.gear.on[gid] = +t.value > 0; }   /* 개수를 고르면 그 장비를 쓰는 것으로 본다 */
+    else if (act === 'ringGrade') { S.rings[+t.getAttribute('data-i')] = +t.value; }
+    else if (act === 'pgSkill') { var pr2 = c.pgear[+t.getAttribute('data-i')]; if (pr2 && !c.pgear.some(function (x) { return x !== pr2 && x.skill === t.value && t.value; })) pr2.skill = t.value; }
+    else if (act === 'pick') { var pv = +t.value, pk = t.getAttribute('data-skill'); if (pv > 0) c.pick[pk] = pv; else delete c.pick[pk]; }
+    else if (act === 'rpin') { var ri = +t.getAttribute('data-ring'), rl = +t.getAttribute('data-line'), lst = c.rpin[ri] = (c.rpin[ri] || []).slice(); if (t.value === '') lst.splice(rl, 1); else if (rl < lst.length) lst[rl] = t.value; else lst.push(t.value); }
+    else if (act === 'ring') { var rv = +t.value, rk = t.getAttribute('data-skill'); if (rv > 0) c.ring[rk] = rv; else delete c.ring[rk]; }
+    else if (act === 'cardSkill') { var crow = c.cards[slot].rows[row]; crow.skill = t.value; if (!t.value) crow.lv = 'auto'; }
+    else if (act === 'cardLv') { c.cards[slot].rows[row].lv = t.value === 'auto' ? 'auto' : +t.value; }
+    else if (act === 'pool') {
+      var list = t.value.split(/[\n,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      S.customPools[S.classId] = S.customPools[S.classId] || {};
+      S.customPools[S.classId][t.getAttribute('data-pool')] = list;
+    }
+    else return;
+    save(); render();
+  }
+
+  /* 첫 번째 탭에서 나온 카드 구성을 아르카나로 스킬 구하기 탭의 카드로 옮긴다 (레벨은 자동) */
+  function applyPlan() {
+    var P = RUN.P, plan = P && P.res.plan;
+    if (!plan || !plan.ok || RUN.key !== runKey()) return;
+    var c = cs();
+    c.cards = blankCards();
+    var sampleBy = {};
+    ((P.rnd && P.rnd.cards) || []).forEach(function (cd) { sampleBy[cd.slot] = cd; });
+    plan.cards.forEach(function (pc) {
+      var sc = sampleBy[pc.slot];
+      var src = (sc ? sc.items : pc.items.map(function (it) { return { name: it.name, lv: it.lv }; }));
+      if (!src.length) return;
+      var rows = src.slice().sort(function (a, b) { return b.lv - a.lv; }).map(function (it) { return { skill: it.name, lv: 'auto' }; });
+      while (rows.length < 4) rows.push({ skill: '', lv: 'auto' });
+      c.cards[pc.slot] = { grade: 4, enh: rulesNum().maxEnh, rows: rows.slice(0, 4) };
+    });
+    S.tab = 'cards';
+    syncRun();
+  }
+
+  function exportState() {
+    var blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'aion2-arcana-settings.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function importState(input) {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try { S = merge(defaultState(), JSON.parse(rd.result)); resetRuns(); save(); render(); }
+      catch (err) { window.alert('설정 파일을 읽지 못했습니다. 이 계산기에서 내보낸 파일인지 확인하세요.'); }
+    };
+    rd.readAsText(f);
+    input.value = '';
+  }
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', onChange);
+  render();
+
+  /* exe로 열었을 때만: 서버에 열려 있음을 알린다 (창을 닫으면 프로그램이 스스로 종료) */
+  if (/^https?:$/.test(location.protocol)) {
+    var beat = function () { try { fetch('/__alive', { cache: 'no-store' }).catch(function () {}); } catch (e) { /* 무시 */ } };
+    /* 웹 호스팅에서는 하트비트를 보내지 않는다: exe 런처가 /__id 에 이 프로그램의 이름을 돌려줄 때만 시작 */
+    fetch('/__id', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      if (String(t).trim() === 'aion2-arcana-calculator') { beat(); setInterval(beat, 20000); }
+    }).catch(function () {});
+  }
+})();
+
+</script>
+</body>
+</html>
