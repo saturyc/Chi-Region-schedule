@@ -45,6 +45,7 @@ button,input,select{font:inherit;color:inherit}
 button{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:7px 14px;cursor:pointer;min-height:36px}
 button:hover{background:var(--surface2)}
 button:active{transform:scale(.98)}
+input.pw{-webkit-text-security:disc}
 input[type=text],input[type=password],input[type=number]{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:7px 11px;min-height:36px;outline:none}
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 select{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:5px 8px;min-height:34px}
@@ -171,6 +172,9 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 .dy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:8px 2px;border-radius:12px;font-size:20px;line-height:1.1;background:var(--surface)}
 .dy b{font-weight:700}
 .dy small{font-size:11px;color:var(--text2);font-weight:400}
+.dy .dck{display:block;height:20px;line-height:20px;font-style:normal;font-size:17px;font-weight:800}
+.dy.on .dck{color:var(--on-accent)}
+.dy.half .dck{font-size:11px;font-weight:700;color:var(--text)}
 .dy.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .dy.on small{color:var(--on-accent);opacity:.85}
 .dy.half{background:linear-gradient(135deg,var(--accent) 50%,var(--surface) 50%);border-color:var(--accent)}
@@ -642,7 +646,7 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
         <h4>팁</h4>
         <div id="jb-list"></div>
         <div class="mform">
-          <div class="mrow"><input type="text" id="jb-id" maxlength="20" placeholder="아이디" autocomplete="off" aria-label="아이디"><input type="password" id="jb-pw" maxlength="4" placeholder="암호" autocomplete="new-password" aria-label="암호"></div>
+          <div class="mrow"><input type="text" id="jb-id" maxlength="20" placeholder="아이디" autocomplete="off" aria-label="아이디"><input type="text" id="jb-pw" class="pw" maxlength="4" placeholder="암호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-label="암호"></div>
           <textarea id="jb-in" maxlength="200" placeholder="내용을 입력하세요 (200자 이내)"></textarea>
           <div class="mrow"><button type="button" id="jb-save" style="font-weight:600">작성</button><span class="lbl" id="jb-cnt">0/200</span><span id="jb-msg" class="lbl"></span></div>
         </div>
@@ -818,6 +822,9 @@ const BASE=336;
 const SEND=49;
 const idxOf=(d,s)=>s<48?d*48+s:BASE+d;
 const $=id=>document.getElementById(id);
+/* 암호·관리자 코드칸: Chrome 비밀번호 관리자가 유출 비밀번호로 오인해 경고를 띄우지 않도록 password 칸 대신 가림 처리한 일반 입력칸을 쓴다(미지원 브라우저는 password 유지) */
+const PWT=(()=>{try{return window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc')?'text':'password'}catch(e){return 'password'}})();
+{const pw=document.getElementById('jb-pw');if(pw&&PWT==='password')pw.type='password'}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lab=s=>String(Math.floor(s/2)).padStart(2,'0')+':'+(s%2?'30':'00');
 /* ---------- 주차 표시: 일정표는 수요일 시작 ~ 화요일. 시작 날짜(수요일)를 설정에 저장해 모든 기기에 공유 ---------- */
@@ -1610,7 +1617,7 @@ function refreshDay(A){
     $('dyrow').innerHTML=D.map((_,i)=>{
       const k=names.filter((n,j)=>ab[j]&&ab[j][idxOf(i,48)]).length,st=!k?0:k===names.length?2:1;
       const dt=wk==null?'':`<small>${new Date(wk+i*DAYMS).getUTCDate()}일</small>`;
-      return `<button type="button" class="dy${st===2?' on':st===1?' half':''}" data-d="${i}" aria-pressed="${st===2?'true':st===1?'mixed':'false'}"><b>${D[i]}</b>${dt}</button>`;
+      return `<button type="button" class="dy${st===2?' on':st===1?' half':''}" data-d="${i}" aria-pressed="${st===2?'true':st===1?'mixed':'false'}"><b>${D[i]}</b>${dt}<i class="dck" aria-hidden="true">${st===2?'✓':st===1?'일부':''}</i></button>`;
     }).join('');
     $('best').innerHTML='';
     const dl=b=>{const r=D.filter((_,d)=>b&&b[idxOf(d,48)]);return r.length?r.join(', '):'없음'};
@@ -3316,7 +3323,7 @@ function calHTML(){
 function renderAdmin(){
   const w=$('adm-top');
   if(!admin){
-    w.innerHTML='<div class="row" style="margin:0"><input id="ac" type="password" placeholder="관리자 코드" style="width:170px" autocomplete="off"><button data-act="login" style="font-weight:600">확인</button></div><p class="err" id="aerr" style="margin:6px 0 0"></p>';
+    w.innerHTML='<div class="row" style="margin:0"><input id="ac" type="'+PWT+'" class="pw" placeholder="관리자 코드" style="width:170px" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><button data-act="login" style="font-weight:600">확인</button></div><p class="err" id="aerr" style="margin:6px 0 0"></p>';
     return;
   }
   const t=curTab();if(!t)return;
@@ -4140,7 +4147,7 @@ function jbRenderList(){
       if(jbDelId===c.id)acts=`<span class="askt">삭제할까요?</span><button type="button" data-a="d-yes" data-id="${esc(c.id)}">예</button><button type="button" data-a="d-no">아니오</button>`;
       else if(jbAskId===c.id)acts='';
       else if(can)acts=`<button type="button" data-a="edit" data-id="${esc(c.id)}">수정</button><button type="button" data-a="del" data-id="${esc(c.id)}">삭제</button>`;
-      if(jbAskId===c.id)ask=`<div class="jb-ask"><input type="password" class="jb-apw" maxlength="4" placeholder="암호" autocomplete="new-password" aria-label="암호" value="${esc(jbAskVal)}"><button type="button" data-a="a-ok" data-id="${esc(c.id)}">${jbAskAct==='del'?'삭제':'수정'}</button><button type="button" data-a="a-no">취소</button>${jbAskErr?'<span class="err">암호가 맞지 않습니다.</span>':''}</div>`;
+      if(jbAskId===c.id)ask=`<div class="jb-ask"><input type="${PWT}" class="jb-apw pw" maxlength="4" placeholder="암호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-label="암호" value="${esc(jbAskVal)}"><button type="button" data-a="a-ok" data-id="${esc(c.id)}">${jbAskAct==='del'?'삭제':'수정'}</button><button type="button" data-a="a-no">취소</button>${jbAskErr?'<span class="err">암호가 맞지 않습니다.</span>':''}</div>`;
     }
     return `<div class="jb-c"><div class="jb-ch"><b>${esc(c.name)}</b><span class="jb-date">${jbDate(c.t)}</span><span class="jb-ca">${acts}</span></div>${body}${ask}</div>`;
   }).join('');
