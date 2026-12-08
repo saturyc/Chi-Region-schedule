@@ -126,6 +126,7 @@ header h1{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"
 .box{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
 .box p{margin:0 0 8px;font-size:15px;font-weight:600}
 .box p span{font-weight:400;color:var(--text2)}
+#best .box{background:#2c3352;border-color:rgba(139,168,255,.42)}
 .chips{display:flex;flex-wrap:wrap;gap:4px 6px}
 .nm{border-radius:6px;padding:2px 8px;font-size:14px}
 .dupnote{font-size:12px;color:var(--text2);margin:10px 0 0}
@@ -381,7 +382,7 @@ body.widep .wrap{max-width:1120px}
 .hqe td:first-child{text-overflow:ellipsis}
 .rno{display:inline-block;min-width:20px;margin-right:6px;text-align:right;font-weight:600;color:var(--text3)}
 .hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle}
-.hqe .jq{max-width:calc(100% - 28px)}
+.hqe .jq{max-width:calc(100% - 28px);width:var(--jqw,auto)}
 .hqe .jq>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .ckh h3{flex:1 1 auto;min-width:0;margin:0}
@@ -466,7 +467,7 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
 .jb-board{border:1px solid var(--border);border-radius:12px;padding:14px 14px 10px;background:var(--surface)}
 .jb-head{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;font-weight:600}
 .jb-cmt h4{font-size:16px;font-weight:600;margin:12px 0 8px}
-.jb-cmt h4 .lbl{margin-left:6px}
+#jb-list+.mform{margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--border)}
 #jb-id{width:150px;max-width:100%;font-size:16px}
 #jb-pw{width:96px;max-width:100%;font-size:16px}
 .jb-ask{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
@@ -637,13 +638,13 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
       <h3 id="jb-head" class="jb-head"></h3>
       <div id="jb-content"></div>
       <div class="jb-cmt">
-        <h4>팁 <span id="jb-count" class="lbl"></span></h4>
+        <h4>팁</h4>
+        <div id="jb-list"></div>
         <div class="mform">
           <div class="mrow"><input type="text" id="jb-id" maxlength="20" placeholder="아이디" autocomplete="off" aria-label="아이디"><input type="password" id="jb-pw" maxlength="4" placeholder="암호" autocomplete="new-password" aria-label="암호"></div>
           <textarea id="jb-in" maxlength="200" placeholder="내용을 입력하세요 (200자 이내)"></textarea>
           <div class="mrow"><button type="button" id="jb-save" style="font-weight:600">작성</button><span class="lbl" id="jb-cnt">0/200</span><span id="jb-msg" class="lbl"></span></div>
         </div>
-        <div id="jb-list"></div>
       </div>
     </section></div>
 </div>
@@ -2078,7 +2079,7 @@ function bindNameHint(inId,selId,hintId){
   const inp=$(inId),sel=$(selId),hint=$(hintId);
   const upd=()=>{
     const v=inp.value.trim(),p=profiles.get(v);
-    if(p){sel.value=p.job;sel.disabled=true;hint.textContent=`이미 등록된 캐릭터입니다 · ${p.job}`;hint.hidden=false}
+    if(p){sel.value=p.job;sel.disabled=true;hint.textContent=`직업이 저장된 캐릭터입니다 · ${p.job}`;hint.hidden=false}
     else{sel.disabled=false;hint.textContent='';hint.hidden=true}
   };
   inp.addEventListener('input',upd);
@@ -3282,7 +3283,7 @@ function setErrMsg(m){const e=$('aerr');if(e)e.textContent=m;status='';const o=$
 function done(m){status=m;renderAdmin()}
 function setAdmin(on){
   admin=on;
-  if(on)ls.set('regi_admin','1');else{ls.set('regi_admin','');ss.del('regi_admin')}
+  if(on)ls.set('regi_admin','1');else{ls.set('regi_admin','');ss.del('regi_admin');JV={};saveJV()}
   pendReset=null;pendTabDel=false;mgrEdit=null;mgrDel=null;status='';calOpen=false;
   renderAdmin();renderMgr();renderMemos();renderJoin();syncCode();
   if(view==='party'){renderParty();renderPartyAdmin()}
@@ -3397,7 +3398,7 @@ $('adm').addEventListener('click',async e=>{
       if(!/^[0-9]{1,4}$/.test(v)){setErrMsg('참여 코드는 숫자 1~4자리로 입력하세요.');return}
       const had=!!tabCode(t);
       await ad.setTabCode(t.id,v);
-      JV[t.id]=v;saveJV();jcVal='';
+      delete JV[t.id];saveJV();jcVal='';
       done(`"${t.title}" 탭의 참여 코드를 ${v}(으)로 ${had?'바꿨습니다':'설정했습니다'}. 허용한 캐릭터를 뺀 나머지는 이 코드를 입력해야 투표할 수 있습니다.`);return;
     }
     if(act==='jc-clear'){
@@ -3754,6 +3755,19 @@ const PAGES=['vote','hqh','arcana','jobs'];
 let page='vote';
 const PAGE_HOOKS={},PAGE_LEAVE={};
 const pageFromHash=()=>{const h=(location.hash||'').replace(/^#\/?/,'');return PAGES.includes(h)?h:'vote'};
+/* 포스 구성 표: 닉네임 칸 폭을 표 안에서 가장 긴 이름에 맞춰 모두 같게 한다(본·부 표시가 세로로 정렬됨) */
+function hqEq(){
+  document.querySelectorAll('table.hqe').forEach(t=>{
+    const cs=t.querySelectorAll('.jq');if(!cs.length)return;
+    t.style.removeProperty('--jqw');
+    let w=0;cs.forEach(e=>{w=Math.max(w,e.getBoundingClientRect().width)});
+    if(w>0)t.style.setProperty('--jqw',Math.ceil(w)+'px');
+  });
+}
+let hqEqT=0;const hqEqLater=()=>{cancelAnimationFrame(hqEqT);hqEqT=requestAnimationFrame(hqEq)};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&(n.matches('table.hqe')||n.querySelector('table.hqe'))){hqEqLater();return}}}).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',hqEqLater);
+try{document.fonts&&document.fonts.ready.then(hqEqLater)}catch(e){}
 function showPage(p){
   if(!PAGES.includes(p))p='vote';
   const changed=p!==page,prev=page;
@@ -3764,6 +3778,7 @@ function showPage(p){
   document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.pg===p;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(changed){selHq=null;try{window.scrollTo(0,0)}catch(e){}}
   const hook=PAGE_HOOKS[p];if(hook)hook(changed);
+  hqEqLater();
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.nav button[data-pg]');if(!b)return;
@@ -4102,7 +4117,6 @@ function jbRenderTabs(){
 }
 function jbRenderList(){
   const w=$('jb-list');
-  $('jb-count').textContent=jbLoaded?jbList.length+'개':'';
   if(!jbLoaded){w.innerHTML='<p class="lbl" style="margin:8px 0 0">불러오는 중…</p>';return}
   if(!jbList.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">아직 팁이 없습니다.</p>';return}
   if(jbEditId&&!jbList.some(c=>c.id===jbEditId))jbEditId=null;
