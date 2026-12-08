@@ -68,6 +68,10 @@ header h1{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"
 #ihint .ix{position:absolute;top:4px;right:4px;border:0;background:transparent;font-size:20px;line-height:1;min-height:32px;min-width:32px;padding:0;color:var(--text2)}
 .tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
 .tabs button{padding:9px 20px;font-size:15px;font-weight:600;border-width:1.5px;border-style:solid}
+.tabs button.sel{font-weight:800;border-color:#c3b3ff !important;box-shadow:0 0 0 3px rgba(165,139,255,.42)}
+.tabs button.sel::before{content:'✓';margin-right:6px}
+#ob-sel{margin:0 0 10px;font-size:14px;color:var(--text2)}
+#ob-sel b{color:#d3c8ff;font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;min-height:34px;padding:6px 14px}
@@ -521,15 +525,16 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
 
   <div class="pg" id="pg-vote">
   <div id="onboard" class="card" hidden>
-    <h2>처음 오셨네요</h2>
     <p>참여할 탭을 고르고, 참여 캐릭터 아이디와 직업을 입력하세요. 참여 코드가 있는 탭은 코드(숫자)도 입력해야 합니다. 캐릭터는 탭마다 따로 추가합니다. 같은 아이디를 입력하면 이전에 체크한 내용이 이어집니다.</p>
-    <div class="tabs" id="ob-tabs" style="margin:0 0 12px"></div>
+    <div class="tabs" id="ob-tabs" style="margin:0 0 10px"></div>
+    <p id="ob-sel"></p>
     <div class="row" style="margin:0">
       <input id="ob-name" type="text" maxlength="20" placeholder="참여 캐릭터 아이디" style="width:200px" autocomplete="off">
       <input id="ob-code" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(숫자)" aria-label="참여 코드" style="width:128px" autocomplete="off" hidden>
       <select id="ob-job" aria-label="직업"></select>
       <button id="ob-go" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600">시작</button>
     </div>
+    <div class="qa" id="ob-qa" hidden style="margin:10px 0 0"></div>
     <p class="lbl" id="ob-hint" style="margin:8px 0 0"></p>
     <p class="err" id="ob-err" style="margin:6px 0 0"></p>
     <div class="row" id="obask" hidden style="margin:6px 0 0"></div>
@@ -555,7 +560,7 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
     <div class="card" id="joinbox" hidden></div>
 
     <div class="row">
-      <div class="seg" id="vseg"><button data-v="chk" hidden>인원체크</button><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button></div>
+      <div class="seg" id="vseg"><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button></div>
       <span class="lg" id="lg" hidden><i style="background:color-mix(in srgb,var(--ok) 15%,transparent)"></i>적음<i style="background:var(--ok)"></i>많음</span>
       <div class="right">
         <span id="myreset" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
@@ -589,8 +594,6 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
       <div id="hqv-in"></div>
       <div id="hqv-out"></div>
     </div>
-
-    <div id="chkview" hidden></div>
 
     <div id="partyview" hidden>
       <div id="pv-top"></div>
@@ -1241,7 +1244,7 @@ const addedAt=new Map();
 let view='me';
 let paint=null,dragging=false,touchStart=null;
 let admin=ls.get('regi_admin','')==='1'||ss.get('regi_admin')==='1';
-let pendReset=null,pendTabDel=false,status='',tnVal='',tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false;
+let pendReset=null,pendTabDel=false,status='',tnVal='',tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
 let profiles=new Map(),profilesLoaded=false;
 let profOwners=new Map();
 /* 프로필의 기존 owner 를 그대로 쓴다(직업이 비어 profiles 에 없는 문서도 포함). 모르면 fb */
@@ -1439,11 +1442,12 @@ function getRec(){
 }
 
 /* ---------- 렌더: 상단 ---------- */
+/* 선택한 탭은 보라색 채움 + ✓ + 테두리 광택, 나머지는 회색으로 눌러 한눈에 구분되게 한다 */
+const tabBtn=(t,on)=>on
+  ?`<button data-id="${esc(t.id)}" class="sel" aria-pressed="true" style="background:#5B3FC4;border-color:#5B3FC4;color:#fff">${esc(t.title)}</button>`
+  :`<button data-id="${esc(t.id)}" aria-pressed="false" style="background:var(--surface);border-color:var(--border-strong);color:var(--text2)">${esc(t.title)}</button>`;
 function renderTabs(){
-  $('tabs').innerHTML=tabs.map(t=>t.id===tabId
-    ?`<button data-id="${esc(t.id)}" style="background:#5B3FC4;border-color:#5B3FC4;color:#fff">${esc(t.title)}</button>`
-    :`<button data-id="${esc(t.id)}" style="background:color-mix(in srgb, #378ADD 16%, transparent);border-color:#378ADD">${esc(t.title)}</button>`
-  ).join('');
+  $('tabs').innerHTML=tabs.map(t=>tabBtn(t,t.id===tabId)).join('');
 }
 function renderChars(){
   const t=curTab();
@@ -1478,7 +1482,8 @@ function renderChars(){
   $('crow').innerHTML=h;
   const cm=$('cm');cm.hidden=!hqm;
   if(hqm&&$('addrow').hidden)cm.value=chars.some(isMainChar)?'sub':'main';
-  if(!chars.length&&!pendCharDel)$('addrow').hidden=false;
+  if(!chars.length&&!pendCharDel){$('addrow').hidden=false;addAuto=true}
+  else if(chars.length&&addAuto){$('addrow').hidden=true;addAuto=false}
   renderQuick();renderMemos();renderJoin();syncCode();
 }
 function renderQuick(){
@@ -1519,14 +1524,12 @@ const BG=['transparent','linear-gradient(135deg,var(--accent) 50%,transparent 50
 function cellState(ab,i){let k=0;ab.forEach(b=>{if(b&&b[i])k++});return !k?0:k===ab.length?2:1}
 const hasDay=(b,d)=>{if(!b)return false;for(let s=VIS0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
 function rerender(){
-  if(view==='chk'){renderChk();return}
   if(view==='hq'){renderHq();return}
   if(view==='party'){renderParty();if(admin){if(!$('pv-leaders').contains(document.activeElement))renderPartyLeaders();fillTimeOpts()}}
   else refresh();
 }
 
 function refresh(){
-  if(view==='chk'){renderChk();return}
   if(view==='party'){renderParty();return}
   if(view==='hq'){renderHq();return}
   const A=agg();
@@ -1778,6 +1781,7 @@ function onProfiles(list){
   profOwners=new Map(list.filter(p=>p&&p.name).map(p=>[p.name,p.owner||'']));bump();
   if(!linkedInit){const mo=new Set([OWNER]);Object.values(tabChars).forEach(a=>(a||[]).forEach(n=>{const q=profiles.get(n);if(q&&q.owner&&!q.owner.startsWith('sp_'))mo.add(q.owner)}));LINKED=mo;saveLinked();linkedInit=true}
   renderChars();renderJobFix();renderMemos();renderMgr();rerender();renderQuick();
+  if(!$('onboard').hidden)renderObQuick();
   unifyOwners().then(()=>{const d=dropForeign(),sy=syncSiblings();if(d||sy)afterSiblings()}).catch(()=>{});
 }
 function parseRules(json){
@@ -1826,8 +1830,6 @@ function parsePlan(json){
     const g10=g=>Array.isArray(g)&&(g.length>=2&&g.length<=5)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
     const hh=o.hq;
     if(hh&&g10(hh.g)&&Number.isInteger(hh.d)&&Number.isInteger(hh.s))p.hq={d:hh.d,s:hh.s,seed:Number.isInteger(hh.seed)?hh.seed:0,g:hh.g.map(a=>a.slice()),b:Array.isArray(hh.b)?hh.b.filter(x=>typeof x==='string'):[]};
-    const ck=o.chk;
-    if(ck&&typeof ck==='object')p.chk={on:!!ck.on,r:normChk(ck.r)};
     p.rj=typeof o.rj==='string'?o.rj:'';
     p.seed=Number.isInteger(o.seed)?o.seed:0;
     return p;
@@ -1835,22 +1837,17 @@ function parsePlan(json){
 }
 function onPlan(json){
   if(planSaving)return;
-  const was=chkOn();
   plan=parsePlan(json);bump();
   selMove=null;
-  const now=chkOn();
-  if(now!==was)syncKind();
-  if(now&&!was&&view==='me')setView('chk');
-  else if(view==='party'){renderParty();renderPartyAdmin()}
-  else if(view==='chk')renderChk(false);
+  if(view==='party'){renderParty();renderPartyAdmin()}
   else refresh();
 }
 /* 일반투표(시간·요일) 탭에서는 '포스 편성' 보기를 숨기고, 그 화면에 있었다면 내 체크로 돌린다 */
 function syncKind(){
-  const k=kindOf(curTab()),c=k==='hq'&&chkOn();
-  const show={party:k==='force',hq:k==='hq'&&!c,chk:c};
+  const k=kindOf(curTab());
+  const show={party:k==='force',hq:k==='hq'};
   Object.keys(show).forEach(v=>{const b=$('vseg').querySelector('[data-v="'+v+'"]');if(b)b.hidden=!show[v]});
-  if(show[view]===false)setView(c?'chk':'me');
+  if(show[view]===false)setView('me');
 }
 function selectTab(id){
   flushAll();
@@ -1969,9 +1966,13 @@ grid.addEventListener('click',e=>{
 });
 
 /* ---------- 캐릭터 / 직업 ---------- */
+/* 이 기기에서 아직 캐릭터가 없는 탭을 누르면 해당 탭이 선택된 로그인창을 보여준다(관리자는 탭 관리를 위해 그대로 열람) */
+const needLogin=id=>!admin&&!(tabChars[id]&&tabChars[id].length);
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.id!==tabId)selectTab(b.dataset.id);
+  const id=b.dataset.id;if(!id||id===tabId)return;
+  if(needLogin(id)){showOnboard(id);return}
+  selectTab(id);
 });
 function clearDirtyKey(tid,name){const k=dkey(tid,name);const d=dirty.get(k);if(d){clearTimeout(d.timer);dirty.delete(k)}}
 async function purgeCharTab(name,tid){
@@ -2023,7 +2024,7 @@ async function saveJob(name,job){
 $('crow').addEventListener('click',async e=>{
   const b=e.target.closest('button');
   if(b){
-    if(b.id==='plus'){$('addrow').hidden=false;if(isHq())$('cm').value=chars.some(isMainChar)?'sub':'main';renderQuick();$('cn').focus();return}
+    if(b.id==='plus'){addAuto=false;$('addrow').hidden=false;if(isHq())$('cm').value=chars.some(isMainChar)?'sub':'main';renderQuick();$('cn').focus();return}
     const act=b.dataset.act;
     if(act==='cdel'){
       if(isHq()){const p=personOf(chars[ci]);if(p&&p.all.length>1&&p.mainsAll.length<2&&p.mainsAll[0]===chars[ci]){$('cerr').textContent='본캐는 최소 1개 이상 있어야 합니다. 삭제하려면 먼저 다른 캐릭터를 본캐로 지정하세요.';return}}
@@ -2186,21 +2187,19 @@ bindNameHint('cn','cj','cjh');
 const obHint=bindNameHint('ob-name','ob-job','ob-hint');
 
 function setView(v){
-  if((v==='party'&&!isForce())||(v==='hq'&&!isHq())||(v==='chk'&&!chkOn()))v='me';
+  if((v==='party'&&!isForce())||(v==='hq'&&!isHq()))v='me';
   view=v;
   const hqv=v==='hq';
   document.body.classList.toggle('wide',hqv);
   document.body.classList.toggle('widep',v==='party');
   [...$('vseg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('lg').hidden=v!=='all'||isDay();
-  $('gridwrap').hidden=v==='party'||hqv||v==='chk';
+  $('gridwrap').hidden=v==='party'||hqv;
   $('partyview').hidden=v!=='party';
   $('hqview').hidden=!hqv;
-  $('chkview').hidden=v!=='chk';
-  $('myreset').hidden=v==='party'||hqv||v==='chk';
+  $('myreset').hidden=v==='party'||hqv;
   if(v==='party'){buildRulesGrid();renderParty();renderPartyAdmin()}
   else if(hqv){selHq=null;renderHq(true)}
-  else if(v==='chk')renderChk(true);
   else refresh();
 }
 $('vseg').addEventListener('click',e=>{
@@ -2288,19 +2287,21 @@ function hqSplit(items,m4){
 }
 function hqOptions(nc){
   const out=[];
+  /* 캐릭터가 3개보다 적으면 앞 순번 포스부터 채우고 맨 뒷 순번 포스는 빈칸(쉼) */
   if(nc>=3){[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].forEach(a=>out.push(a))}
-  else if(nc===2){for(let s=0;s<3;s++){const o=[0,1,2].filter(k=>k!==s);out.push((x=>{const a=[-1,-1,-1];a[o[0]]=x[0];a[o[1]]=x[1];return a})([0,1]));out.push((x=>{const a=[-1,-1,-1];a[o[0]]=x[0];a[o[1]]=x[1];return a})([1,0]))}}
-  else if(nc===1){for(let k=0;k<3;k++){const a=[-1,-1,-1];a[k]=0;out.push(a)}}
+  else if(nc===2){out.push([0,1,-1],[1,0,-1])}
+  else if(nc===1){out.push([0,-1,-1])}
   return out;
 }
 function hqOptions4(nc,NP){
   NP=NP||4;
   const out=[];
   if(nc<1)return out;
-  const used=new Array(NP).fill(false),cur=[];
+  /* 캐릭터 nc개는 1~nc번 포스에만 들어가고(순서는 자유), 나머지 뒷 순번 포스는 빈칸 */
+  const used=new Array(nc).fill(false),cur=[];
   (function go(i){
-    if(i===nc){const a=new Array(NP).fill(-1);cur.forEach((k,c)=>a[k]=c);out.push(a);return}
-    for(let k=0;k<NP;k++){if(used[k])continue;used[k]=true;cur.push(k);go(i+1);cur.pop();used[k]=false}
+    if(i===nc){const a=new Array(NP).fill(-1);cur.forEach((c,k)=>{a[k]=c});out.push(a);return}
+    for(let c=0;c<nc;c++){if(used[c])continue;used[c]=true;cur.push(c);go(i+1);cur.pop();used[c]=false}
   })(0);
   return out;
 }
@@ -2335,7 +2336,7 @@ function hqEval(P,assign,withParts,NP){
   }
   const dm=Math.max(...mc)-Math.min(...mc);if(dm>1)sc+=(m4?HQ_PEN4.balance:HQ_PEN.balance)*(dm-1);
   if(m4){
-    const sk=pos.map(hqSupKey).sort(hqKeyCmp),T=hqSupTarget(P,NP);
+    const sk=pos.map(hqSupKey),T=hqSupTarget(P,NP);
     for(let k=0;k<NP;k++)if(hqKeyCmp(sk[k],T[k])!==0)sc+=HQ_PEN4.supOrd;
   }
   sc+=HQ_PEN.size*(Math.max(...sz)-Math.min(...sz));
@@ -2350,20 +2351,6 @@ function hqEval(P,assign,withParts,NP){
     }
   });
   return withParts?{sc,parts,mc,sz}:sc;
-}
-/* 포스 순서만 바꾸는 후처리: 본캐 서폿(치유→호법)이 많은 포스가 앞에 오도록 정렬한 순서 중 점수가 가장 좋은 것 */
-function hqOrderPosses(P,as,NP){
-  const keys=[];for(let k=0;k<NP;k++){const list=[];P.forEach((pp,p)=>{const c=as[p][k];if(c>=0){const ch=pp.chars[c];list.push({job:ch.job,main:(ch.main===undefined?c===0:!!ch.main)?1:0})}});keys.push(hqSupKey(list))}
-  let best=null,bestSc=Infinity;const perm=[],used=new Array(NP).fill(false);
-  (function go(){
-    if(perm.length===NP){const as2=as.map(a=>perm.map(k=>a[k]));const v=hqEval(P,as2,false,NP);if(v<bestSc-1e-9){bestSc=v;best=as2}return}
-    for(let k=0;k<NP;k++){
-      if(used[k])continue;
-      if(perm.length&&hqKeyCmp(keys[perm[perm.length-1]],keys[k])>0)continue;
-      used[k]=true;perm.push(k);go();perm.pop();used[k]=false;
-    }
-  })();
-  return best||as;
 }
 function hqSolve(P,seed,NP){
   NP=hqNPn(NP);
@@ -2390,7 +2377,6 @@ function hqSolve(P,seed,NP){
     }
     if(!best||cur<best.sc-1e-9)best={sc:cur,as:as.map(a=>a.slice())};
   }
-  if(NP!==3)best.as=hqOrderPosses(P,best.as,NP);
   const ev=hqEval(P,best.as,true,NP);
   const key=o=>[hqRank(o.job),o.main?0:1,o.p];
   const cmp=(x,y)=>{const a=key(x),b=key(y);for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
@@ -2442,7 +2428,6 @@ function hqCompose(){
 }
 /* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(직접 입력, 로그인 캐릭터와 무관) 또는 직업(검성/검 등) */
 const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0]});
-const chkOn=()=>isHq()&&!!(plan&&plan.chk&&plan.chk.on);
 const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3,4].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
 /* 직접구성 한 칸의 값: "닉네임/직업"(직업을 고른 경우) 또는 "닉네임"(예전 입력은 직업 이름 하나만 적은 것도 있음) */
 const HQM_JOBNAME=t=>JOBS.includes(t)?t:JOBS.includes(t+'성')?t+'성':'';
@@ -2451,16 +2436,14 @@ function hqmSplit(v){
   const i=v.lastIndexOf('/');
   let nick=v,job='';
   if(i>=0){nick=v.slice(0,i).trim();const j=v.slice(i+1).trim();job=JOBS.includes(j)?j:''}
-  if(!job&&nick){const j=HQM_JOBNAME(nick);if(j){job=j;nick=''}}
+  if(!job&&nick){const j=HQM_JOBNAME(nick);if(j)job=j}
   return {nick,job};
 }
 const hqmJoin=(nick,job)=>{nick=(nick||'').replace(/\//g,'').trim().slice(0,20);return job?nick+'/'+job:nick};
 function hqmChar(v,r,c){
-  const s=hqmSplit(v);if(!s.nick&&!s.job)return null;
-  let job=s.job,unknown=false;
-  if(!job)unknown=true;
-  const nick=s.nick||`${r+1}번-캐릭터${c+1}`;
-  return {id:r+'.'+c,token:nick,nick,job,auto:!s.nick,unknown,label:job?`${nick}(${jshort(job)})`:nick};
+  const s=hqmSplit(v);if(!s.nick)return null;
+  const job=s.job,unknown=!job,nick=s.nick;
+  return {id:r+'.'+c,token:nick,nick,job,unknown,label:job?`${nick}(${jshort(job)})`:nick};
 }
 function hqmPeople(rows,np){
   const out=[];
@@ -2774,51 +2757,6 @@ async function flushSettings(){
   try{await ad.saveSettings(JSON.stringify(Object.assign({},rules,{_vf:VIS0},WK?{_wk:WK}:{})))}catch(e){pvMsg('규칙을 저장하지 못했습니다.','err')}
   setSaving=false;
 }
-/* ---- 인원체크: 1파티·2파티 각 5명, 닉네임 + 직접입력 + 체크. 편성 데이터(plan.chk)에 같이 저장된다 ---- */
-function chkHTML(){
-  const rows=normChk(plan&&plan.chk?plan.chk.r:null),n=rows.filter(r=>r[2]).length,all=n===rows.length;
-  const names=[...members].sort((x,y)=>x.localeCompare(y,'ko'));
-  const dl='<datalist id="chk-dl">'+names.map(m=>`<option value="${esc(m)}">`).join('')+'</datalist>';
-  const part=g=>{
-    const rs=rows.slice(g*5,g*5+5),gn=rs.filter(r=>r[2]).length;
-    const body=rs.map((r,k)=>{
-      const i=g*5+k,lab=`${g+1}파티 ${k+1}번`;
-      if(!admin)return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="ckb${r[2]?' on':''}" aria-label="${lab} ${r[2]?'체크됨':'체크 안 됨'}">✓</span></td></tr>`;
-      return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td><input type="text" class="hqin cki" data-i="${i}" data-k="0" list="chk-dl" maxlength="20" autocomplete="off" placeholder="닉네임" aria-label="${lab} 닉네임" value="${esc(r[0])}"></td><td><input type="text" class="hqin cki" data-i="${i}" data-k="1" maxlength="20" autocomplete="off" placeholder="직접 입력" aria-label="${lab} 직접 입력" value="${esc(r[1])}"></td><td><button type="button" class="ckb${r[2]?' on':''}" data-ck="t" data-i="${i}" aria-pressed="${!!r[2]}" aria-label="${lab} 체크">✓</button></td></tr>`;
-    }).join('');
-    return `<div class="ckp"><div class="ckpt">${g+1}파티 <i>5명</i><em>${gn}/5</em></div><div class="hqtw"><table class="hqt ckt"><thead><tr><th>#</th><th>닉네임</th><th>직접입력</th><th>체크</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
-  };
-  const btn=admin?`<button type="button" class="ckall${all?' on':''}" data-ck="all" aria-pressed="${all}"><span class="ckbox">✓</span>${all?'모두 해제':'모두 체크'}</button>`:'';
-  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div>${admin?dl:''}</div>`;
-}
-function renderChk(force){
-  if(view!=='chk')return;
-  const w=$('chkview'),ae=document.activeElement;
-  if(!force&&ae&&w.contains(ae)&&ae.classList&&ae.classList.contains('cki'))return;
-  w.innerHTML=chkHTML();
-}
-$('chkview').addEventListener('input',e=>{
-  const t=e.target;
-  if(!admin||!t.classList||!t.classList.contains('cki'))return;
-  const i=+t.dataset.i,k=+t.dataset.k;
-  if(!(i>=0&&i<10)||!(k===0||k===1))return;
-  const pl=ensurePlan();
-  if(!pl.chk)pl.chk={on:true,r:normChk(null)};
-  pl.chk.r=normChk(pl.chk.r);
-  pl.chk.r[i][k]=t.value.slice(0,20);
-  bump();savePlanSoon();
-});
-$('chkview').addEventListener('click',e=>{
-  const b=e.target.closest('button');
-  if(!b||!admin||!b.dataset.ck)return;
-  const pl=ensurePlan();
-  if(!pl.chk)pl.chk={on:true,r:normChk(null)};
-  const r=pl.chk.r=normChk(pl.chk.r);
-  if(b.dataset.ck==='t'){const i=+b.dataset.i;if(!(i>=0&&i<10))return;r[i][2]=r[i][2]?0:1}
-  else if(b.dataset.ck==='all'){const v=r.every(x=>x[2])?0:1;r.forEach(x=>{x[2]=v})}
-  else return;
-  bump();savePlanSoon();renderChk(true);
-});
 function ensurePlan(){if(!plan)plan=newPlan();return plan}
 function savePlanSoon(){
   clearTimeout(planTimer);
@@ -3348,7 +3286,6 @@ function setAdmin(on){
   pendReset=null;pendTabDel=false;mgrEdit=null;mgrDel=null;status='';calOpen=false;
   renderAdmin();renderMgr();renderMemos();renderJoin();syncCode();
   if(view==='party'){renderParty();renderPartyAdmin()}
-  else if(view==='chk')renderChk(true);
 }
 function calHTML(){
   const y=calY,m=calM;
@@ -3382,7 +3319,7 @@ function renderAdmin(){
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
   {const jc=tabCode(t),okN=[...members].filter(n=>okSet.has(n)).length;
    h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 허용한 캐릭터는 코드를 몰라도 계속 참여하고, 코드를 바꿔도 허용은 유지됩니다. 개별 허용은 아래 참여자 관리에서 합니다.</span></div></div>`}
-  if(kindOf(t)==='hq'){const np=hqNPOf(t),co=chkOn();h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${co?'on':''}" data-act="hpc" aria-pressed="${co}">인원체크</button><button class="${!co&&np===2?'on':''}" data-act="hp2" aria-pressed="${!co&&np===2}">본1·부1</button><button class="${!co&&np===3?'on':''}" data-act="hp3" aria-pressed="${!co&&np===3}">본1·부2</button><button class="${!co&&np===4?'on':''}" data-act="hp4" aria-pressed="${!co&&np===4}">본1·부3</button><button class="${!co&&np===5?'on':''}" data-act="hp5" aria-pressed="${!co&&np===5}">본1·부4</button></div></div>`}
+  if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
   if(pendReset==='tab')h+=`<span>"${esc(t.title)}" 탭의 모든 투표, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
@@ -3446,21 +3383,12 @@ $('adm').addEventListener('click',async e=>{
       }
       return;
     }
-    if(act==='hpc'){
-      if(kindOf(t)!=='hq'||chkOn())return;
-      const pl=ensurePlan();
-      pl.chk={on:true,r:normChk(pl.chk&&pl.chk.r)};
-      bump();savePlanSoon();syncKind();setView('chk');
-      done('인원체크 화면으로 바꿨습니다. 입력한 내용은 다른 모드로 바꿔도 남아 있습니다.');
-      return;
-    }
     if(act==='hp2'||act==='hp3'||act==='hp4'||act==='hp5'){
       if(kindOf(t)!=='hq')return;
       const hp=act==='hp5'?5:act==='hp4'?4:act==='hp2'?2:3;
-      const co=chkOn(),same=hqNPOf(t)===hp;
-      if(!co&&same)return;
-      if(co){const pl=ensurePlan();pl.chk.on=false;bump();savePlanSoon();syncKind()}
-      if(!same)await ad.setTabHp(t.id,hp);
+      const same=hqNPOf(t)===hp;
+      if(same)return;
+      await ad.setTabHp(t.id,hp);
       done(same?hqModeName(hp)+' 모드로 돌아왔습니다.':hqModeName(hp)+' 모드(포스 '+hp+'개, 캐릭터 '+hp+'개)로 바꿨습니다. "포스 편성"을 다시 누르면 '+hp+'개 포스로 편성됩니다.');
       return;
     }
@@ -3769,14 +3697,34 @@ function renderObTabs(){
     const saved=ls.get('regi_tab','');
     obTab=tabs.some(t=>t.id===saved)?saved:tabs[0].id;
   }
-  w.innerHTML=tabs.map(t=>t.id===obTab
-    ?`<button data-id="${esc(t.id)}" style="background:#5B3FC4;border-color:#5B3FC4;color:#fff">${esc(t.title)}</button>`
-    :`<button data-id="${esc(t.id)}" style="background:color-mix(in srgb, #378ADD 16%, transparent);border-color:#378ADD">${esc(t.title)}</button>`
-  ).join('');
+  w.innerHTML=tabs.map(t=>tabBtn(t,t.id===obTab)).join('');
+  const ot=tabs.find(t=>t.id===obTab);
+  $('ob-sel').innerHTML=ot?'선택한 탭 · <b>'+esc(ot.title)+'</b>':'';
   const oc=$('ob-code');if(oc)oc.hidden=!needCode(obTab);
+  renderObQuick();
 }
-$('ob-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;obTab=b.dataset.id;renderObTabs()});
-function showOnboard(){
+/* 이 기기에서 다른 탭에 쓰던 내 캐릭터를 눌러 아이디·직업을 채운다(참여 시작은 따로 누름) */
+function renderObQuick(){
+  const w=$('ob-qa');if(!w)return;
+  const have=new Set(tabChars[obTab]||[]);
+  const cand=[...known].filter(n=>{const p=profiles.get(n);return p&&!have.has(n)&&(!p.owner||mineOwners().has(p.owner))}).sort((x,y)=>x.localeCompare(y,'ko'));
+  w.hidden=!cand.length;
+  w.innerHTML=cand.length?'<span class="lbl">내 캐릭터로 참여:</span>'+cand.map(n=>`<button type="button" data-oq="${esc(n)}" style="padding:4px 10px;min-height:32px">${esc(dn(n))}</button>`).join(''):'';
+}
+$('ob-qa').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-oq]');if(!b)return;
+  $('ob-name').value=b.dataset.oq;$('ob-err').textContent='';hideAsk('obask');obHint();
+  try{$('ob-name').focus()}catch(_){}
+});
+$('ob-tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const id=b.dataset.id;
+  /* 이미 참여 중인 탭이면 로그인 없이 바로 이동 */
+  if(tabChars[id]&&tabChars[id].length){startMain();selectTab(id);return}
+  obTab=id;$('ob-code').value='';$('ob-err').textContent='';hideAsk('obask');renderObTabs();
+});
+function showOnboard(id){
+  if(id)obTab=id;
   $('main').hidden=true;$('onboard').hidden=false;
   $('ob-name').value='';$('ob-code').value='';$('ob-job').value='';$('ob-job').disabled=false;$('ob-err').textContent='';obHint();
   renderObTabs();
@@ -3918,7 +3866,7 @@ const hhMsgHTML=()=>hhMsgO.t?`<p class="pmsg${hhMsgO.k==='err'?' err':''}" style
 function hhCompose(){
   const rows=normRows(HH.in),NP=hhNP();
   const P=hqmPeople(rows,NP);
-  if(!P.length){hhSay('입력된 캐릭터가 없습니다. 닉네임을 쓰거나 직업을 고르세요.','err');return}
+  if(!P.length){hhSay('입력된 캐릭터가 없습니다. 닉네임을 입력하세요.','err');return}
   const seed=HH.res?HH.res.seed+1:1;
   const res=hqSolve(P.map(p=>({chars:p.chars.map((c,i)=>({job:c.job,main:i===0}))})),seed,NP);
   HH.res={rows:rows.map(r=>r.slice()),seed,g:res.posses.map(ps=>hqCells(ps,o=>P[o.p].chars[o.c].id))};
@@ -3937,7 +3885,7 @@ function hhInputHTML(){
   const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!HH.res;
   const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(has?(hhPend==='res'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hh="mclear-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mclear">결과 지우기</button>'):'')+(hhPend==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hh="mrows-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mrows">입력 지우기</button>');
-  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요 · 첫 칸이 본캐 · 닉네임을 비우고 직업만 고르면 '1번-캐릭터1'처럼 이름이 자동으로 붙습니다 · 둘 다 비우면 캐릭터가 없는 것으로 봅니다</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">입력은 이 기기에 자동 저장되며, 투표 페이지에 로그인한 캐릭터와는 연결되지 않습니다. 캐릭터가 ${NC}개보다 적은 사람은 그만큼 포스를 쉬고 최대한 채웁니다.</p></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
 }
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
@@ -3982,7 +3930,7 @@ function hhChkHTML(){
     return `<div class="ckp"><div class="ckpt">${g+1}파티 <i>5명</i><em>${gn}/5</em></div><div class="hqtw"><table class="hqt ckt"><thead><tr><th>#</th><th>닉네임</th><th>체크</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
   };
   const btn=`<button type="button" class="ckall${all?' on':''}" data-ck="all" aria-pressed="${all}"><span class="ckbox">✓</span>${all?'모두 해제':'모두 체크'}</button>`;
-  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div><p class="hintline" style="margin:8px 0 0">입력과 체크는 이 기기에 자동 저장되며, 투표 페이지에 로그인한 캐릭터와는 연결되지 않습니다.</p></div>`;
+  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div></div>`;
 }
 function hhRender(force){
   if(page!=='hqh')return;
@@ -4108,8 +4056,8 @@ PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
 
 /* ---------- 직업 세팅 및 팁: 직업 선택 + 직업별 팁 (보기는 로그인 없이, 쓰기는 아이디·암호 입력) ---------- */
 const JB_MAX=200,JB_PAGE=30;
-const JB_TABS=[...JOBS,'공통'];
-let jbJob=ls.get('regi_jb_job','');if(!JB_TABS.includes(jbJob))jbJob=JOBS[0];
+const JB_TABS=['공통',...JOBS];
+let jbJob=ls.get('regi_jb_job','');if(!JB_TABS.includes(jbJob))jbJob=JB_TABS[0];
 let jbList=[],jbLoaded=false,jbUnsub=null,jbSubJob='',jbShown=JB_PAGE,jbEditId=null,jbEditVal='',jbDelId=null,jbBusy=false;
 let jbAskId=null,jbAskAct='',jbAskVal='',jbAskErr=false;
 /* 암호는 SHA-256 해시로만 저장한다(암호 자체는 저장·전송하지 않음) */
