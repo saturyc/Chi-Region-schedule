@@ -488,6 +488,17 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
 .jb-ct{margin:4px 0 0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .jb-c textarea{font-size:16px;line-height:1.5;margin-top:6px}
 .jb-more{display:block;margin:8px auto 4px}
+.jb-ct a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.jb-ct a:hover{filter:brightness(1.2)}
+.jb-imgs{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.jb-im{display:block;width:100%;min-height:0;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}
+.jb-im:hover{background:#fff;filter:brightness(.97)}.jb-im:active{transform:none}
+.jb-im img{display:block;width:100%;height:auto}
+html.lbx-open{overflow:hidden}
+.lbx{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(8,10,16,.93)}
+.lbx-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:1;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;background:rgba(30,35,52,.95)}
+.lbx-s{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:60px 12px 16px}
+.lbx-s img{display:block;margin:0 auto;max-width:none;width:min(1684px,max(100%,1100px));height:auto;border-radius:8px;background:#fff}
 @media (max-width:820px){.jb-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.jb-tabs button[data-job="공통"]{grid-column:1/-1;justify-content:center}.jb-tabs button{flex-direction:row;justify-content:flex-start;min-height:42px;padding:4px 6px 4px 4px;gap:5px;font-size:13px}.jb-tabs .jm{--t:32px;--d:23px;--i:19px}.jb-board{padding:12px 10px 8px}}
 </style>
 </head>
@@ -651,7 +662,8 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
           <div class="mrow"><button type="button" id="jb-save" style="font-weight:600">작성</button><span class="lbl" id="jb-cnt">0/200</span><span id="jb-msg" class="lbl"></span></div>
         </div>
       </div>
-    </section></div>
+    </section>
+    <div id="jb-img" class="jb-imgs" hidden></div></div>
 </div>
 </div>
 
@@ -4125,7 +4137,51 @@ function jbIdErr(v){
   return '';
 }
 function jbMsg(t,kind){const m=$('jb-msg');m.textContent=t||'';m.className=kind==='err'?'err':kind==='ok'?'ok':'lbl';m.style.margin='0'}
+// 팁 본문의 http(s):// 또는 www. 주소를 새 탭으로 열리는 링크로 변환 (나머지는 모두 이스케이프)
+function jbLinkify(t){
+  const s=String(t);let out='',last=0;
+  s.replace(/(?:https?:\/\/|www\.)[^\s<>"'`]+/gi,(m,off)=>{
+    let u=m;
+    for(;;){
+      const c=u.slice(-1);
+      if(/[.,;:!?\]}>…]/.test(c)||(c===')'&&(u.match(/\(/g)||[]).length<(u.match(/\)/g)||[]).length))u=u.slice(0,-1);else break;
+    }
+    if(/^(?:https?:\/\/|www\.)$/i.test(u))return m;
+    out+=esc(s.slice(last,off))+`<a href="${esc(/^www\./i.test(u)?'https://'+u:u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(u)}</a>`;
+    last=off+u.length;
+    return m;
+  });
+  return out+esc(s.slice(last));
+}
+// 직업 탭 하단에 붙는 안내 이미지 (탭 이름 → 이미지 목록). 누르면 크게 보기
+const JB_IMGS={'공통':[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}]};
+let jbImgKey=null,lbxOpener=null;
+function jbRenderImgs(){
+  if(jbImgKey===jbJob)return;jbImgKey=jbJob;
+  const w=$('jb-img'),a=JB_IMGS[jbJob]||[];
+  w.hidden=!a.length;
+  w.innerHTML=a.map((m,i)=>`<button type="button" class="jb-im" data-i="${i}" aria-label="${esc(m.alt)} — 크게 보기"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></button>`).join('');
+}
+function lbxClose(){
+  const o=document.querySelector('.lbx');if(!o)return;
+  o.remove();document.documentElement.classList.remove('lbx-open');document.removeEventListener('keydown',lbxKey,true);
+  if(lbxOpener&&document.contains(lbxOpener))lbxOpener.focus();lbxOpener=null;
+}
+function lbxKey(e){
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();lbxClose()}
+  else if(e.key==='Tab'){e.preventDefault();const x=document.querySelector('.lbx-x');if(x)x.focus()}
+}
+function lbxOpen(m,opener){
+  lbxClose();lbxOpener=opener||null;
+  const o=document.createElement('div');o.className='lbx';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',m.alt);
+  o.innerHTML=`<button type="button" class="lbx-x" aria-label="닫기">✕</button><div class="lbx-s"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}"></div>`;
+  o.addEventListener('click',e=>{if(e.target.tagName!=='IMG')lbxClose()});
+  document.body.appendChild(o);document.documentElement.classList.add('lbx-open');
+  document.addEventListener('keydown',lbxKey,true);
+  o.querySelector('.lbx-x').focus();
+}
 function jbRenderTabs(){
+  jbRenderImgs();
   $('jb-tabs').innerHTML=JB_TABS.map(j=>`<button type="button" data-job="${j}" data-j="${j}" class="${j===jbJob?'on':''}" aria-pressed="${j===jbJob}">${jmHTML(j)}<span>${j}</span></button>`).join('');
   $('jb-head').innerHTML=`<span data-j="${jbJob}" style="display:inline-flex">${jmHTML(jbJob)}</span>${esc(jbJob)}`;
 }
@@ -4143,7 +4199,7 @@ function jbRenderList(){
       body=`<textarea class="jb-edit" maxlength="${JB_MAX}" aria-label="팁 수정">${esc(jbEditVal)}</textarea>`;
       acts=`<button type="button" data-a="e-save" data-id="${esc(c.id)}">저장</button><button type="button" data-a="e-no">취소</button>`;
     }else{
-      body=`<div class="jb-ct">${esc(c.text)}</div>`;
+      body=`<div class="jb-ct">${jbLinkify(c.text)}</div>`;
       if(jbDelId===c.id)acts=`<span class="askt">삭제할까요?</span><button type="button" data-a="d-yes" data-id="${esc(c.id)}">예</button><button type="button" data-a="d-no">아니오</button>`;
       else if(jbAskId===c.id)acts='';
       else if(can)acts=`<button type="button" data-a="edit" data-id="${esc(c.id)}">수정</button><button type="button" data-a="del" data-id="${esc(c.id)}">삭제</button>`;
@@ -4246,7 +4302,8 @@ $('jb-list').addEventListener('click',async e=>{
   }
 });
 PAGE_HOOKS.jobs=()=>{jbShown=JB_PAGE;jbEditId=null;jbDelId=null;jbAskId=null;jbAskVal='';jbAskErr=false;jbRender();jbSubscribe()};
-PAGE_LEAVE.jobs=()=>jbUnsubscribe();
+PAGE_LEAVE.jobs=()=>{jbUnsubscribe();lbxClose()};
+$('jb-img').addEventListener('click',e=>{const b=e.target.closest('.jb-im');if(!b)return;const m=(JB_IMGS[jbJob]||[])[+b.dataset.i];if(m)lbxOpen(m,b)});
 
 showPage(pageFromHash());
 
