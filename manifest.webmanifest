@@ -1,6 +1,6 @@
 {
-  "name": "레기온 일정표",
-  "short_name": "레기온 일정표",
+  "name": "레기온 매니저",
+  "short_name": "레기온 매니저",
   "description": "레기온 가능 시간 투표 일정표",
   "lang": "ko",
   "start_url": "./",

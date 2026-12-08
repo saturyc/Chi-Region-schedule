@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>레기온 일정표</title>
+<title>레기온 매니저</title>
 <meta name="description" content="레기온 가능 시간 투표 일정표">
 <meta name="theme-color" content="#101424">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="레기온 일정표">
+<meta name="apple-mobile-web-app-title" content="레기온 매니저">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>
 window.__bip=null;
@@ -421,7 +421,7 @@ span.ckb.on{border-color:var(--ok)}
 </defs></svg>
 <div class="wrap">
   <header>
-    <h1>레기온 일정표</h1>
+    <h1>레기온 매니저</h1>
     <span class="conn" id="conn"><i></i><span id="connt">연결 중</span></span>
     <button id="install">앱 설치</button>
   </header>
@@ -538,7 +538,7 @@ span.ckb.on{border-color:var(--ok)}
   var deferred=window.__bip||null;
   var standalone=false;
   try{standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
-  var NAME='레기온 일정표';
+  var NAME='레기온 매니저';
   var goto=function(u){if(window.__goto)window.__goto(u);else location.href=u};
   var pageUrl=function(){return location.href.split('#')[0]};
   var rootUrl=function(){try{return new URL('./',location.href).href}catch(e){return location.href}};
