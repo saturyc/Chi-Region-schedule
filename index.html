@@ -1111,7 +1111,7 @@ function demoAdapter(){
   const nMemo=t=>{persist();(memoSubs.get(t)||new Set()).forEach(cb=>cb(memoList(t)))};
   const nPlan=t=>{persist();(planSubs.get(t)||new Set()).forEach(cb=>cb(plans[t]))};
   const nProf=()=>{persist();profSubs.forEach(cb=>cb(profList()))};
-  const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:(cvs[t]&&cvs[t][name])||''}));
+  const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:cvs[t]&&typeof cvs[t][name]==='string'?cvs[t][name]:null}));
   const nMem=t=>{persist();(memSubs.get(t)||new Set()).forEach(cb=>cb(memList(t),{fromCache:false}))};
   const sub=(map,key,cb,init)=>{if(!map.has(key))map.set(key,new Set());map.get(key).add(cb);setTimeout(()=>cb(init()),0);return()=>map.get(key).delete(cb)};
   const JCK='regi_demo_jobs_v1',jcm={},jcSubs=new Map();
@@ -1127,7 +1127,7 @@ function demoAdapter(){
     subscribeMembers(t,cb){if(!memSubs.has(t))memSubs.set(t,new Set());memSubs.get(t).add(cb);setTimeout(()=>cb(memList(t),{fromCache:false}),0);return()=>memSubs.get(t).delete(cb)},
     async saveMember(t,name,main,off,ok,cv){(members[t]||(members[t]=new Set())).add(name);if(typeof main==='boolean'){const m=mains[t]||(mains[t]=new Set());if(main)m.add(name);else m.delete(name)}if(typeof off==='boolean'){const o=offs[t]||(offs[t]=new Set());if(off)o.add(name);else o.delete(name)}if(typeof ok==='boolean'){const k=oks[t]||(oks[t]=new Set());if(ok)k.add(name);else k.delete(name)}if(typeof cv==='string'){(cvs[t]||(cvs[t]={}))[name]=cv}nMem(t)},
     async deleteMember(t,name){if(members[t])members[t].delete(name);if(mains[t])mains[t].delete(name);if(offs[t])offs[t].delete(name);if(oks[t])oks[t].delete(name);if(cvs[t])delete cvs[t][name];nMem(t)},
-    async getMember(t,name){return members[t]&&members[t].has(name)?{main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:(cvs[t]&&cvs[t][name])||''}:false},
+    async getMember(t,name){return members[t]&&members[t].has(name)?{main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:cvs[t]&&typeof cvs[t][name]==='string'?cvs[t][name]:null}:false},
     subscribeProfiles(cb){profSubs.add(cb);setTimeout(()=>cb(profList()),0);return()=>profSubs.delete(cb)},
     subscribeSettings(cb){setSubs.add(cb);setTimeout(()=>cb(settingsJson),0);return()=>setSubs.delete(cb)},
     async saveEntry(t,name,slots){ent[t].set(name,slots);nEnt(t)},
@@ -1183,11 +1183,11 @@ async function firebaseAdapter(onErr){
       return F.onSnapshot(planDoc(t),s=>cb(s.exists()?s.data().json:null),onErr);
     },
     subscribeMembers(t,cb){
-      return F.onSnapshot(F.collection(db,'tabs',t,'members'),snap=>cb(snap.docs.map(d=>({name:d.data().name,main:d.data().main===true,off:d.data().off===true,ok:d.data().ok===true,cv:typeof d.data().cv==='string'?d.data().cv:''})),{fromCache:snap.metadata.fromCache}),onErr);
+      return F.onSnapshot(F.collection(db,'tabs',t,'members'),snap=>cb(snap.docs.map(d=>({name:d.data().name,main:d.data().main===true,off:d.data().off===true,ok:d.data().ok===true,cv:typeof d.data().cv==='string'?d.data().cv:null})),{fromCache:snap.metadata.fromCache}),onErr);
     },
     saveMember:(t,name,main,off,ok,cv)=>F.setDoc(F.doc(db,'tabs',t,'members',id(name)),Object.assign({name,updatedAt:F.serverTimestamp()},typeof main==='boolean'?{main}:{},typeof off==='boolean'?{off}:{},typeof ok==='boolean'?{ok}:{},typeof cv==='string'?{cv}:{}),{merge:true}),
     deleteMember:(t,name)=>F.deleteDoc(F.doc(db,'tabs',t,'members',id(name))),
-    async getMember(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'members',id(name)));return s.exists()?{main:s.data().main===true,off:s.data().off===true,ok:s.data().ok===true,cv:typeof s.data().cv==='string'?s.data().cv:''}:false},
+    async getMember(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'members',id(name)));return s.exists()?{main:s.data().main===true,off:s.data().off===true,ok:s.data().ok===true,cv:typeof s.data().cv==='string'?s.data().cv:null}:false},
     subscribeProfiles(cb){
       return F.onSnapshot(F.collection(db,'profiles'),snap=>cb(snap.docs.map(d=>({name:d.data().name,job:d.data().job,owner:d.data().owner}))),onErr);
     },
@@ -1288,7 +1288,7 @@ const isDay=()=>kindOf(curTab())==='day';
 const isHq=()=>kindOf(curTab())==='hq';
 const isForce=()=>kindOf(curTab())==='force';
 /* ---------- 참여 코드: 탭마다 숫자 1~4자리(선택). 코드가 있는 탭은 코드를 입력한 기기, 관리자가 허용한 캐릭터, 관리자만 투표·메모를 쓸 수 있다 ---------- */
-let okSet=new Set(),cvMap=new Map(),jcVal='',tjcVal='';
+let okSet=new Set(),cvMap=new Map(),revSet=new Set(),jcVal='',tjcVal='';
 let JV={};try{JV=JSON.parse(ls.get('regi_jv','{}'))||{}}catch(e){JV={}}
 const tabCode=t=>t&&typeof t.jc==='string'&&/^[0-9]{1,4}$/.test(t.jc)?t.jc:'';
 const saveJV=()=>ls.set('regi_jv',JSON.stringify(JV));
@@ -1729,7 +1729,8 @@ function onEntries(list){
 }
 function onMembers(list,meta){
   members=new Set(list.map(x=>x.name));membersLoaded=true;
-  mainSet=new Set(list.filter(x=>x.main).map(x=>x.name));offSet=new Set(list.filter(x=>x.off).map(x=>x.name));okSet=new Set(list.filter(x=>x.ok).map(x=>x.name));cvMap=new Map(list.filter(x=>x.cv).map(x=>[x.name,x.cv]));bump();
+  mainSet=new Set(list.filter(x=>x.main).map(x=>x.name));offSet=new Set(list.filter(x=>x.off).map(x=>x.name));okSet=new Set(list.filter(x=>x.ok).map(x=>x.name));cvMap=new Map(list.filter(x=>x.cv).map(x=>[x.name,x.cv]));revSet=new Set(list.filter(x=>x.cv===''&&!x.ok).map(x=>x.name));bump();
+  {const c=tabCode(curTab());if(c&&!admin&&JV[tabId]===c&&chars.some(n=>revSet.has(n))){delete JV[tabId];saveJV();syncCode()}}
   if(meta&&!meta.fromCache){
     const keep=chars.filter(n=>members.has(n)||Date.now()-(addedAt.get(tabId+'\u0000'+n)||0)<8000);
     if(keep.length!==chars.length){
@@ -1883,7 +1884,7 @@ function selectTab(id){
   if(unsubP){unsubP();unsubP=null}
   if(unsubMb){unsubMb();unsubMb=null}
   ents=new Map();plan=null;bump();selMove=null;pendClearPlan=false;
-  members=new Set();membersLoaded=false;mainSet=new Set();offSet=new Set();okSet=new Set();cvMap=new Map();
+  members=new Set();membersLoaded=false;mainSet=new Set();offSet=new Set();okSet=new Set();cvMap=new Map();revSet=new Set();
   chars=tabChars[id]||(tabChars[id]=[]);ci=Math.min(tabCi[id]||0,Math.max(chars.length-1,0));
   act=new Set(tabAct[id]||[]);
   if(kindOf(tabs.find(t=>t.id===id))==='hq'&&!(tabAct[id]&&tabAct[id].length))act=new Set(chars);
@@ -3345,7 +3346,7 @@ function renderAdmin(){
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
   {const jc=tabCode(t),okN=[...members].filter(allowedChar).length;
-   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 코드를 입력해 참여한 캐릭터도 허용으로 표시되며, 코드를 바꾸면 다시 코드를 입력해야 합니다. 관리자가 허용한 캐릭터는 코드를 몰라도 계속 참여하고 코드를 바꿔도 유지됩니다. 개별 허용은 아래 참여자 관리에서 합니다.</span></div></div>`}
+   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 코드를 입력해 참여한 캐릭터도 허용으로 표시됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 코드를 입력해야 하고, 직접 허용한 캐릭터는 유지됩니다. 개별 허용·해제는 아래 참여자 관리에서 합니다.</span></div></div>`}
   if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
@@ -3432,9 +3433,9 @@ $('adm').addEventListener('click',async e=>{
       done(`"${t.title}" 탭의 참여 코드를 해제했습니다. 누구나 참여할 수 있습니다.`);return;
     }
     if(act==='ok-all'||act==='ok-none'){
-      const on=act==='ok-all',names=[...members].filter(n=>okSet.has(n)!==on);
+      const on=act==='ok-all',names=[...members].filter(n=>on?!okSet.has(n):allowedChar(n));
       if(!names.length){done(on?'이미 모든 캐릭터가 허용되어 있습니다.':'허용된 캐릭터가 없습니다.');return}
-      await Promise.all(names.map(n=>ad.saveMember(t.id,n,undefined,undefined,on)));
+      await Promise.all(names.map(n=>ad.saveMember(t.id,n,undefined,undefined,on,on?undefined:'')));
       done(on?`${names.length}명을 허용했습니다. 코드 없이도 계속 참여합니다.`:`${names.length}명의 허용을 해제했습니다.`);return;
     }
     if(act==='tdel'){pendTabDel=true;status='';renderAdmin();return}
@@ -3525,12 +3526,12 @@ function renderMgr(){
   const w=$('mgr-body');
   if(w.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const list=mgrNames();
-  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 관리자가 허용한 캐릭터는 이 탭에 참여 코드가 있어도 코드 없이 계속 참여하며, 코드를 바꿔도 허용은 유지됩니다. 코드를 입력해 참여한 캐릭터는 "✓ 허용·코드"로 표시되고, 코드를 바꾸면 다시 코드를 입력해야 합니다("허용 유지"를 누르면 관리자 허용으로 바뀝니다).</p>${ownerGroupsHtml()}<div class="pl">`;
+  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 허용된 캐릭터는 이 탭에 참여 코드가 있어도 코드 없이 참여합니다. 코드를 입력해 참여한 캐릭터도 "✓ 허용"으로 표시되며, "허용 해제"를 누르면 코드 참여도 함께 해제됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 코드를 입력해야 하고, "허용"을 눌러 직접 허용한 캐릭터는 그대로 유지됩니다.</p>${ownerGroupsHtml()}<div class="pl">`;
   list.forEach(n=>{
     const j=jobOf(n);
     if(mgrEdit===n)h+=`<span class="pi"><input id="men" type="text" maxlength="20" value="${esc(n)}" style="width:120px;min-height:30px;padding:3px 8px"><select id="mjob" style="min-height:30px">${jobOpts(j||'',true)}</select><button data-mg="save" data-n="${esc(n)}">저장</button><button data-mg="no">취소</button></span>`;
     else if(mgrDel===n)h+=`<span class="pi ask">${esc(dn(n))} 삭제?<button data-mg="del-yes" data-n="${esc(n)}">예</button><button data-mg="del-no">아니오</button></span>`;
-    else h+=`<span class="pi${allowedChar(n)?' okp':''}">${esc(dn(n))}${okSet.has(n)?'<small class="okt">✓ 허용</small>':codeOk(n)?'<small class="okt" title="참여 코드를 입력해 참여함 · 코드를 바꾸면 다시 입력해야 합니다">✓ 허용·코드</small>':''}${isHq()?`<em class="mt${isMainChar(n)?'':' sub'}">${isMainChar(n)?'본':'부'}</em>${(()=>{const p=personOf(n);return p&&!p.chars.includes(n)?'<small class="lbl">비활성</small>':''})()}${isMainChar(n)?(((personOf(n)||{}).mainsAll||[]).length>1?`<button data-mg="sub" data-n="${esc(n)}" aria-label="${esc(n)} 부캐로 지정">부캐 지정</button>`:''):`<button data-mg="main" data-n="${esc(n)}" aria-label="${esc(n)} 본캐로 지정">본캐 지정</button>`}`:''}<button data-mg="edit" data-n="${esc(n)}" aria-label="${esc(n)} 수정">수정</button><button data-mg="del" data-n="${esc(n)}" aria-label="${esc(n)} 삭제">삭제</button><button class="okb" data-mg="${okSet.has(n)?'ok-off':'ok'}" data-n="${esc(n)}" aria-label="${esc(n)} ${okSet.has(n)?'허용 해제':codeOk(n)?'허용 유지':'허용'}">${okSet.has(n)?'허용 해제':codeOk(n)?'허용 유지':'허용'}</button></span>`;
+    else h+=`<span class="pi${allowedChar(n)?' okp':''}">${esc(dn(n))}${allowedChar(n)?'<small class="okt">✓ 허용</small>':''}${isHq()?`<em class="mt${isMainChar(n)?'':' sub'}">${isMainChar(n)?'본':'부'}</em>${(()=>{const p=personOf(n);return p&&!p.chars.includes(n)?'<small class="lbl">비활성</small>':''})()}${isMainChar(n)?(((personOf(n)||{}).mainsAll||[]).length>1?`<button data-mg="sub" data-n="${esc(n)}" aria-label="${esc(n)} 부캐로 지정">부캐 지정</button>`:''):`<button data-mg="main" data-n="${esc(n)}" aria-label="${esc(n)} 본캐로 지정">본캐 지정</button>`}`:''}<button data-mg="edit" data-n="${esc(n)}" aria-label="${esc(n)} 수정">수정</button><button data-mg="del" data-n="${esc(n)}" aria-label="${esc(n)} 삭제">삭제</button><button class="okb" data-mg="${allowedChar(n)?'ok-off':'ok'}" data-n="${esc(n)}" aria-label="${esc(n)} ${allowedChar(n)?'허용 해제':'허용'}">${allowedChar(n)?'허용 해제':'허용'}</button></span>`;
   });
   h+='</div><p class="err" id="mgr-err" style="margin:8px 0 0"></p><p class="ok" id="mgr-ok">'+esc(mgrMsg)+'</p>';
   w.innerHTML=h;
@@ -3554,7 +3555,7 @@ $('mgr-body').addEventListener('click',async e=>{
     if(a==='main'||a==='sub'){const msg=await setMainFlag(tabId,n,a==='main');if(msg){err(msg);return}mgrMsg=a==='main'?`"${n}" 캐릭터를 본캐로 지정했습니다.`:`"${n}" 캐릭터를 부캐로 바꿨습니다.`;renderMgr();renderChars();rerender();return}
     if(a==='ok'||a==='ok-off'){
       const on=a==='ok';
-      await ad.saveMember(tabId,n,undefined,undefined,on);
+      await ad.saveMember(tabId,n,undefined,undefined,on,on?undefined:'');
       mgrMsg=on?`"${n}" 캐릭터를 허용했습니다. 참여 코드 없이도 이 탭에 계속 참여합니다.`:`"${n}" 캐릭터의 허용을 해제했습니다.${tabCode(curTab())?' 이제 참여 코드를 입력해야 투표할 수 있습니다.':''}`;
       renderMgr();return;
     }
