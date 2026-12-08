@@ -1649,6 +1649,10 @@ function selectTab(id){
   if(kindOf(tabs.find(t=>t.id===id))==='hq'&&!(tabAct[id]&&tabAct[id].length))act=new Set(chars);
   normAct();
   pendReset=null;pendTabDel=false;status='';pendMy=false;pendCharDel=false;jobEdit=false;
+  /* 탭 전용 임시 상태(안내 문구·삭제/지우기 확인창·입력창)는 다른 탭으로 가져가지 않는다 */
+  mgrEdit=null;mgrDel=null;mgrMsg='';mgrSplit=null;mgrMergeAsk='';
+  pendHqClear=null;selHq=null;hqMsg={t:'',k:''};clearTimeout(hqTimer);
+  $('cerr').textContent='';hideAsk('cask');
   syncKind();
   renderTabs();renderChars();renderMyReset();renderJobFix();buildGrid();
   unsubMb=ad.subscribeMembers(id,onMembers);
@@ -1658,6 +1662,7 @@ function selectTab(id){
   unsubM=ad.subscribeMemos(id,list=>{if(tabId===id)onMemos(list,id)});
   unsubP=ad.subscribePlan(id,onPlan);
   if(admin&&!$('adm').hidden)renderAdmin();
+  renderMgr();
 }
 function onTabs(list,meta){
   list=list.slice().sort((a,b)=>(a.order||0)-(b.order||0));
