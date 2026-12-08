@@ -73,6 +73,7 @@ header h1{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"
 #ob-sel{margin:0 0 10px;font-size:14px;color:var(--text2)}
 #ob-sel b{color:#d3c8ff;font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.ccw{flex:0 0 100%}.ccw:has(>input[hidden]){display:none}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;min-height:34px;padding:6px 14px}
 .seg button.on{background:var(--accent-bg);color:var(--accent-text);font-weight:600}
@@ -531,9 +532,9 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
     <p id="ob-sel"></p>
     <div class="row" style="margin:0">
       <input id="ob-name" type="text" maxlength="20" placeholder="참여 캐릭터 아이디" style="width:200px" autocomplete="off">
-      <input id="ob-code" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(숫자)" aria-label="참여 코드" style="width:128px" autocomplete="off" hidden>
       <select id="ob-job" aria-label="직업"></select>
       <button id="ob-go" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600">시작</button>
+      <div class="ccw"><input id="ob-code" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(숫자)" aria-label="참여 코드" style="width:128px" autocomplete="off" hidden></div>
     </div>
     <div class="qa" id="ob-qa" hidden style="margin:10px 0 0"></div>
     <p class="lbl" id="ob-hint" style="margin:8px 0 0"></p>
@@ -549,11 +550,11 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
     <div class="qa" id="qa" hidden></div>
     <div class="row" id="addrow" hidden>
       <input id="cn" type="text" maxlength="20" placeholder="참여 캐릭터 아이디" style="width:190px" autocomplete="off">
-      <input id="cc" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(숫자)" aria-label="참여 코드" style="width:128px" autocomplete="off" hidden>
       <select id="cj" aria-label="직업"></select>
       <select id="cm" aria-label="본캐 또는 부캐" hidden><option value="main">본캐</option><option value="sub">부캐</option></select>
       <button id="cadd">추가</button>
       <button id="ccancel">취소</button>
+      <div class="ccw"><input id="cc" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(숫자)" aria-label="참여 코드" style="width:128px" autocomplete="off" hidden></div>
     </div>
     <p class="lbl" id="cjh" style="margin:0 0 6px" hidden></p>
     <p class="err" id="cerr"></p>
@@ -1058,13 +1059,13 @@ function demoAdapter(){
   ['민수1','지연1'].forEach(nm=>{const b=new Uint8Array(N);[0,2].forEach(d=>{for(let i=38;i<46;i++)b[d*48+i]=1});ent.t1.set(nm,toStr(b))});
   const memo={t1:new Map([['민수',{text:'수요일 저녁 9시 이후가 좋아요',t:Date.now()-3600e3}],['도현',{text:'금요일은 늦게 끝나요',t:Date.now()-7200e3}]]),t2:new Map(),t3:new Map()};
   const plans={t1:null,t2:null,t3:null};
-  const mains={},offs={},oks={};
+  const mains={},offs={},oks={},cvs={};
   const members={t1:new Set([...pool.slice(0,24),'민수1','지연1','푸른','달빛']),t2:new Set([...pool.slice(0,14),'푸른']),t3:new Set([...pool.slice(0,9)])};
   prof.set('푸른',{job:'궁성',owner:'o_푸른'});prof.set('달빛',{job:'권성',owner:'o_달빛'});
   let settingsJson=null;
   const tabSubs=new Set(),entSubs=new Map(),memoSubs=new Map(),planSubs=new Map(),profSubs=new Set(),setSubs=new Set(),memSubs=new Map();
   const DKEY='regi_demo_v3';
-  const snap=()=>({prof:[...prof],tabs:tabsData,ent:Object.fromEntries(Object.entries(ent).map(([t,m])=>[t,[...m]])),memo:Object.fromEntries(Object.entries(memo).map(([t,m])=>[t,[...m]])),plans,members:Object.fromEntries(Object.entries(members).map(([t,x])=>[t,[...x]])),mains:Object.fromEntries(Object.entries(mains).map(([t,x])=>[t,[...x]])),offs:Object.fromEntries(Object.entries(offs).map(([t,x])=>[t,[...x]])),oks:Object.fromEntries(Object.entries(oks).map(([t,x])=>[t,[...x]])),settingsJson});
+  const snap=()=>({prof:[...prof],tabs:tabsData,ent:Object.fromEntries(Object.entries(ent).map(([t,m])=>[t,[...m]])),memo:Object.fromEntries(Object.entries(memo).map(([t,m])=>[t,[...m]])),plans,members:Object.fromEntries(Object.entries(members).map(([t,x])=>[t,[...x]])),mains:Object.fromEntries(Object.entries(mains).map(([t,x])=>[t,[...x]])),offs:Object.fromEntries(Object.entries(offs).map(([t,x])=>[t,[...x]])),oks:Object.fromEntries(Object.entries(oks).map(([t,x])=>[t,[...x]])),cvs,settingsJson});
   const persist=()=>{try{localStorage.setItem(DKEY,JSON.stringify(snap()))}catch(e){}};
   try{
     const o=JSON.parse(localStorage.getItem(DKEY)||'null');
@@ -1078,6 +1079,7 @@ function demoAdapter(){
       Object.keys(mains).forEach(k=>delete mains[k]);Object.entries(o.mains||{}).forEach(([k,v])=>mains[k]=new Set(v));
       Object.keys(offs).forEach(k=>delete offs[k]);Object.entries(o.offs||{}).forEach(([k,v])=>offs[k]=new Set(v));
       Object.keys(oks).forEach(k=>delete oks[k]);Object.entries(o.oks||{}).forEach(([k,v])=>oks[k]=new Set(v));
+      Object.keys(cvs).forEach(k=>delete cvs[k]);Object.entries(o.cvs||{}).forEach(([k,v])=>cvs[k]=v);
       settingsJson=o.settingsJson||null;
     }
   }catch(e){}
@@ -1090,7 +1092,7 @@ function demoAdapter(){
   const nMemo=t=>{persist();(memoSubs.get(t)||new Set()).forEach(cb=>cb(memoList(t)))};
   const nPlan=t=>{persist();(planSubs.get(t)||new Set()).forEach(cb=>cb(plans[t]))};
   const nProf=()=>{persist();profSubs.forEach(cb=>cb(profList()))};
-  const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name))}));
+  const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:(cvs[t]&&cvs[t][name])||''}));
   const nMem=t=>{persist();(memSubs.get(t)||new Set()).forEach(cb=>cb(memList(t),{fromCache:false}))};
   const sub=(map,key,cb,init)=>{if(!map.has(key))map.set(key,new Set());map.get(key).add(cb);setTimeout(()=>cb(init()),0);return()=>map.get(key).delete(cb)};
   const JCK='regi_demo_jobs_v1',jcm={},jcSubs=new Map();
@@ -1104,9 +1106,9 @@ function demoAdapter(){
     subscribeMemos:(t,cb)=>sub(memoSubs,t,cb,()=>memoList(t)),
     subscribePlan:(t,cb)=>sub(planSubs,t,cb,()=>plans[t]),
     subscribeMembers(t,cb){if(!memSubs.has(t))memSubs.set(t,new Set());memSubs.get(t).add(cb);setTimeout(()=>cb(memList(t),{fromCache:false}),0);return()=>memSubs.get(t).delete(cb)},
-    async saveMember(t,name,main,off,ok){(members[t]||(members[t]=new Set())).add(name);if(typeof main==='boolean'){const m=mains[t]||(mains[t]=new Set());if(main)m.add(name);else m.delete(name)}if(typeof off==='boolean'){const o=offs[t]||(offs[t]=new Set());if(off)o.add(name);else o.delete(name)}if(typeof ok==='boolean'){const k=oks[t]||(oks[t]=new Set());if(ok)k.add(name);else k.delete(name)}nMem(t)},
-    async deleteMember(t,name){if(members[t])members[t].delete(name);if(mains[t])mains[t].delete(name);if(offs[t])offs[t].delete(name);if(oks[t])oks[t].delete(name);nMem(t)},
-    async getMember(t,name){return members[t]&&members[t].has(name)?{main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name))}:false},
+    async saveMember(t,name,main,off,ok,cv){(members[t]||(members[t]=new Set())).add(name);if(typeof main==='boolean'){const m=mains[t]||(mains[t]=new Set());if(main)m.add(name);else m.delete(name)}if(typeof off==='boolean'){const o=offs[t]||(offs[t]=new Set());if(off)o.add(name);else o.delete(name)}if(typeof ok==='boolean'){const k=oks[t]||(oks[t]=new Set());if(ok)k.add(name);else k.delete(name)}if(typeof cv==='string'){(cvs[t]||(cvs[t]={}))[name]=cv}nMem(t)},
+    async deleteMember(t,name){if(members[t])members[t].delete(name);if(mains[t])mains[t].delete(name);if(offs[t])offs[t].delete(name);if(oks[t])oks[t].delete(name);if(cvs[t])delete cvs[t][name];nMem(t)},
+    async getMember(t,name){return members[t]&&members[t].has(name)?{main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:(cvs[t]&&cvs[t][name])||''}:false},
     subscribeProfiles(cb){profSubs.add(cb);setTimeout(()=>cb(profList()),0);return()=>profSubs.delete(cb)},
     subscribeSettings(cb){setSubs.add(cb);setTimeout(()=>cb(settingsJson),0);return()=>setSubs.delete(cb)},
     async saveEntry(t,name,slots){ent[t].set(name,slots);nEnt(t)},
@@ -1124,8 +1126,8 @@ function demoAdapter(){
     async saveSettings(json){settingsJson=json;persist();setSubs.forEach(cb=>cb(settingsJson))},
     async savePlan(t,json){plans[t]=json;nPlan(t)},
     async getPlan(t){return plans[t]||null},
-    async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set()}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
-    async deleteTab(t){const i=tabsData.findIndex(x=>x.id===t);if(i>=0)tabsData.splice(i,1);delete ent[t];delete memo[t];delete plans[t];delete members[t];delete mains[t];delete offs[t];delete oks[t];nTabs()},
+    async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set();cvs[t]={}}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
+    async deleteTab(t){const i=tabsData.findIndex(x=>x.id===t);if(i>=0)tabsData.splice(i,1);delete ent[t];delete memo[t];delete plans[t];delete members[t];delete mains[t];delete offs[t];delete oks[t];delete cvs[t];nTabs()},
     async addTab(title,order,hue,kind,jc){const id='t'+Date.now();tabsData.push(Object.assign({id,title,order,hue},kind==='vote'||kind==='hq'||kind==='day'?{kind}:{},jc?{jc:String(jc)}:{}));ent[id]=new Map();memo[id]=new Map();plans[id]=null;members[id]=new Set();nTabs();return id},
     async renameTab(id,title){tabsData.find(t=>t.id===id).title=title;nTabs()},
     async setTabHp(id,hp){tabsData.find(t=>t.id===id).hp=hp;nTabs()},
@@ -1162,11 +1164,11 @@ async function firebaseAdapter(onErr){
       return F.onSnapshot(planDoc(t),s=>cb(s.exists()?s.data().json:null),onErr);
     },
     subscribeMembers(t,cb){
-      return F.onSnapshot(F.collection(db,'tabs',t,'members'),snap=>cb(snap.docs.map(d=>({name:d.data().name,main:d.data().main===true,off:d.data().off===true,ok:d.data().ok===true})),{fromCache:snap.metadata.fromCache}),onErr);
+      return F.onSnapshot(F.collection(db,'tabs',t,'members'),snap=>cb(snap.docs.map(d=>({name:d.data().name,main:d.data().main===true,off:d.data().off===true,ok:d.data().ok===true,cv:typeof d.data().cv==='string'?d.data().cv:''})),{fromCache:snap.metadata.fromCache}),onErr);
     },
-    saveMember:(t,name,main,off,ok)=>F.setDoc(F.doc(db,'tabs',t,'members',id(name)),Object.assign({name,updatedAt:F.serverTimestamp()},typeof main==='boolean'?{main}:{},typeof off==='boolean'?{off}:{},typeof ok==='boolean'?{ok}:{}),{merge:true}),
+    saveMember:(t,name,main,off,ok,cv)=>F.setDoc(F.doc(db,'tabs',t,'members',id(name)),Object.assign({name,updatedAt:F.serverTimestamp()},typeof main==='boolean'?{main}:{},typeof off==='boolean'?{off}:{},typeof ok==='boolean'?{ok}:{},typeof cv==='string'?{cv}:{}),{merge:true}),
     deleteMember:(t,name)=>F.deleteDoc(F.doc(db,'tabs',t,'members',id(name))),
-    async getMember(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'members',id(name)));return s.exists()?{main:s.data().main===true,off:s.data().off===true,ok:s.data().ok===true}:false},
+    async getMember(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'members',id(name)));return s.exists()?{main:s.data().main===true,off:s.data().off===true,ok:s.data().ok===true,cv:typeof s.data().cv==='string'?s.data().cv:''}:false},
     subscribeProfiles(cb){
       return F.onSnapshot(F.collection(db,'profiles'),snap=>cb(snap.docs.map(d=>({name:d.data().name,job:d.data().job,owner:d.data().owner}))),onErr);
     },
@@ -1267,16 +1269,19 @@ const isDay=()=>kindOf(curTab())==='day';
 const isHq=()=>kindOf(curTab())==='hq';
 const isForce=()=>kindOf(curTab())==='force';
 /* ---------- 참여 코드: 탭마다 숫자 1~4자리(선택). 코드가 있는 탭은 코드를 입력한 기기, 관리자가 허용한 캐릭터, 관리자만 투표·메모를 쓸 수 있다 ---------- */
-let okSet=new Set(),jcVal='',tjcVal='';
+let okSet=new Set(),cvMap=new Map(),jcVal='',tjcVal='';
 let JV={};try{JV=JSON.parse(ls.get('regi_jv','{}'))||{}}catch(e){JV={}}
 const tabCode=t=>t&&typeof t.jc==='string'&&/^[0-9]{1,4}$/.test(t.jc)?t.jc:'';
 const saveJV=()=>ls.set('regi_jv',JSON.stringify(JV));
+/* 허용 = 관리자가 허용(ok, 코드를 바꿔도 유지) 또는 지금 코드로 참여(cv, 코드를 바꾸면 다시 입력) */
+const codeOk=n=>{const c=tabCode(curTab());return !!c&&cvMap.get(n)===c};
+const allowedChar=n=>okSet.has(n)||codeOk(n);
 const needCode=tid=>{const c=tabCode(tabs.find(x=>x.id===tid));return !!c&&!admin&&JV[tid]!==c};
 function gate(){
   const t=curTab(),c=tabCode(t);
   if(!c||admin||JV[t.id]===c)return true;
   const a=actives();
-  return a.length>0&&a.every(n=>okSet.has(n));
+  return a.length>0&&a.every(allowedChar);
 }
 function guard(){
   if(gate())return true;
@@ -1301,6 +1306,7 @@ function joinGo(){
   if(!v){if(er)er.textContent='코드를 입력하세요.';return}
   if(v!==c){if(er)er.textContent='참여 코드가 맞지 않습니다.';return}
   JV[t.id]=c;saveJV();$('cerr').textContent='';
+  chars.forEach(n=>{try{Promise.resolve(ad.saveMember(t.id,n,undefined,undefined,undefined,c)).catch(()=>{})}catch(e){}});
   renderJoin();syncCode();rerender();
 }
 const saveChars=()=>{if(tabId){tabChars[tabId]=chars;tabCi[tabId]=ci;tabAct[tabId]=[...act]}ls.set('regi_tc',JSON.stringify(tabChars));ls.set('regi_tact',JSON.stringify(tabAct));ls.set('regi_tci',JSON.stringify(tabCi));ls.set('regi_known',JSON.stringify([...known]))};
@@ -1704,7 +1710,7 @@ function onEntries(list){
 }
 function onMembers(list,meta){
   members=new Set(list.map(x=>x.name));membersLoaded=true;
-  mainSet=new Set(list.filter(x=>x.main).map(x=>x.name));offSet=new Set(list.filter(x=>x.off).map(x=>x.name));okSet=new Set(list.filter(x=>x.ok).map(x=>x.name));bump();
+  mainSet=new Set(list.filter(x=>x.main).map(x=>x.name));offSet=new Set(list.filter(x=>x.off).map(x=>x.name));okSet=new Set(list.filter(x=>x.ok).map(x=>x.name));cvMap=new Map(list.filter(x=>x.cv).map(x=>[x.name,x.cv]));bump();
   if(meta&&!meta.fromCache){
     const keep=chars.filter(n=>members.has(n)||Date.now()-(addedAt.get(tabId+'\u0000'+n)||0)<8000);
     if(keep.length!==chars.length){
@@ -1858,7 +1864,7 @@ function selectTab(id){
   if(unsubP){unsubP();unsubP=null}
   if(unsubMb){unsubMb();unsubMb=null}
   ents=new Map();plan=null;bump();selMove=null;pendClearPlan=false;
-  members=new Set();membersLoaded=false;mainSet=new Set();offSet=new Set();okSet=new Set();
+  members=new Set();membersLoaded=false;mainSet=new Set();offSet=new Set();okSet=new Set();cvMap=new Map();
   chars=tabChars[id]||(tabChars[id]=[]);ci=Math.min(tabCi[id]||0,Math.max(chars.length-1,0));
   act=new Set(tabAct[id]||[]);
   if(kindOf(tabs.find(t=>t.id===id))==='hq'&&!(tabAct[id]&&tabAct[id].length))act=new Set(chars);
@@ -1900,7 +1906,8 @@ function onTabs(list,meta){
     selectTab(sel);
   }else{
     bump();renderTabs();syncKind();renderChars();rerender();
-    if(admin&&!$('adm').hidden)renderAdmin();
+    if(admin&&!$('adm').hidden){renderAdmin();renderMgr()}
+    renderJoin();
   }
 }
 
@@ -2106,7 +2113,7 @@ async function registerCharInner(name,job,tid,asMain,ok,code){
   const jc=tabCode(tabs.find(x=>x.id===tid));
   let mem=false;
   try{await adReady;mem=await ad.getMember(tid,name)}catch(e){}
-  if(jc&&!admin&&JV[tid]!==jc&&!(mem&&mem.ok)){
+  if(jc&&!admin&&JV[tid]!==jc&&!(mem&&(mem.ok||mem.cv===jc))){
     const cv=String(code||'').trim();
     if(!cv)return '이 탭은 참여 코드가 필요합니다. 참여 코드(숫자)를 입력하세요.';
     if(cv!==jc)return '참여 코드가 맞지 않습니다.';
@@ -2129,7 +2136,8 @@ async function registerCharInner(name,job,tid,asMain,ok,code){
   const mf=hq?(asMain===undefined?!(tid===tabId&&list.some(isMainChar)):!!asMain):undefined;
   /* 활성 한도(모드별 3·4개)가 이미 찼으면 비활성으로 등록한다 */
   const off=hq?(tid===tabId?act.size>=hqn:list.length>=hqn):undefined;
-  try{await adReady;await ad.saveMember(tid,name,mf,off,mem&&mem.ok?true:undefined)}
+  const cvNew=jc&&!admin&&JV[tid]===jc?jc:undefined;
+  try{await adReady;try{await ad.saveMember(tid,name,mf,off,mem&&mem.ok?true:undefined,cvNew)}catch(e){if(cvNew===undefined)throw e;await ad.saveMember(tid,name,mf,off,mem&&mem.ok?true:undefined)}}
   catch(e){return '등록하지 못했습니다. 연결을 확인하고 다시 시도하세요.'}
   if(hq&&tid===tabId){
     if(mf)mainSet.add(name);
@@ -2492,17 +2500,16 @@ const hqCellHTML=(d,k,c,ed)=>{
   const sub=d.unknown?'<small class="cb">직업 확인</small>':`<small class="cs">${ok?d.job:'직업 미등록'}${d.off?`<span class="cb">${d.nov?'미투표':'일정 불가'}</span>`:''}</small>`;
   return `<div class="cell hq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}${sel?' sel':''}"${dj}${pos}${ed?` data-n="${esc(d.id)}"`:''} title="${esc(d.title||'')}" style="cursor:${ed?'grab':'default'}">${jmHTML(ok?d.job:'')}<span class="ci"><span class="cn">${esc(d.name||d.label)}</span>${sub}</span>${d.main?'<em class="mt">본</em>':''}</div>`;
 };
+/* 서폿 표기: 치유·호법을 줄이지 않고 전체 이름으로(둘 다 있으면 둘 다), 같은 직업이 여럿이면 ×N */
+const supTxt=a=>{const c={};a.forEach(d=>{c[d.job]=(c[d.job]||0)+1});return ['치유성','호법성'].filter(j=>c[j]).map(j=>j.replace(/성$/,'')+(c[j]>1?'×'+c[j]:'')).join(', ')};
 function hqChecks(ds,m4){
   const P1=ds.slice(0,5).filter(Boolean),P2=ds.slice(5,10).filter(Boolean);
   const t=P1.filter(d=>TANK_JOBS.includes(d.job)).length;
   const s1=P1.filter(d=>hqSup(d.job)),s2=P2.filter(d=>hqSup(d.job));
   const out=[];
   if(!m4)out.push(t?`<div class="chk ok">✓ 1파티 탱커 ${t}명</div>`:'<div class="chk ok">ⓘ 1파티 탱커 없음 (딜러로 구성)</div>');
-  out.push(s1.length?`<div class="chk ok">✓ 1파티 서폿 ${s1.map(d=>jshort(d.job)).join('·')}</div>`:'<div class="chk bad">⚠ 1파티 서폿 없음</div>');
-  out.push(P2.length?(s2.length?`<div class="chk ok">✓ 2파티 서폿 ${s2.map(d=>jshort(d.job)).join('·')}</div>`:'<div class="chk bad">⚠ 2파티 서폿 없음</div>'):'');
-  const dup=[];
-  [P1,P2].forEach((pt,k)=>{const c={};pt.forEach(d=>{if(d.job)c[d.job]=(c[d.job]||0)+1});Object.keys(c).forEach(j=>{if(c[j]>1)dup.push(`${k+1}파티 ${j} ${c[j]}명`)})});
-  if(dup.length)out.push(`<div class="chk bad">⚠ 같은 직업 중복: ${dup.join(', ')}</div>`);
+  out.push(s1.length?`<div class="chk ok">✓ 1파티 서폿 ${supTxt(s1)}</div>`:'<div class="chk bad">⚠ 1파티 서폿 없음</div>');
+  out.push(P2.length?(s2.length?`<div class="chk ok">✓ 2파티 서폿 ${supTxt(s2)}</div>`:'<div class="chk bad">⚠ 2파티 서폿 없음</div>'):'');
   const seen=new Map();ds.filter(Boolean).forEach(d=>{if(d.pk){if(!seen.has(d.pk))seen.set(d.pk,[]);seen.get(d.pk).push(d)}});
   const same=[...seen.values()].filter(a=>a.length>1);
   if(same.length)out.push(`<div class="chk bad">⚠ 같은 사람의 캐릭터가 한 포스에 있음: ${same.map(a=>esc(a.map(d=>d.label).join(', '))).join(' / ')}</div>`);
@@ -3318,8 +3325,8 @@ function renderAdmin(){
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
-  {const jc=tabCode(t),okN=[...members].filter(n=>okSet.has(n)).length;
-   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 허용한 캐릭터는 코드를 몰라도 계속 참여하고, 코드를 바꿔도 허용은 유지됩니다. 개별 허용은 아래 참여자 관리에서 합니다.</span></div></div>`}
+  {const jc=tabCode(t),okN=[...members].filter(allowedChar).length;
+   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 코드를 입력해 참여한 캐릭터도 허용으로 표시되며, 코드를 바꾸면 다시 코드를 입력해야 합니다. 관리자가 허용한 캐릭터는 코드를 몰라도 계속 참여하고 코드를 바꿔도 유지됩니다. 개별 허용은 아래 참여자 관리에서 합니다.</span></div></div>`}
   if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
@@ -3499,12 +3506,12 @@ function renderMgr(){
   const w=$('mgr-body');
   if(w.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const list=mgrNames();
-  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 허용한 캐릭터는 이 탭에 참여 코드가 있어도 코드 없이 계속 참여하며, 코드를 바꿔도 허용은 유지됩니다.</p>${ownerGroupsHtml()}<div class="pl">`;
+  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 관리자가 허용한 캐릭터는 이 탭에 참여 코드가 있어도 코드 없이 계속 참여하며, 코드를 바꿔도 허용은 유지됩니다. 코드를 입력해 참여한 캐릭터는 "✓ 허용·코드"로 표시되고, 코드를 바꾸면 다시 코드를 입력해야 합니다("허용 유지"를 누르면 관리자 허용으로 바뀝니다).</p>${ownerGroupsHtml()}<div class="pl">`;
   list.forEach(n=>{
     const j=jobOf(n);
     if(mgrEdit===n)h+=`<span class="pi"><input id="men" type="text" maxlength="20" value="${esc(n)}" style="width:120px;min-height:30px;padding:3px 8px"><select id="mjob" style="min-height:30px">${jobOpts(j||'',true)}</select><button data-mg="save" data-n="${esc(n)}">저장</button><button data-mg="no">취소</button></span>`;
     else if(mgrDel===n)h+=`<span class="pi ask">${esc(dn(n))} 삭제?<button data-mg="del-yes" data-n="${esc(n)}">예</button><button data-mg="del-no">아니오</button></span>`;
-    else h+=`<span class="pi${okSet.has(n)?' okp':''}">${esc(dn(n))}${okSet.has(n)?'<small class="okt">✓ 허용</small>':''}${isHq()?`<em class="mt${isMainChar(n)?'':' sub'}">${isMainChar(n)?'본':'부'}</em>${(()=>{const p=personOf(n);return p&&!p.chars.includes(n)?'<small class="lbl">비활성</small>':''})()}${isMainChar(n)?(((personOf(n)||{}).mainsAll||[]).length>1?`<button data-mg="sub" data-n="${esc(n)}" aria-label="${esc(n)} 부캐로 지정">부캐 지정</button>`:''):`<button data-mg="main" data-n="${esc(n)}" aria-label="${esc(n)} 본캐로 지정">본캐 지정</button>`}`:''}<button data-mg="edit" data-n="${esc(n)}" aria-label="${esc(n)} 수정">수정</button><button data-mg="del" data-n="${esc(n)}" aria-label="${esc(n)} 삭제">삭제</button><button class="okb" data-mg="${okSet.has(n)?'ok-off':'ok'}" data-n="${esc(n)}" aria-label="${esc(n)} ${okSet.has(n)?'허용 해제':'허용'}">${okSet.has(n)?'허용 해제':'허용'}</button></span>`;
+    else h+=`<span class="pi${allowedChar(n)?' okp':''}">${esc(dn(n))}${okSet.has(n)?'<small class="okt">✓ 허용</small>':codeOk(n)?'<small class="okt" title="참여 코드를 입력해 참여함 · 코드를 바꾸면 다시 입력해야 합니다">✓ 허용·코드</small>':''}${isHq()?`<em class="mt${isMainChar(n)?'':' sub'}">${isMainChar(n)?'본':'부'}</em>${(()=>{const p=personOf(n);return p&&!p.chars.includes(n)?'<small class="lbl">비활성</small>':''})()}${isMainChar(n)?(((personOf(n)||{}).mainsAll||[]).length>1?`<button data-mg="sub" data-n="${esc(n)}" aria-label="${esc(n)} 부캐로 지정">부캐 지정</button>`:''):`<button data-mg="main" data-n="${esc(n)}" aria-label="${esc(n)} 본캐로 지정">본캐 지정</button>`}`:''}<button data-mg="edit" data-n="${esc(n)}" aria-label="${esc(n)} 수정">수정</button><button data-mg="del" data-n="${esc(n)}" aria-label="${esc(n)} 삭제">삭제</button><button class="okb" data-mg="${okSet.has(n)?'ok-off':'ok'}" data-n="${esc(n)}" aria-label="${esc(n)} ${okSet.has(n)?'허용 해제':codeOk(n)?'허용 유지':'허용'}">${okSet.has(n)?'허용 해제':codeOk(n)?'허용 유지':'허용'}</button></span>`;
   });
   h+='</div><p class="err" id="mgr-err" style="margin:8px 0 0"></p><p class="ok" id="mgr-ok">'+esc(mgrMsg)+'</p>';
   w.innerHTML=h;
@@ -4188,7 +4195,7 @@ $('jb-id').value=ls.get('regi_jid','');
 $('jb-save').addEventListener('click',jbSave);
 $('jb-in').addEventListener('input',()=>{jbCnt();jbMsg('')});
 $('jb-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();jbSave()}});
-$('jb-id').addEventListener('input',()=>jbMsg(''));
+$('jb-id').addEventListener('input',()=>{jbMsg('');ls.set('regi_jid',$('jb-id').value.trim())});
 $('jb-pw').addEventListener('input',()=>jbMsg(''));
 $('jb-pw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();jbSave()}});
 $('jb-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-job]');if(b)jbPick(b.dataset.job)});
@@ -4261,7 +4268,7 @@ showPage(pageFromHash());
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 })();
-if(DEMO)window.__regi={layoutForce,layoutCells,planText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqSplit,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
+if(DEMO)window.__regi={layoutForce,layoutCells,planText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqSplit,hqChecks,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
 </script>
 </body>
 </html>
