@@ -1541,7 +1541,7 @@ function renderMyReset(){
   if(!chars.length){w.innerHTML='';return}
   w.innerHTML=pendMy
     ?`<span class="askt">${actives().map(n=>'"'+esc(n)+'"').join(', ')}의 이 탭 체크를 지울까요?</span><button class="danger" data-act="my-yes">지우기</button><button data-act="my-no">취소</button>`
-    :'<button data-act="my-ask" title="선택한 캐릭터의 체크만 이 탭에서 지웁니다">현재 탭 초기화</button>';
+    :'<button data-act="my-ask" title="선택한 캐릭터의 체크만 이 탭에서 지웁니다">내 체크 초기화</button>';
 }
 function renderJobFix(){
   const w=$('jobfix');
