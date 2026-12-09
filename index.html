@@ -29,7 +29,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   color-scheme:dark;
   --bg:#13151d;--surface:#1b1e29;--surface2:#262a38;--text:#eceef4;--text2:#a9adbb;--text3:#767b8c;
   --border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
-  --accent:#5b93f5;--accent-bg:#233559;--accent-text:#bcd3ff;--on-accent:#0d1220;
+  --accent:#5b93f5;--accent-bg:#233559;--accent-text:#d6e5ff;--accent-btn:#f6f9ff;--on-accent:#0d1220;
   --ok:#2fbf92;--ok-bg:#16392f;--ok-text:#8be3c3;--on-ok:#06231a;
   --danger:#ef6a6a;--danger-bg:#472222;--danger-text:#ffb4b4;
   --warn-bg:#3d3114;--warn-text:#f2cf7a;
@@ -52,7 +52,7 @@ select{background:var(--surface);border:1px solid var(--border-strong);border-ra
 header{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 header h1{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;font-weight:700;margin:0;flex:1}
 .brand-t{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;font-weight:700;line-height:1.2;margin-left:10px;white-space:nowrap;color:var(--text)}
-.conn{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:5px}
+.conn{font-size:12px;color:var(--text2);display:none;align-items:center;gap:5px}.conn.show{display:flex}
 .conn i{width:8px;height:8px;border-radius:50%;background:var(--text3);display:inline-block}
 .conn.on i{background:var(--ok)}
 .conn.err i{background:var(--danger)}
@@ -77,7 +77,7 @@ header h1{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"
 .ccw{flex:0 0 100%}.ccw:has(>input[hidden]){display:none}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;min-height:34px;padding:6px 14px}
-.seg button.on{background:var(--accent-bg);color:var(--accent-text);font-weight:600}
+.seg button.on{background:var(--accent-bg);color:var(--accent-btn);font-weight:600}
 .cc{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #378ADD;border-radius:var(--radius);padding:5px 12px;cursor:pointer;background:color-mix(in srgb,#378ADD 16%,transparent)}
 .cc.on{background:#5B3FC4;border-color:#5B3FC4;color:#fff;font-weight:600}
 .cc.on::before{content:"\2713";font-size:12px}
@@ -153,6 +153,10 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 .admfold button{min-height:30px;padding:2px 18px;font-size:12px;line-height:1.2;color:var(--text2)}
 .adm{padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin:0 0 12px}
 .sec{margin:0 0 14px}
+.tadd{margin:8px 0 0;padding:10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.tadd button.small{font-size:12px;min-height:28px;padding:2px 14px}
+.row.tgap{margin:16px 0 0}
+.row.tkrow:not(.ask){flex-wrap:nowrap}.row.tkrow:not(.ask) .lbl{white-space:nowrap;flex:none}.row.tkrow:not(.ask) select{flex:1 1 0;min-width:0;text-overflow:ellipsis;padding-left:8px;padding-right:4px}.row.tkrow:not(.ask) button{flex:none;white-space:nowrap;padding-left:10px;padding-right:10px}
 .sec>.lbl{display:block;margin:0 0 6px;font-weight:600;color:var(--text)}
 .pl{display:flex;flex-wrap:wrap;gap:6px}
 .pi{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border-strong);border-radius:var(--radius);padding:2px 2px 2px 10px;font-size:13px;background:var(--surface)}
@@ -284,7 +288,7 @@ details p{margin:8px 0 0}
 .mt{font-style:normal;font-size:10px;font-weight:600;margin-left:4px;padding:0 5px;border-radius:6px;background:var(--accent-bg);color:var(--accent-text);vertical-align:1px}
 .mt.sub{background:transparent;border:1px solid var(--border-strong);color:var(--text2);padding:0 4px}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
-#pv-go,#pv-all{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+#pv-go,#pv-all{background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent);font-weight:600}
 #pv-all[hidden]{display:none}
 .lead .sc[hidden]{display:none}
 .pmsg{font-size:13px;color:var(--text2)}
@@ -327,7 +331,7 @@ details p{margin:8px 0 0}
 .qa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 
 .copybar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 10px;margin:0 0 8px}
-#pv-copy{font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+#pv-copy{font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)}
 .cbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .cbx[hidden]{display:none}
 .cbx-in{background:var(--surface);color:var(--text);border-radius:12px;padding:14px;width:min(420px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -423,7 +427,7 @@ span.ckb.on{border-color:var(--ok)}
 .jq.main{background:rgba(124,92,230,.26);border-color:rgba(150,125,255,.6)}
 .jq.sup{background:rgba(var(--jc),.15);border-color:rgba(var(--jc),.45)}
 /* 포스 구성창: 다크 톤 패널 (시스템 라이트/다크와 관계없이 항상 다크) */
-#hqv-out{color-scheme:dark;--bg:#0b121a;--surface:#111b26;--surface2:#182533;--text:#e9eef5;--text2:#9eadbd;--text3:#6f7f90;--border:rgba(190,205,225,.14);--border-strong:rgba(190,205,225,.28);--accent:#5b93f5;--accent-bg:#1d3354;--accent-text:#bcd3ff;--on-accent:#0d1220;--ok:#2fbf92;--ok-bg:#12352c;--ok-text:#8be3c3;--on-ok:#06231a;--danger:#ef6a6a;--danger-bg:#3d2024;--danger-text:#ffb4b4;--warn-bg:#3d3114;--warn-text:#f2cf7a;--pk:#a58bff;background:radial-gradient(120% 80% at 50% 0%,#15222f 0%,#0b121a 72%);color:var(--text);border:1px solid rgba(190,205,225,.13);border-radius:16px;padding:14px;margin:12px 0 0}
+#hqv-out{color-scheme:dark;--bg:#0b121a;--surface:#111b26;--surface2:#182533;--text:#e9eef5;--text2:#9eadbd;--text3:#6f7f90;--border:rgba(190,205,225,.14);--border-strong:rgba(190,205,225,.28);--accent:#5b93f5;--accent-bg:#1d3354;--accent-text:#d6e5ff;--accent-btn:#f6f9ff;--on-accent:#0d1220;--ok:#2fbf92;--ok-bg:#12352c;--ok-text:#8be3c3;--on-ok:#06231a;--danger:#ef6a6a;--danger-bg:#3d2024;--danger-text:#ffb4b4;--warn-bg:#3d3114;--warn-text:#f2cf7a;--pk:#a58bff;background:radial-gradient(120% 80% at 50% 0%,#15222f 0%,#0b121a 72%);color:var(--text);border:1px solid rgba(190,205,225,.13);border-radius:16px;padding:14px;margin:12px 0 0}
 #hqv-out:empty{display:none}
 .dl{margin:18px 0 0}
 .dl h3{font-size:14px;font-weight:600;margin:0 0 4px}
@@ -456,8 +460,8 @@ span.ckb.on{border-color:var(--ok)}
 .nav button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-weight:600;font-size:14px;min-height:44px;line-height:1.25}
 .nav button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--text2)}
 .nav button:hover{background:var(--surface2)}
-.nav button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
-.nav button.on svg{color:var(--accent-text)}
+.nav button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-btn)}
+.nav button.on svg{color:var(--accent-btn)}
 .mnav{display:none}
 .shell .wrap{flex:1 1 0;min-width:0;margin:0 auto}
 .pg[hidden]{display:none}
@@ -478,7 +482,7 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
 /* ---------- 직업 세팅 및 팁 ---------- */
 .jb-tabs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:12px 0 14px}
 .jb-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;padding:8px 2px 7px;min-height:72px;font-weight:600;font-size:13px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border)}
-.jb-tabs button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
+.jb-tabs button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-btn)}
 .jb-board{border:1px solid var(--border);border-radius:12px;padding:14px 14px 10px;background:var(--surface)}
 .jb-head{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;font-weight:600}
 .jb-cmt h4{font-size:16px;font-weight:600;margin:12px 0 8px}
@@ -701,7 +705,7 @@ html.lbx-open{overflow:hidden}
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 
   btn.textContent=isMobile?'홈 화면 추가':'앱 설치';
-  btn.style.display=standalone?'none':'inline-block';
+  btn.style.display='inline-block';
 
   function show(html){
     panel.innerHTML='<button class="ix" data-i="close" aria-label="닫기">×</button>'+html;
@@ -773,10 +777,16 @@ html.lbx-open{overflow:hidden}
       '<li><b>엣지</b>: <b>⋯ 메뉴 → 앱 → 이 사이트를 앱으로 설치</b>를 선택하세요.</li></ol>';
   }
 
+  function runningHtml(){
+    return '<b class="it">이미 앱으로 실행 중입니다</b>'+
+      '<p class="is">홈 화면(또는 바탕화면)의 '+esc(NAME)+' 아이콘으로 바로 열 수 있습니다.</p>';
+  }
+
   /* ---------- 이벤트 ---------- */
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;diag()});
-  window.addEventListener('appinstalled',function(){btn.style.display='none';hide()});
+  window.addEventListener('appinstalled',function(){standalone=true;show(runningHtml())});
   btn.addEventListener('click',function(){
+    if(standalone){show(runningHtml());return}
     if(inApp){show(inAppHtml());return}
     if(isMobile){
       if(deferred)runPrompt();
@@ -1283,7 +1293,7 @@ const addedAt=new Map();
 let view='me';
 let paint=null,dragging=false,touchStart=null;
 let admin=ls.get('regi_admin','')==='1'||ss.get('regi_admin')==='1';
-let pendReset=null,pendTabDel=false,pendKind=null,tk2Val=null,curKind='force',status='',tnVal='',tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
+let pendReset=null,pendTabDel=false,pendKind=null,tk2Val=null,curKind='force',status='',tnVal='',trnVal='',tabAddOpen=false,tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
 let profiles=new Map(),profilesLoaded=false;
 let profOwners=new Map();
 /* 프로필의 기존 owner 를 그대로 쓴다(직업이 비어 profiles 에 없는 문서도 포함). 모르면 fb */
@@ -1451,7 +1461,7 @@ async function hqToggle(i){
   try{await Promise.all(changes.map(c=>ad.saveMember(tabId,c,mainSet.has(c),offSet.has(c))))}
   catch(err){offSet=prevOff;bump();renderChars();rerender();er.textContent='활성 상태를 저장하지 못했습니다. 연결과 firestore.rules 게시 여부를 확인하세요.'}
 }
-function setConn(kind,text){const c=$('conn');c.className='conn '+(kind||'');$('connt').textContent=text}
+function setConn(kind,text){const c=$('conn');c.className='conn '+(kind||'')+(kind==='err'&&text!=='오프라인'?' show':'');$('connt').textContent=text}
 function setSave(t){$('savebar').textContent=t}
 const bounds=()=>[VIS0,SEND];
 
@@ -2637,7 +2647,7 @@ function hqMsgHTML(){
   return (hqMsg.t?`<p class="pmsg${hqMsg.k==='err'?' err':''}" style="margin:0 0 8px">${esc(hqMsg.t)}</p>`:'')+'';
 }
 function hqCopyBar(has){
-  return has?`<div class="copybar"><span class="pmsg">${esc(hqCopyMsg)}</span><button data-hq="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)">복사하기</button></div>`:'';
+  return has?`<div class="copybar"><span class="pmsg">${esc(hqCopyMsg)}</span><button data-hq="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`:'';
 }
 /* ---- 본부 화면 ---- */
 function hqAdminHTML(){
@@ -3450,7 +3460,7 @@ function done(m){status=m;renderAdmin()}
 function setAdmin(on){
   admin=on;
   if(on)ls.set('regi_admin','1');else{ls.set('regi_admin','');ss.del('regi_admin');JV={};saveJV()}
-  pendReset=null;pendTabDel=false;pendKind=null;mgrEdit=null;mgrDel=null;status='';calOpen=false;
+  pendReset=null;pendTabDel=false;pendKind=null;mgrEdit=null;mgrDel=null;status='';calOpen=false;tabAddOpen=false;
   renderAdmin();renderMgr();renderMemos();renderJoin();syncCode();
   if(view==='party'){renderParty();renderPartyAdmin()}
   if(isDay())refreshDay();
@@ -3480,14 +3490,20 @@ function renderAdmin(){
     return;
   }
   const t=curTab();if(!t)return;
-  let h='<div class="sec"><span class="lbl">탭 관리 <span style="font-weight:400;color:var(--text2)">· 현재 탭 유형: '+KINDS[kindOf(t)]+'</span></span><div class="row" style="margin:0"><input id="tn" type="text" maxlength="20" placeholder="탭 이름" style="width:160px" value="'+esc(tnVal)+'"><select id="tk" aria-label="추가할 탭 유형">'+Object.keys(KINDS).map(k=>`<option value="${k}"${tkVal===k?' selected':''}>${KINDS[k]}</option>`).join('')+'</select><input id="tjc" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(선택)" aria-label="새 탭 참여 코드" style="width:130px" autocomplete="off" value="'+esc(tjcVal)+'"><button data-act="tadd">+ 탭 추가</button><button data-act="tren">현재 탭 이름 변경</button>';
+  let h='<div class="sec"><span class="lbl">탭 관리 <span style="font-weight:400;color:var(--text2)">· 현재 탭 유형: '+KINDS[kindOf(t)]+'</span></span>';
+  h+='<div class="row" style="margin:0"><button data-act="tadd-toggle" class="calbtn'+(tabAddOpen?' on':'')+'" aria-expanded="'+tabAddOpen+'">+ 탭 추가</button>';
   if(pendTabDel)h+=`<span class="askt">"${esc(t.title)}" 탭과 투표, 메모, 편성을 모두 삭제할까요? 되돌릴 수 없습니다.</span><button class="danger" data-act="tdel-yes">탭 삭제</button><button data-act="tdel-no">취소</button>`;
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
   h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div>';
-  {const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck;
-   h+=`<div class="row" style="margin:8px 0 0"><span class="lbl">투표 방식 변경</span><select id="tk2" aria-label="현재 탭 투표 방식">${Object.keys(KINDS).map(k=>`<option value="${k}"${sk===k?' selected':''}>${KINDS[k]}${k===ck?' (현재)':''}</option>`).join('')}</select>`+
-   (pendKind&&pendKind!==ck?`<span class="askt">"${t.title}" 탭을 "${KINDS[pendKind]}" 방식으로 바꿀까요? 참여자와 투표 기록은 그대로 두고 화면만 바뀝니다. 방식마다 체크하는 칸이 달라 이전 방식의 체크는 보이지 않을 수 있으며, 다시 돌아오면 되살아납니다.</span><button class="danger" data-act="tk-yes">바꾸기</button><button data-act="tk-no">취소</button>`:'<button data-act="tk-ask">방식 변경</button>')+`</div>`}
+  if(tabAddOpen){
+    h+='<div class="tadd"><div class="row" style="margin:0"><input id="tn" type="text" maxlength="20" placeholder="탭 이름" aria-label="새 탭 이름" style="flex:1 1 120px;min-width:0" value="'+esc(tnVal)+'" autocomplete="off"><select id="tk" aria-label="추가할 탭 유형" style="flex:1 1 150px;min-width:0">'+Object.keys(KINDS).map(k=>`<option value="${k}"${tkVal===k?' selected':''}>${KINDS[k]}</option>`).join('')+'</select><input id="tjc" type="text" inputmode="numeric" maxlength="4" placeholder="참여 코드(선택)" aria-label="새 탭 참여 코드" style="flex:1 1 110px;min-width:0" autocomplete="off" value="'+esc(tjcVal)+'"></div>'+
+      '<div class="row" style="margin:8px 0 0"><button data-act="tadd-go" class="small">추가</button></div></div>';
+  }
+  h+='<div class="row tgap"><input id="trn" type="text" maxlength="20" placeholder="새 탭 이름" aria-label="현재 탭의 새 이름" style="flex:1 1 120px;min-width:0" value="'+esc(trnVal)+'" autocomplete="off"><button data-act="tren">현재 탭 이름 변경</button></div>';
+  {const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck,asking=!!(pendKind&&pendKind!==ck);
+   h+=`<div class="row tkrow${asking?' ask':''}" style="margin:8px 0 0"><span class="lbl">탭 유형 변경</span><select id="tk2" aria-label="현재 탭 유형">${Object.keys(KINDS).map(k=>`<option value="${k}"${sk===k?' selected':''}>${KINDS[k]}</option>`).join('')}</select>`+
+   (asking?`<span class="askt">"${esc(t.title)}" 탭을 "${KINDS[pendKind]}" 방식으로 바꿀까요? 참여자와 투표 기록은 그대로 두고 화면만 바뀝니다. 방식마다 체크하는 칸이 달라 이전 방식의 체크는 보이지 않을 수 있으며, 다시 돌아오면 되살아납니다.</span><button class="danger" data-act="tk-yes">바꾸기</button><button data-act="tk-no">취소</button>`:'<button data-act="tk-ask">방식 변경</button>')+`</div>`}
   h+='</div>';
   {const jc=tabCode(t),okN=[...members].filter(allowedChar).length;
    h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<span class="okgrp" style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button></span></div><p class="lbl" style="margin:8px 0 0">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 개별 허용·해제는 아래 참여자 관리에서 합니다.</p></div>`}
@@ -3511,6 +3527,7 @@ $('admfold').addEventListener('click',()=>{
 $('adm').addEventListener('input',e=>{
   const i=e.target.id;
   if(i==='tn')tnVal=e.target.value;
+  else if(i==='trn')trnVal=e.target.value;
   else if(i==='tjc'||i==='jcv'){const v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;if(i==='tjc')tjcVal=v;else jcVal=v}
 });
 $('adm').addEventListener('change',e=>{
@@ -3541,18 +3558,19 @@ $('adm').addEventListener('click',async e=>{
       return;
     }
     if(act==='alogout'){setAdmin(false);return}
-    if(act==='tadd'||act==='tren'){
-      const v=tnVal.trim();
+    if(act==='tadd-toggle'){tabAddOpen=!tabAddOpen;status='';renderAdmin();if(tabAddOpen){try{$('tn').focus()}catch(_){}}return}
+    if(act==='tadd-go'||act==='tren'){
+      const v=(act==='tadd-go'?tnVal:trnVal).trim();
       if(!v){setErrMsg('탭 이름을 입력하세요.');return}
       if(tabs.some(x=>x.title===v)){setErrMsg('이미 있는 탭 이름입니다.');return}
-      if(act==='tadd'){
+      if(act==='tadd-go'){
         const code=tjcVal.trim();
         if(code&&!/^[0-9]{1,4}$/.test(code)){setErrMsg('참여 코드는 숫자 1~4자리로 입력하세요.');return}
         const order=Math.max(0,...tabs.map(x=>x.order||0))+1;
         const id=await ad.addTab(v,order,tabs.length,tkVal,code||undefined);
-        tnVal='';tjcVal='';selectTab(id);done(code?`탭을 추가했습니다. 참여 코드는 ${code}입니다.`:'탭을 추가했습니다. 참여 코드가 없어 누구나 참여할 수 있습니다.');
+        tnVal='';tjcVal='';tabAddOpen=false;selectTab(id);done(code?`탭을 추가했습니다. 참여 코드는 ${code}입니다.`:'탭을 추가했습니다. 참여 코드가 없어 누구나 참여할 수 있습니다.');
       }else{
-        await ad.renameTab(tabId,v);tnVal='';done('탭 이름을 바꿨습니다.');
+        await ad.renameTab(tabId,v);trnVal='';done('탭 이름을 바꿨습니다.');
       }
       return;
     }
@@ -3636,7 +3654,7 @@ $('adm').addEventListener('click',async e=>{
     }
   }catch(err){
     const denied=err&&(err.code==='permission-denied'||/permission/i.test(String(err.message||'')));
-    setErrMsg(/^hp[2-5]$/.test(act)&&denied?'본부 모드 전환은 새 firestore.rules를 Firebase에 게시해야 합니다. 규칙을 게시한 뒤 다시 시도하세요.':act==='tadd'&&(tkVal!=='force'||!!tjcVal)&&denied?'이 탭 유형·참여 코드는 새 firestore.rules를 Firebase에 게시해야 추가됩니다. 규칙을 게시한 뒤 다시 시도하세요.':(act==='jc-set'||act==='jc-clear'||act==='ok-all'||act==='ok-none')&&denied?'참여 코드·허용은 새 firestore.rules를 Firebase에 게시해야 저장됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
+    setErrMsg(/^hp[2-5]$/.test(act)&&denied?'본부 모드 전환은 새 firestore.rules를 Firebase에 게시해야 합니다. 규칙을 게시한 뒤 다시 시도하세요.':act==='tadd-go'&&(tkVal!=='force'||!!tjcVal)&&denied?'이 탭 유형·참여 코드는 새 firestore.rules를 Firebase에 게시해야 추가됩니다. 규칙을 게시한 뒤 다시 시도하세요.':(act==='jc-set'||act==='jc-clear'||act==='ok-all'||act==='ok-none')&&denied?'참여 코드·허용은 새 firestore.rules를 Firebase에 게시해야 저장됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
   }
 });
 
@@ -4088,7 +4106,7 @@ function hhInputHTML(){
   const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(has?(hhPend==='res'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hh="mclear-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mclear">결과 지우기</button>'):'')+(hhPend==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hh="mrows-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mrows">입력 지우기</button>');
   return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
 }
-function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)">복사하기</button></div>`}
+function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
   const r=HH.res;
   if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p>';
