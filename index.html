@@ -169,15 +169,21 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
 #dayview{margin:0 0 12px}
 #dayview[hidden]{display:none}
 .dyrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dycol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dyt{width:100%;min-width:0;min-height:32px;padding:0 10px 0 2px;border-radius:8px;font-size:12px;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%238b92a8'/%3E%3C/svg%3E") no-repeat right 3px center}
+.dyt.set{border-color:var(--accent);color:var(--accent-text);font-weight:600}
 .dy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:8px 2px;border-radius:12px;font-size:20px;line-height:1.1;background:var(--surface)}
 .dy b{font-weight:700}
 .dy small{font-size:11px;color:var(--text2);font-weight:400}
-.dy .dck{display:block;height:20px;line-height:20px;font-style:normal;font-size:17px;font-weight:800}
-.dy.on .dck{color:var(--on-accent)}
-.dy.half .dck{font-size:11px;font-weight:700;color:var(--text)}
+.dy .dtm{font-size:11px;font-weight:600;color:var(--accent-text)}
+.dy .dck{display:block;box-sizing:border-box;width:22px;height:22px;margin-top:4px;border:2px solid var(--text3);border-radius:6px;line-height:18px;text-align:center;font-style:normal;font-size:15px;font-weight:800}
+.dy.on .dck{border-color:var(--on-accent);color:var(--on-accent)}
+.dy.half .dck{border-color:var(--text);color:var(--text)}
 .dy.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.dy.on small{color:var(--on-accent);opacity:.85}
+.dy.on small,.dy.on .dtm{color:var(--on-accent);opacity:.85}
 .dy.half{background:linear-gradient(135deg,var(--accent) 50%,var(--surface) 50%);border-color:var(--accent)}
+.dy.off{opacity:.38;cursor:not-allowed;background:var(--surface);border-color:var(--border-strong);color:inherit}
+.dy.off .dck{border-style:dashed}
 .dyhint{margin:8px 0 0;font-size:12px;color:var(--text3)}
 #gridwrap.locked #grid,#gridwrap.locked #dyrow{opacity:.55}
 #gridwrap.locked .dy{cursor:not-allowed}
@@ -278,7 +284,9 @@ details p{margin:8px 0 0}
 .mt{font-style:normal;font-size:10px;font-weight:600;margin-left:4px;padding:0 5px;border-radius:6px;background:var(--accent-bg);color:var(--accent-text);vertical-align:1px}
 .mt.sub{background:transparent;border:1px solid var(--border-strong);color:var(--text2);padding:0 4px}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
-#pv-go{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+#pv-go,#pv-all{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+#pv-all[hidden]{display:none}
+.lead .sc[hidden]{display:none}
 .pmsg{font-size:13px;color:var(--text2)}
 .pmsg.err{color:var(--danger);margin:0}
 .warnline{font-size:13px;background:var(--warn-bg);color:var(--warn-text);border-radius:var(--radius);padding:7px 11px;margin:0 0 10px}
@@ -318,7 +326,7 @@ details p{margin:8px 0 0}
 .nvn.mine{font-weight:700;color:var(--accent-text)}
 .qa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 
-.copybar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 8px}
+.copybar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 10px;margin:0 0 8px}
 #pv-copy{font-weight:600;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
 .cbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .cbx[hidden]{display:none}
@@ -423,6 +431,8 @@ span.ckb.on{border-color:var(--ok)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .dcell{border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);padding:8px 10px}
 .dcell.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.dcell.off{opacity:.45}
+.dcell .dh .tm{font-weight:600;font-size:12px;color:var(--accent-text)}
 .dcell .dh{display:flex;align-items:baseline;gap:6px;font-weight:600;font-size:14px;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--border)}
 .dcell .dh small{font-weight:400;color:var(--text2);font-size:12px}
 .dcell .dh em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;color:var(--accent-text)}
@@ -598,7 +608,8 @@ html.lbx-open{overflow:hidden}
       <div id="grid"></div>
       <div id="dayview" hidden>
         <div class="dyrow" id="dyrow"></div>
-        <p class="lbl dyhint">가능한 요일을 눌러 선택하세요. 한 번 더 누르면 해제됩니다. 시간은 정하지 않고 요일만 모읍니다.</p>
+        <p class="lbl dyhint" id="dyhint">가능한 요일을 눌러 선택하세요. 한 번 더 누르면 해제됩니다. 시간은 정하지 않고 요일만 모읍니다.</p>
+        <p class="lbl dyhint" id="dyadm" hidden></p>
       </div>
       <div class="nov" id="nov" hidden></div>
       <div class="savebar" id="savebar"></div>
@@ -615,13 +626,14 @@ html.lbx-open{overflow:hidden}
     <div id="partyview" hidden>
       <div id="pv-top"></div>
       <div id="pv-admin" hidden>
+        <div class="pv-sec"><h3>포스 모드 <span>현재 탭 · 1포스만 편성하거나 1·2포스를 함께 편성합니다</span></h3><div class="seg" id="pv-np" role="group" aria-label="포스 모드"><button type="button" data-np="1" aria-pressed="false">1포스 모드</button><button type="button" data-np="2" aria-pressed="true" class="on">2포스 모드</button></div></div>
         <div class="pv-sec"><h3>시간 지정 <span>자동은 추천 요일·시간을 따릅니다</span></h3><div class="lead"><div class="sc"><label>1포스 요일<select id="pv-d0"></select></label><label>1포스 시간<select id="pv-t0"></select></label></div><div class="sc"><label>2포스 요일<select id="pv-d1"></select></label><label>2포스 시간<select id="pv-t1"></select></label></div></div></div>
         <div class="pv-sec"><h3>편성 규칙 <span>모든 탭 공통 · 체크를 풀면 고려하지 않음</span></h3><div class="rgrid" id="pv-rules"></div><p class="hintline">조건을 못 맞춰도 오류 없이 가능한 만큼 채우고, 못 맞춘 조건은 결과에 표시합니다. 인원이 부족하면 두 포스의 필수 직업(최소·정확히)을 먼저 채운 뒤, 남은 인원은 1포스부터 10명까지 채우고 나머지를 2포스에 넣습니다. 같은 사람의 캐릭터는 서로 다른 포스에 넣습니다. 근접딜러(살성·권성)와 원거리딜러(궁성·정령성·마도성)는 묶어서 세고, 묶음 안에서는 가능한 사람 중 무작위로 편성합니다. 포스 편성을 다시 누르면 무작위 선택이 새로 바뀝니다.</p></div>
         <div class="pv-sec"><h3>포스장 <span>해당 요일에 투표한 캐릭터 중에서</span></h3><div class="lead" id="pv-leaders"></div></div>
         <div class="pbar" id="pv-btns"></div>
       </div>
       <div id="pv-msgwrap" class="pmsg" style="margin:0 0 8px"></div>
-      <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-lock" data-pa="lock" hidden>확정</button><button id="pv-copy">복사하기</button></div>
+      <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-all" hidden title="이 탭의 모든 인원(대기·미투표 포함)으로 편성합니다. 이미 편성된 경우 빈자리만 채웁니다">모든인원 포스편성</button><button id="pv-lock" data-pa="lock" hidden>확정</button><button id="pv-copy">복사하기</button></div>
       <div class="cbx" id="cbx" hidden role="dialog" aria-modal="true" aria-label="편성 복사"><div class="cbx-in"><p id="cbx-p">이 환경에서는 자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.</p><textarea id="cbx-t" readonly rows="9"></textarea><div class="cbx-b"><button id="cbx-sel">전체 선택</button><button id="cbx-x">닫기</button></div></div></div>
       <div class="parties" id="pv-cards"></div>
       <div class="wait" id="pv-wait"></div>
@@ -897,13 +909,15 @@ const mineOwners=()=>{const m=new Set(LINKED);if(OWNER)m.add(OWNER);return m};
 /* ---------- 편성 알고리즘 (순수 함수) ---------- */
 const cmp=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i]?1:-1}return 0};
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function compose(people,rules,leaders,R,mode){
+function compose(people,rules,leaders,R,mode,init){
   const members=[[],[]],assigned=new Set();
   const av=(p,i)=>i===0?p.a:p.b;
   const inG=(p,g)=>!!p.job&&g.jobs.includes(p.job);
   const cnt=(pi,g)=>members[pi].filter(p=>inG(p,g)).length;
   const oc=(pi,p)=>!!p.owner&&members[pi].some(m=>m.owner===p.owner);
   const add=(pi,p)=>{members[pi].push(p);assigned.add(p.name)};
+  /* init: 이미 포스에 들어 있는 인원(빈자리만 채울 때). 직업 조건·같은 사람 중복 판단에 포함한다 */
+  if(init)[0,1].forEach(pi=>(init[pi]||[]).forEach(p=>{if(!assigned.has(p.name))add(pi,p)}));
   [0,1].forEach(pi=>{
     const L=leaders&&leaders[pi];if(!L)return;
     const p=people.find(x=>x.name===L);
@@ -992,7 +1006,7 @@ function evalRes(res,rules,R,nP){
   /* 우선순위: 편성 인원 > 완성된 포스(R명) 수 > 필수 직업 충족 > 가장 많이 찬 포스의 인원(1·2포스 무관) > 그 밖의 위반 */
   return {viol,need,checks,F,full,tier,n0,n1,fill0,nFull,mx,S:tier?[1,F,0,0,0,0]:[0,F,nFull,-need,mx,-(viol-need)]};
 }
-function composeBest(people,rules,leaders,R,nP,K,seed){
+function composeBest(people,rules,leaders,R,nP,K,seed,init){
   const base=people.slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
   const rnd=mulberry(seed==null?20240611:seed);
   let best=null;
@@ -1000,7 +1014,7 @@ function composeBest(people,rules,leaders,R,nP,K,seed){
     let arr=base;
     if(k>0||seed!=null){arr=base.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}}
     for(const mode of ['prio','prio2','bal','seq0','seq1']){
-      const res=compose(arr,rules,leaders,R,mode);
+      const res=compose(arr,rules,leaders,R,mode,init);
       const ev=evalRes(res,rules,R,nP);
       if(!best||cmp(ev.S,best.ev.S)>0)best={...res,ev};
     }
@@ -1021,7 +1035,7 @@ function peopleFor(E,days,meta){
   });
   return out;
 }
-function computeRec(E,counts,meta,rules,override,R,ovt){
+function computeRec(E,counts,meta,rules,override,R,ovt,np){
   const ov=override||[null,null];
   /* 지정 시간: 표시 시간 안의 값만 인정(그 밖이면 자동) */
   const ot=[0,1].map(i=>{const t=ovt&&ovt[i];return Number.isInteger(t)&&t>=VIS0&&t<SEND?t:null});
@@ -1037,24 +1051,26 @@ function computeRec(E,counts,meta,rules,override,R,ovt){
     return out;
   };
   const bothAuto=ov[0]==null&&ov[1]==null;
+  const one1=np===1; /* 1포스 모드: 포스 하나만 편성(2포스 요일·시간은 무시) */
   const pairs=[];
-  cand(0).forEach(a=>cand(1).forEach(b=>{
+  if(one1)cand(0).forEach(a=>pairs.push([slot(a,0)]));
+  else cand(0).forEach(a=>cand(1).forEach(b=>{
     if(a===b)return;
     if(bothAuto&&a>b)return; /* 둘 다 자동이면 빠른 요일이 1포스 */
     pairs.push([slot(a,0),slot(b,1)]);
   }));
-  if(!pairs.length){
+  if(!pairs.length&&!one1){
     const one=ov[0]!=null?slot(ov[0],0):ov[1]!=null?slot(ov[1],1):(cand(0).length===1?slot(cand(0)[0],0):null);
     if(one)pairs.push([one]);
   }
-  if(!pairs.length)return {days:[],res:null,people:[]};
+  if(!pairs.length)return {days:[],res:null,people:[],np:one1?1:2};
   let best=null;
   pairs.forEach(pr=>{
     const people=peopleFor(E,pr,meta);
     const res=composeBest(people,rules,null,R,pr.length,3);
     if(!best||cmp(res.ev.S,best.res.ev.S)>0)best={pr,res,people};
   });
-  return {days:best.pr,res:best.res,people:best.people};
+  return {days:best.pr,res:best.res,people:best.people,np:one1?1:2};
 }
 
 /* ---------- 데이터 어댑터 ---------- */
@@ -1150,6 +1166,7 @@ function demoAdapter(){
     async addTab(title,order,hue,kind,jc){const id='t'+Date.now();tabsData.push(Object.assign({id,title,order,hue},kind==='vote'||kind==='hq'||kind==='day'?{kind}:{},jc?{jc:String(jc)}:{}));ent[id]=new Map();memo[id]=new Map();plans[id]=null;members[id]=new Set();nTabs();return id},
     async renameTab(id,title){tabsData.find(t=>t.id===id).title=title;nTabs()},
     async setTabHp(id,hp){tabsData.find(t=>t.id===id).hp=hp;nTabs()},
+    async setTabKind(id,kind){const t=tabsData.find(x=>x.id===id);if(!t)return;t.kind=kind;nTabs()},
     async setTabCode(id,code){const t=tabsData.find(x=>x.id===id);if(!t)return;if(code)t.jc=String(code);else delete t.jc;nTabs()},
     async seedTabs(){},
     _snap:snap
@@ -1229,6 +1246,7 @@ async function firebaseAdapter(onErr){
     async addTab(title,order,hue,kind,jc){const tid='t'+Date.now();await F.setDoc(F.doc(db,'tabs',tid),Object.assign({title,order,hue},kind==='vote'||kind==='hq'||kind==='day'?{kind}:{},jc?{jc:String(jc)}:{}));return tid},
     renameTab:(tid,title)=>F.updateDoc(F.doc(db,'tabs',tid),{title}),
     setTabHp:(tid,hp)=>F.updateDoc(F.doc(db,'tabs',tid),{hp}),
+    setTabKind:(tid,kind)=>F.updateDoc(F.doc(db,'tabs',tid),{kind}),
     setTabCode:(tid,code)=>F.updateDoc(F.doc(db,'tabs',tid),{jc:code?String(code):F.deleteField()}),
     async seedTabs(){
       const base=[['t1','성역1',1,0],['t2','본부',2,1],['t3','본캐팟',3,2]];
@@ -1266,7 +1284,7 @@ const addedAt=new Map();
 let view='me';
 let paint=null,dragging=false,touchStart=null;
 let admin=ls.get('regi_admin','')==='1'||ss.get('regi_admin')==='1';
-let pendReset=null,pendTabDel=false,status='',tnVal='',tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
+let pendReset=null,pendTabDel=false,pendKind=null,tk2Val=null,curKind='force',status='',tnVal='',tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
 let profiles=new Map(),profilesLoaded=false;
 let profOwners=new Map();
 /* 프로필의 기존 owner 를 그대로 쓴다(직업이 비어 profiles 에 없는 문서도 포함). 모르면 fb */
@@ -1280,8 +1298,8 @@ let dataVer=0,recCache=null;
 const dirty=new Map();
 const grid=$('grid');
 const curTab=()=>tabs.find(t=>t.id===tabId);
-/* 탭 유형: force=성역 포스편성(기본, 기존 탭), vote=일반투표(시간: 내 체크·전체 현황만), day=일반투표(요일: 요일만 체크), hq=본부 투표 */
-const KINDS={force:'성역 포스편성',vote:'일반투표(시간)',day:'일반투표(요일)',hq:'본부 투표'};
+/* 탭 유형(투표 방식): force=일반 투표(포스 편성)(기본, 기존 탭), vote=일반 투표(시간: 내 체크·전체 현황만), day=일반 투표(요일: 요일만 체크), hq=본부 투표 */
+const KINDS={force:'일반 투표(포스 편성)',vote:'일반 투표(시간)',day:'일반 투표(요일)',hq:'본부 투표'};
 const kindOf=t=>t&&(t.kind==='vote'||t.kind==='hq'||t.kind==='day')?t.kind:'force';
 const isVote=()=>kindOf(curTab())==='vote';
 const isDay=()=>kindOf(curTab())==='day';
@@ -1300,7 +1318,7 @@ function gate(){
   const t=curTab(),c=tabCode(t);
   if(!c||admin||JV[t.id]===c)return true;
   const a=actives();
-  return a.length>0&&a.every(allowedChar);
+  return a.length>0&&a.every(n=>okSet.has(n));
 }
 function guard(){
   if(gate())return true;
@@ -1462,7 +1480,7 @@ function getRec(){
   if(recCache&&recCache.ver===dataVer)return recCache;
   const A=agg();
   const meta=n=>profiles.get(n)||{};
-  const r=computeRec(A.E,A.counts,meta,rules,plan?plan.override:null,RAID,plan?plan.ovt:null);
+  const r=computeRec(A.E,A.counts,meta,rules,plan?plan.override:null,RAID,plan?plan.ovt:null,plan&&plan.np===1?1:2);
   recCache={ver:dataVer,A,...r};
   return recCache;
 }
@@ -1621,36 +1639,70 @@ function refresh(){
   }
 }
 /* 일반투표(요일): 시간표 대신 요일 7개만 체크한다. 체크는 요일 칸 idxOf(d,48)에 저장하므로 규칙·집계(anyVis/agg)는 그대로 쓴다 */
+const DAYT0=36,DAYT1=48;
+const dayTime=d=>{const t=plan&&plan.dt?plan.dt[d]:null;return Number.isInteger(t)?t:null};
+const dayOff=d=>!!(plan&&plan.dd&&plan.dd[d]);
 function refreshDay(A){
   const names=actives(),ab=names.map(n=>ents.get(n)||null),tt=curTab()?curTab().title:'';
-  const rdays=view==='all'?A.days.map(x=>({d:x.d,c:x.v.length})).filter(x=>x.c>0).sort((x,y)=>y.c-x.c||x.d-y.d).slice(0,2):[];
+  const rdays=view==='all'?A.days.map(x=>({d:x.d,c:x.v.length})).filter(x=>x.c>0&&!dayOff(x.d)).sort((x,y)=>y.c-x.c||x.d-y.d).slice(0,2):[];
   if(view==='me'){
     const wk=wkMs();
-    $('dyrow').innerHTML=D.map((_,i)=>{
-      const k=names.filter((n,j)=>ab[j]&&ab[j][idxOf(i,48)]).length,st=!k?0:k===names.length?2:1;
+    const hasT=D.some((_,i)=>dayTime(i)!=null),anyOff=D.some((_,i)=>dayOff(i));
+    const busy=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('dyt')&&$('dyrow').contains(document.activeElement);
+    if(!busy)$('dyrow').innerHTML=D.map((_,i)=>{
+      const off=dayOff(i),t=dayTime(i);
+      const k=names.filter((n,j)=>ab[j]&&ab[j][idxOf(i,48)]).length,st=off||!k?0:k===names.length?2:1;
       const dt=wk==null?'':`<small>${new Date(wk+i*DAYMS).getUTCDate()}일</small>`;
-      return `<button type="button" class="dy${st===2?' on':st===1?' half':''}" data-d="${i}" aria-pressed="${st===2?'true':st===1?'mixed':'false'}"><b>${D[i]}</b>${dt}<i class="dck" aria-hidden="true">${st===2?'✓':st===1?'일부':''}</i></button>`;
+      const tm=admin?'':(t!=null?`<small class="dtm">${lab(t)}</small>`:hasT?'<small class="dtm">&nbsp;</small>':'');
+      const sel=admin?`<select class="dyt${t!=null?' set':''}" data-d="${i}" aria-label="${D[i]}요일 시간"><option value="">미정</option>${Array.from({length:DAYT1-DAYT0+1},(_,j)=>DAYT0+j).map(x=>`<option value="${x}"${x===t?' selected':''}>${lab(x)}</option>`).join('')}</select>`:'';
+      return `<div class="dycol">${sel}<button type="button" class="dy${off?' off':st===2?' on':st===1?' half':''}" data-d="${i}" aria-pressed="${st===2?'true':st===1?'mixed':'false'}"${off?' aria-disabled="true"':''}><b>${D[i]}</b>${dt}${admin?'':tm}<i class="dck" aria-hidden="true">${st===2?'✓':st===1?'−':''}</i></button></div>`;
     }).join('');
+    $('dyhint').textContent='가능한 요일을 눌러 선택하세요. 한 번 더 누르면 해제됩니다.'+(hasT?' 요일 아래 시간은 관리자가 정한 시간입니다.':' 시간은 정하지 않고 요일만 모읍니다.')+(anyOff?' 흐리게 표시된 요일은 투표할 수 없습니다.':'');
+    const ah=$('dyadm');ah.hidden=!admin;
+    if(admin)ah.textContent='관리자: 요일 위 칸에서 요일별 시간을 고릅니다(18:00~24:00, 30분 단위). 요일을 한 번 누르면 체크, 두 번 누르면 비활성(참여자 투표 불가, 흐리게 표시), 세 번 누르면 처음 상태로 돌아갑니다.';
     $('best').innerHTML='';
-    const dl=b=>{const r=D.filter((_,d)=>b&&b[idxOf(d,48)]);return r.length?r.join(', '):'없음'};
+    const dl=b=>{const r=D.filter((_,d)=>b&&b[idxOf(d,48)]&&!dayOff(d));return r.length?r.join(', '):'없음'};
     $('sum').textContent=names.length>1
       ?`${tt} · `+names.map((n,k)=>`${n}: ${dl(ab[k])}`).join(' / ')
       :`${tt} · ${names[0]||'캐릭터 없음'} · 선택한 요일: ${dl(ab[0])}`;
   }else{
     $('sum').textContent=`${tt} · 참여 ${A.E.length}명. 요일마다 가능한 사람이 보입니다.`;
+    const tl=d=>dayTime(d)!=null?' '+lab(dayTime(d)):'';
     $('best').innerHTML=rdays.length
-      ?rdays.map((x,i)=>`<div class="box"><p>${i+1}위 ${D[x.d]}요일 · ${x.c}명</p><div class="chips">${A.days[x.d].v.map(n=>`<span class="nm">${esc(dn(n))}</span>`).join('')}</div></div>`).join('')
+      ?rdays.map((x,i)=>`<div class="box"><p>${i+1}위 ${D[x.d]}요일${tl(x.d)} · ${x.c}명</p><div class="chips">${A.days[x.d].v.map(n=>`<span class="nm">${esc(dn(n))}</span>`).join('')}</div></div>`).join('')
       :'<div class="box"><p>아직 투표한 사람이 없습니다</p></div>';
   }
   renderNov();
   renderDayList(A,rdays);
 }
+$('dyrow').addEventListener('change',e=>{
+  const sel=e.target.closest('select.dyt');if(!sel||!admin||!isDay())return;
+  const p=ensurePlan(),d=+sel.dataset.d,v=sel.value;
+  if(!Array.isArray(p.dt)||p.dt.length!==7)p.dt=new Array(7).fill(null);
+  p.dt[d]=v===''?null:+v;
+  bump();savePlanSoon();refresh();
+});
 $('dyrow').addEventListener('click',e=>{
   const b=e.target.closest('button.dy');if(!b||!isDay())return;
+  const d=+b.dataset.d,i=idxOf(d,48);
   const names=actives();
+  /* 관리자: 체크 → 비활성(참여자 투표 불가) → 처음 상태 순서로 바뀐다 */
+  if(admin){
+    const p=ensurePlan();
+    if(!Array.isArray(p.dd)||p.dd.length!==7)p.dd=new Array(7).fill(0);
+    const mine=names.length>0&&names.every(n=>{const x=ents.get(n);return !!(x&&x[i])});
+    if(p.dd[d]){p.dd[d]=0}
+    else if(mine||!names.length){
+      p.dd[d]=1;
+      names.forEach(n=>{const x=ents.get(n);if(x&&x[i]){x[i]=0;markDirty(n)}});
+    }else{
+      names.forEach(n=>{let x=ents.get(n);if(!x){x=new Uint8Array(N);ents.set(n,x)}x[i]=1;markDirty(n)});
+    }
+    bump();savePlanSoon();refresh();return;
+  }
+  if(dayOff(d)){$('cerr').textContent='관리자가 투표를 막은 요일입니다.';return}
   if(!names.length){$('cerr').textContent='이 탭에서 사용할 캐릭터를 먼저 추가하세요.';return}
   if(!guard())return;
-  const i=idxOf(+b.dataset.d,48);
   const all=names.every(n=>{const x=ents.get(n);return !!(x&&x[i])});
   names.forEach(n=>{let x=ents.get(n);if(!x){x=new Uint8Array(N);ents.set(n,x)}x[i]=all?0:1;markDirty(n)});
   refresh();
@@ -1661,7 +1713,8 @@ function renderDayList(A,rdays){
   const cells=D.map((d,i)=>{
     const v=A.days[i].v.slice().sort((x,y)=>x.localeCompare(y,'ko'));
     const rank=rdays.findIndex(x=>x.d===i);
-    return `<div class="dcell${rank===0?' best':''}"><div class="dh">${d}요일<small>${v.length}명</small>${rank>=0?`<em>${rank+1}위</em>`:''}</div>${v.length?`<div class="dn">${v.map(n=>`<span${isMine(n)?' class="mine"':''}>${esc(n)}</span>`).join('')}</div>`:'<div class="none">투표한 사람 없음</div>'}</div>`;
+    const off=dayOff(i),tm=dayTime(i);
+    return `<div class="dcell${rank===0?' best':''}${off?' off':''}"><div class="dh">${d}요일${tm!=null?`<span class="tm">${lab(tm)}</span>`:''}<small>${v.length}명</small>${off?'<em>비활성</em>':rank>=0?`<em>${rank+1}위</em>`:''}</div>${v.length?`<div class="dn">${v.map(n=>`<span${isMine(n)?' class="mine"':''}>${esc(n)}</span>`).join('')}</div>`:'<div class="none">투표한 사람 없음</div>'}</div>`;
   }).join('');
   w.innerHTML=`<div class="dl"><h3>요일별 투표 인원</h3><p class="dsub">${isDay()?'가능한 요일로 선택한 캐릭터입니다.':`${VIS0===36?'':lab(VIS0)+'~24:00 · '}해당 요일에 1칸 이상 체크한 ${isHq()?'사람(본캐 기준)':'캐릭터'}입니다.`}</p><div class="dgrid">${cells}</div></div>`;
 }
@@ -1677,6 +1730,11 @@ function renderNov(){
 function recBanner(rec){
   if(!rec||!rec.days.length)return '';
   const ev=rec.res.ev,nP=rec.days.length;
+  if(rec.np===1){
+    if(ev.tier===1)return `<p class="plan">${RAID}명 편성과 조건을 맞출 수 있습니다</p>`;
+    if(ev.full)return `<p class="plan">${RAID}명은 채울 수 있지만 맞추지 못한 조건이 ${ev.viol}건 있습니다</p>`;
+    return `<p class="plan">최선의 조합: ${ev.F}/${RAID}명 편성 (${RAID-ev.F}명 부족${ev.viol?`, 못 맞춘 조건 ${ev.viol}건`:''})</p>`;
+  }
   if(nP<2)return `<p class="plan">가능한 요일이 하나뿐입니다 · ${ev.F}/${RAID}명 편성</p>`;
   if(ev.tier===1)return `<p class="plan">두 요일 모두 ${RAID}명 편성과 조건을 맞출 수 있습니다</p>`;
   if(ev.full)return `<p class="plan">${RAID}명은 채울 수 있지만 맞추지 못한 조건이 ${ev.viol}건 있습니다</p>`;
@@ -1838,7 +1896,7 @@ function onSettings(json){
   if(view==='party'){if(!$('pv-rules').contains(document.activeElement))buildRulesGrid();renderParty()}
   else if(view==='all')refresh();
 }
-function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,chk:null}}
+function newPlan(){return {confirmed:false,leaders:[null,null],days:null,slots:null,override:[null,null],ovt:[null,null],parties:null,lay:null,rj:'',seed:0,hqo:[null,null],hq:null,chk:null,dt:null,dd:null,np:2,cn:2}}
 function parsePlan(json){
   if(!json)return null;
   try{
@@ -1857,8 +1915,12 @@ function parsePlan(json){
     const g10=g=>Array.isArray(g)&&(g.length>=2&&g.length<=5)&&g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string'));
     const hh=o.hq;
     if(hh&&g10(hh.g)&&Number.isInteger(hh.d)&&Number.isInteger(hh.s))p.hq={d:hh.d,s:hh.s,seed:Number.isInteger(hh.seed)?hh.seed:0,g:hh.g.map(a=>a.slice()),b:Array.isArray(hh.b)?hh.b.filter(x=>typeof x==='string'):[]};
+    p.np=o.np===1?1:2;p.cn=o.cn===1?1:2; /* np: 선택한 포스 모드, cn: 편성했을 때의 포스 수 */
     p.rj=typeof o.rj==='string'?o.rj:'';
     p.seed=Number.isInteger(o.seed)?o.seed:0;
+    /* 요일 투표: 요일별 시간(18:00~24:00)과 관리자가 막은 요일 */
+    if(Array.isArray(o.dt)&&o.dt.length===7)p.dt=o.dt.map(x=>Number.isInteger(x)&&x>=DAYT0&&x<=DAYT1?x:null);
+    if(Array.isArray(o.dd)&&o.dd.length===7)p.dd=o.dd.map(x=>x?1:0);
     return p;
   }catch(e){return null}
 }
@@ -1889,7 +1951,8 @@ function selectTab(id){
   act=new Set(tabAct[id]||[]);
   if(kindOf(tabs.find(t=>t.id===id))==='hq'&&!(tabAct[id]&&tabAct[id].length))act=new Set(chars);
   normAct();
-  pendReset=null;pendTabDel=false;status='';pendMy=false;pendCharDel=false;jobEdit=false;
+  pendReset=null;pendTabDel=false;pendKind=null;tk2Val=null;status='';pendMy=false;pendCharDel=false;jobEdit=false;
+  curKind=kindOf(tabs.find(t=>t.id===id));
   /* 탭 전용 임시 상태(안내 문구·삭제/지우기 확인창·입력창)는 다른 탭으로 가져가지 않는다 */
   mgrEdit=null;mgrDel=null;mgrMsg='';mgrSplit=null;mgrMergeAsk='';
   pendHqClear=null;selHq=null;hqMsg={t:'',k:''};clearTimeout(hqTimer);
@@ -1924,6 +1987,8 @@ function onTabs(list,meta){
       tabChars[sel].forEach(n=>{ad.saveMember(sel,n).catch(()=>{});addedAt.set(sel+'\u0000'+n,Date.now())});
     }
     selectTab(sel);
+  }else if(kindOf(curTab())!==curKind){
+    selectTab(tabId);
   }else{
     bump();renderTabs();syncKind();renderChars();rerender();
     if(admin&&!$('adm').hidden){renderAdmin();renderMgr()}
@@ -2133,7 +2198,7 @@ async function registerCharInner(name,job,tid,asMain,ok,code){
   const jc=tabCode(tabs.find(x=>x.id===tid));
   let mem=false;
   try{await adReady;mem=await ad.getMember(tid,name)}catch(e){}
-  if(jc&&!admin&&JV[tid]!==jc&&!(mem&&(mem.ok||mem.cv===jc))){
+  if(jc&&!admin&&JV[tid]!==jc&&!(mem&&mem.ok)){
     const cv=String(code||'').trim();
     if(!cv)return '이 탭은 참여 코드가 필요합니다. 참여 코드(숫자)를 입력하세요.';
     if(cv!==jc)return '참여 코드가 맞지 않습니다.';
@@ -2748,11 +2813,11 @@ $('hqview').addEventListener('click',e=>{
 
 /* ---------- 포스 편성 화면 ---------- */
 const canEdit=()=>admin&&plan&&plan.parties&&!plan.confirmed;
-function activeDays(){
-  if(plan&&plan.parties&&plan.days){
-    return [0,1].map(i=>plan.days[i]!=null&&plan.slots[i]!=null?{d:plan.days[i],s:plan.slots[i]}:null).filter(Boolean);
-  }
-  const r=getRec();return r.days.map(x=>({d:x.d,s:x.s}));
+const curNP=()=>plan&&plan.np===1?1:2;
+/* 포스별 요일·시간(포스 번호 순서, 없으면 null) */
+function pDays(){
+  if(plan&&plan.parties&&plan.days)return [0,1].map(i=>plan.days[i]!=null&&plan.slots[i]!=null?{d:plan.days[i],s:plan.slots[i]}:null);
+  const r=getRec();return [0,1].map(i=>r.days[i]?{d:r.days[i].d,s:r.days[i].s}:null);
 }
 function availAt(name,day){const b=ents.get(name);return !!(b&&day&&b[idxOf(day.d,day.s)])}
 function pvMsg(t,kind){const m=$('pv-msgwrap');m.textContent=t||'';m.className='pmsg'+(kind==='err'?' err':'')}
@@ -2807,6 +2872,9 @@ function renderPartyAdmin(){
   box.hidden=!(admin&&view==='party');
   if(box.hidden)return;
   const p=plan||newPlan();
+  const np=curNP();
+  $('pv-np').querySelectorAll('button[data-np]').forEach(b=>{const on=+b.dataset.np===np;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  {const sc=$('pv-d1').closest('.sc');if(sc)sc.hidden=np===1}
   [0,1].forEach(i=>{
     const sel=$('pv-d'+i);
     sel.innerHTML='<option value="">자동</option>'+D.map((d,k)=>`<option value="${k}"${p.override[i]===k?' selected':''}>${d}요일</option>`).join('');
@@ -2836,16 +2904,17 @@ function fillTimeOpts(){
 }
 function renderPartyLeaders(){
   const w=$('pv-leaders');if(!w||!admin)return;
-  const days=activeDays();
+  const days=pDays();
   const rec=getRec();
   const p=plan||newPlan();
+  const np=curNP();
   const pool=pi=>{
     const day=days[pi];if(!day)return [];
     const names=[];ents.forEach((b,n)=>{if(b[idxOf(day.d,day.s)])names.push(n)});
     return names.sort((x,y)=>x.localeCompare(y,'ko'));
   };
-  w.innerHTML=[0,1].map(pi=>{
-    const other=p.leaders[1-pi];
+  w.innerHTML=[0,1].slice(0,np).map(pi=>{
+    const other=np===2?p.leaders[1-pi]:null;
     const opts=pool(pi).filter(n=>n!==other);
     const day=days[pi];
     return `<label>${pi+1}포스 포스장${day?` · ${D[day.d]}요일`:''}<select data-lp="${pi}"><option value="">선택 안 함</option>${opts.map(n=>`<option value="${esc(n)}"${p.leaders[pi]===n?' selected':''}>${esc(dn(n))}</option>`).join('')}</select></label>`;
@@ -2865,6 +2934,8 @@ function renderPartyBtns(){
   renderLockBtn();
 }
 function renderLockBtn(){
+  const composed=!!(plan&&plan.parties);
+  {const a=$('pv-all');if(a)a.hidden=!admin;const c=$('pv-copy');if(c)c.hidden=!composed;const bar=$('pv-copybar');if(bar)bar.hidden=!(composed||admin)}
   const b=$('pv-lock');if(!b)return;
   const show=!!(admin&&plan&&plan.parties);
   b.hidden=!show;
@@ -2872,6 +2943,16 @@ function renderLockBtn(){
   b.dataset.pa=plan.confirmed?'unlock':'lock';
   b.textContent=plan.confirmed?'확정 해제':'확정';
 }
+$('pv-np').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-np]');if(!b||!admin)return;
+  const v=+b.dataset.np===1?1:2;
+  const p=ensurePlan();
+  if(curNP()===v)return;
+  p.np=v;bump();savePlanSoon();
+  pvMsg(p.parties&&(p.cn||2)!==v?`${v}포스 모드로 바꿨습니다. 현재 편성은 ${p.cn||2}포스 기준이며, "포스 편성"을 누르면 ${v}포스로 다시 편성됩니다.`:`${v}포스 모드로 바꿨습니다. "포스 편성"을 누르면 반영됩니다.`);
+  renderParty();renderPartyAdmin();
+});
+$('pv-all').addEventListener('click',()=>doComposeAll());
 $('pv-d0').addEventListener('change',e=>setOverride(0,e.target.value));
 $('pv-d1').addEventListener('change',e=>setOverride(1,e.target.value));
 $('pv-t0').addEventListener('change',e=>setOverrideTime(0,e.target.value));
@@ -2886,7 +2967,7 @@ function setOverrideTime(i,v){
 function setOverride(i,v){
   const p=ensurePlan();
   const val=v===''?null:+v;
-  if(val!=null&&p.override[1-i]===val){pvMsg('1포스와 2포스는 서로 다른 요일이어야 합니다.','err');renderPartyAdmin();return}
+  if(val!=null&&curNP()===2&&p.override[1-i]===val){pvMsg('1포스와 2포스는 서로 다른 요일이어야 합니다.','err');renderPartyAdmin();return}
   p.override[i]=val;bump();savePlanSoon();
   pvMsg('요일을 바꿨습니다. "포스 편성"을 누르면 반영됩니다.');
   fillTimeOpts();renderParty();renderPartyLeaders();
@@ -2921,8 +3002,10 @@ function doCompose(){
   const rec=getRec();
   if(!rec.days.length){pvMsg((p.override.some(x=>x!=null)||(p.ovt||[]).some(x=>x!=null))?'지정한 요일·시간에 투표한 사람이 없어 편성할 수 없습니다.':'투표한 사람이 없어 편성할 수 없습니다.','err');return}
   const people=peopleFor(getRec_E(),rec.days,n=>profiles.get(n)||{});
-  const L=p.leaders.map((n,i)=>n&&people.some(x=>x.name===n&&(i===0?x.a:x.b))?n:null);
+  const np=curNP();
+  const L=p.leaders.map((n,i)=>i<np&&n&&people.some(x=>x.name===n&&(i===0?x.a:x.b))?n:null);
   const res=composeBest(people,rules,L,RAID,rec.days.length,12,Math.floor(Math.random()*2147483647));
+  p.cn=np;
   p.parties=[0,1].map(i=>res.members[i].map(x=>x.name));
   p.lay=null;
   p.days=[rec.days[0]?rec.days[0].d:null,rec.days[1]?rec.days[1].d:null];
@@ -2932,7 +3015,60 @@ function doCompose(){
   p.seed=1+Math.floor(Math.random()*2147483000);
   bump();savePlanSoon();
   const ev=res.ev;
-  pvMsg(ev.tier===1?'편성했습니다. 모든 조건을 충족했습니다.':`편성했습니다. 맞추지 못한 조건 ${ev.viol}건${ev.full?'':`, ${2*RAID-ev.F}명 부족(1포스 ${ev.n0}명, 2포스 ${ev.n1}명)`}.`);
+  pvMsg(ev.tier===1?'편성했습니다. 모든 조건을 충족했습니다.':np===1?`편성했습니다. 맞추지 못한 조건 ${ev.viol}건${ev.full?'':`, ${RAID-ev.F}명 부족`}.`:`편성했습니다. 맞추지 못한 조건 ${ev.viol}건${ev.full?'':`, ${2*RAID-ev.F}명 부족(1포스 ${ev.n0}명, 2포스 ${ev.n1}명)`}.`);
+  renderParty();renderPartyAdmin();
+}
+/* 모든인원 포스편성: 시간·요일 가능 여부를 보지 않고 이 탭의 모든 캐릭터(대기·미투표 포함)로 직업 조건에 맞게 편성한다.
+   이미 편성된 인원이 1명 이상이면 그대로 두고 빈자리만 대기·미투표 인원으로 조건에 맞게 채운다. */
+function doComposeAll(){
+  if(!admin)return;
+  const p=ensurePlan();
+  if(p.confirmed){pvMsg('확정 상태입니다. 확정을 해제한 뒤 다시 편성하세요.','err');return}
+  if(!membersLoaded||!members.size){pvMsg('이 탭에 참여한 캐릭터가 없어 편성할 수 없습니다.','err');return}
+  const np=curNP();
+  const has=!!(p.parties&&p.parties.some(a=>a.length));
+  if(has&&(p.cn===1?1:2)!==np){pvMsg(`현재 편성은 ${p.cn===1?1:2}포스 기준입니다. "편성 지우기" 또는 "포스 편성"으로 ${np}포스로 다시 편성한 뒤 사용하세요.`,'err');return}
+  const mk=(n,b)=>{const m=profiles.get(n)||{};return {name:n,job:m.job||null,owner:m.owner||null,a:true,b}};
+  const seed=Math.floor(Math.random()*2147483647);
+  if(!has){
+    const people=[...members].map(n=>mk(n,np>=2));
+    const L=[0,1].map(i=>i<np&&p.leaders[i]&&people.some(x=>x.name===p.leaders[i])?p.leaders[i]:null);
+    const res=composeBest(people,rules,L,RAID,np,12,seed);
+    const rd=getRec().days;
+    p.parties=[0,1].map(i=>res.members[i].map(x=>x.name));
+    p.lay=null;
+    p.days=[rd[0]?rd[0].d:null,rd[1]&&np>=2?rd[1].d:null];
+    p.slots=[rd[0]?rd[0].s:null,rd[1]&&np>=2?rd[1].s:null];
+    p.leaders=L;p.cn=np;p.rj=JSON.stringify(rules);selMove=null;
+    p.seed=1+Math.floor(Math.random()*2147483000);
+    bump();savePlanSoon();
+    const ev=res.ev,F=ev.F,left=people.length-F;
+    pvMsg(`모든 인원 ${people.length}명 중 ${F}명을 ${np===1?'1포스':'1·2포스'}에 편성했습니다.${left>0?` 나머지 ${left}명은 대기입니다.`:''}${ev.viol?` 맞추지 못한 조건 ${ev.viol}건.`:' 모든 조건을 충족했습니다.'}`);
+  }else{
+    const inF=new Set(p.parties.slice(0,np).flat());
+    const init=[0,1].map(i=>i<np?p.parties[i].map(n=>mk(n,true)):[]);
+    const people=[...members].filter(n=>!inF.has(n)).map(n=>mk(n,np>=2));
+    const before=p.parties.slice(0,np).reduce((a,x)=>a+x.length,0);
+    if(before>=np*RAID){pvMsg('빈자리가 없습니다.','err');return}
+    if(!people.length){pvMsg('채울 수 있는 대기·미투표 인원이 없습니다.','err');return}
+    const L=[0,1].map(i=>i<np&&p.leaders[i]?p.leaders[i]:null);
+    const res=composeBest(people,rules,L,RAID,np,12,seed,init);
+    /* 이미 놓인 자리는 그대로 두고, 새로 들어온 인원은 빈칸에 순서대로 넣는다 */
+    const lay=[0,1].map(i=>layoutCells(i).map(n=>n||''));
+    let added=0;
+    [0,1].slice(0,np).forEach(pi=>{
+      res.members[pi].map(x=>x.name).filter(n=>!p.parties[pi].includes(n)).forEach(n=>{
+        const k=lay[pi].indexOf('');if(k>=0){lay[pi][k]=n;added++}
+      });
+      p.parties[pi]=lay[pi].filter(Boolean);
+    });
+    p.lay=lay;selMove=null;
+    if(!added){pvMsg('조건에 맞게 채울 수 있는 인원이 없습니다.','err');renderParty();renderPartyAdmin();return}
+    bump();savePlanSoon();
+    const ev=evalRes({members:[0,1].map(i=>(p.parties[i]||[]).map(n=>mk(n,true)))},rules,RAID,np);
+    const total=p.parties.slice(0,np).reduce((a,x)=>a+x.length,0);
+    pvMsg(`빈자리에 ${added}명을 채웠습니다 (현재 ${total}/${np*RAID}명).${ev.viol?` 맞추지 못한 조건 ${ev.viol}건.`:' 모든 조건을 충족했습니다.'}`);
+  }
   renderParty();renderPartyAdmin();
 }
 
@@ -3003,19 +3139,20 @@ function forceCells(pi,editable,day,other){
     const ld=L===n?'<span class="ld">★</span>':'';
     const jj=jobOf(n),okj=JOBS.includes(jj),dj=okj?` data-j="${jj}"`:'',mk=jmHTML(okj?jj:'');
     if(!editable&&!admin)return `<div class="cell fc${mine?' mine':''}"${dj} data-n="${esc(n)}" style="cursor:default">${mk}<span class="cn">${ld}${esc(n)}</span></div>`;
-    const av=availAt(n,day),both=other&&av&&availAt(n,other);
+    const av=!day||availAt(n,day),both=other&&day&&av&&availAt(n,other);
     return `<div class="cell fc${mine?' mine':''}${selMove&&selMove.name===n?' sel':''}"${dj} data-n="${esc(n)}" data-p="${pi}" data-c="${c}">${editable?'<span class="grip" data-drag="1" title="끌어서 이동">⋮</span>':''}${mk}<span class="cn">${ld}${esc(n)}</span>${av?'':`<small class="cb">${ents.get(n)&&anyVis(ents.get(n))?'일정 불가':'미투표'}</small>`}${both?'<small class="cb2">양쪽 가능</small>':''}</div>`;
   }).join('')+'</div>';
 }
 function planText(){
   if(!(plan&&plan.parties))return '';
-  const days=activeDays();
+  const days=pDays();
   const out=[];
-  [0,1].forEach(pi=>{
-    const day=days[pi];if(!day)return;
+  [0,1].slice(0,plan.cn===1?1:2).forEach(pi=>{
+    const day=days[pi];
     const cells=layoutCells(pi);
+    if(!day&&!cells.some(Boolean))return;
     const rows=[cells.slice(0,5),cells.slice(5,10)].map(r=>r.filter(Boolean).join(' ')).filter(Boolean);
-    out.push([`${pi+1}포스 ${D[day.d]}요일 ${lab(day.s)}`].concat(rows).join('\n'));
+    out.push([`${pi+1}포스${day?` ${D[day.d]}요일 ${lab(day.s)}`:''}`].concat(rows).join('\n'));
   });
   return out.join('\n\n');
 }
@@ -3081,9 +3218,11 @@ function renderParty(){
   if(dg&&Date.now()-dg.t0<20000){pendParty=true;return}
   const rec=getRec();
   const composed=!!(plan&&plan.parties);
-  const days=activeDays();
+  const days=pDays();
+  const dlist=days.filter(Boolean);
+  const npShow=composed?(plan.cn===1?1:2):curNP();
+  const slots=[0,1].slice(0,npShow);
   const editable=canEdit();
-  $('pv-copybar').hidden=!composed;
   renderLockBtn();
   if(!admin){
     $('pv-top').innerHTML='';
@@ -3093,11 +3232,11 @@ function renderParty(){
       return;
     }
     const badge=plan.confirmed?'<span class="lock">확정</span>':'<span class="lock draft">조정 중</span>';
-    $('pv-cards').innerHTML=[0,1].map(pi=>{
+    $('pv-cards').innerHTML=slots.map(pi=>{
       const day=days[pi];
-      if(!day)return '';
       const n=plan.parties[pi].length;
-      return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>${D[day.d]}요일 ${lab(day.s)}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,null)}</div>`;
+      if(!day&&!n)return '';
+      return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,null)}</div>`;
     }).join('');
     return;
   }
@@ -3108,24 +3247,25 @@ function renderParty(){
     top+=recBanner(rec).replace('class="plan"','class="plan" style="margin:0 0 10px"');
   }else top+='<p class="plan" style="margin:0 0 10px">아직 투표한 사람이 없습니다</p>';
   if(composed){
-    const same=plan.days&&rec.days.length===days.length&&rec.days.every((x,i)=>days[i]&&x.d===days[i].d&&x.s===days[i].s);
+    const same=plan.days&&rec.days.length===dlist.length&&rec.days.every((x,i)=>dlist[i]&&x.d===dlist[i].d&&x.s===dlist[i].s);
     if(!same)top+='<div class="warnline">현재 추천 요일이 편성한 요일과 다릅니다. 관리자가 "포스 편성"을 다시 누르면 새 추천으로 편성됩니다.</div>';
+    if((plan.cn===1?1:2)!==curNP())top+=`<div class="warnline">포스 모드가 바뀌었습니다. "포스 편성"을 다시 누르면 ${curNP()}포스로 편성됩니다.</div>`;
     if(plan.rj&&plan.rj!==JSON.stringify(rules))top+='<div class="warnline">편성 규칙이 편성 이후에 바뀌었습니다. 다시 편성하면 반영됩니다.</div>';
   }
   $('pv-top').innerHTML=top;
   // 카드
-  const cards=[0,1].map(pi=>{
+  const cards=slots.map(pi=>{
     const day=days[pi];
-    if(!day)return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>가능한 요일 없음</span></div><p class="cand" style="margin:0">투표가 더 필요합니다.</p></div>`;
+    if(!day&&!(composed&&plan.parties[pi].length))return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>가능한 요일 없음</span></div><p class="cand" style="margin:0">투표가 더 필요합니다.</p></div>`;
     if(!composed){
       const cand=[];ents.forEach((b,n)=>{if(b[idxOf(day.d,day.s)])cand.push(n)});
       cand.sort((x,y)=>x.localeCompare(y,'ko'));
       return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>${D[day.d]}요일 ${lab(day.s)}</span><span class="cnt">가능 ${cand.length}명</span></div><p class="cand" style="margin:0 0 6px">편성 전입니다. 이 시간에 가능한 캐릭터:</p><div class="chips">${cand.map(n=>`<span class="nm" style="background:var(--surface2)">${esc(dn(n))}</span>`).join('')}</div></div>`;
     }
     const mem=plan.parties[pi];
-    const other=days[1-pi];
+    const other=npShow===2?days[1-pi]:null;
     const lack=RAID-mem.length;
-    return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>${D[day.d]}요일 ${lab(day.s)}</span>${plan.confirmed?'<span class="lock">확정</span>':''}<span class="cnt">${mem.length}/${RAID}명</span></div>${cardChecks(pi,mem)}<div class="sep"></div>${forceCells(pi,editable,day,other)}${lack>0?`<div class="cand" style="color:var(--danger);margin:6px 0 0">${lack}명 부족</div>`:''}</div>`;
+    return `<div class="pcard" data-pi="${pi}"><div class="ph"><b>${pi+1}포스</b><span>${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${plan.confirmed?'<span class="lock">확정</span>':''}<span class="cnt">${mem.length}/${RAID}명</span></div>${cardChecks(pi,mem)}<div class="sep"></div>${forceCells(pi,editable,day,other)}${lack>0?`<div class="cand" style="color:var(--danger);margin:6px 0 0">${lack}명 부족</div>`:''}</div>`;
   });
   $('pv-cards').innerHTML=cards.join('');
   // 대기
@@ -3135,7 +3275,7 @@ function renderParty(){
     const inP=new Set(plan.parties.flat());
     const cand=[];
     ents.forEach((b,n)=>{if(!inP.has(n)&&anyVis(b))cand.push(n)});
-    const fit=n=>days.some(d=>availAt(n,d));
+    const fit=n=>!dlist.length||dlist.some(d=>availAt(n,d));
     cand.sort((x,y)=>(fit(y)-fit(x))||x.localeCompare(y,'ko'));
     const off=cand.filter(n=>!fit(n)).length;
     const dayList=n=>{const b=ents.get(n);return D.filter((_,d)=>hasDay(b,d)).join('·')};
@@ -3311,9 +3451,10 @@ function done(m){status=m;renderAdmin()}
 function setAdmin(on){
   admin=on;
   if(on)ls.set('regi_admin','1');else{ls.set('regi_admin','');ss.del('regi_admin');JV={};saveJV()}
-  pendReset=null;pendTabDel=false;mgrEdit=null;mgrDel=null;status='';calOpen=false;
+  pendReset=null;pendTabDel=false;pendKind=null;mgrEdit=null;mgrDel=null;status='';calOpen=false;
   renderAdmin();renderMgr();renderMemos();renderJoin();syncCode();
   if(view==='party'){renderParty();renderPartyAdmin()}
+  if(isDay())refreshDay();
 }
 function calHTML(){
   const y=calY,m=calM;
@@ -3344,9 +3485,13 @@ function renderAdmin(){
   if(pendTabDel)h+=`<span class="askt">"${esc(t.title)}" 탭과 투표, 메모, 편성을 모두 삭제할까요? 되돌릴 수 없습니다.</span><button class="danger" data-act="tdel-yes">탭 삭제</button><button data-act="tdel-no">취소</button>`;
   else if(tabs.length>1)h+='<button class="danger" data-act="tdel">현재 탭 삭제</button>';
   else h+='<span class="lbl">탭은 최소 1개가 필요합니다</span>';
-  h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div></div>';
+  h+='<button data-act="alogout" style="margin-left:auto">관리자 나가기</button></div>';
+  {const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck;
+   h+=`<div class="row" style="margin:8px 0 0"><span class="lbl">투표 방식 변경</span><select id="tk2" aria-label="현재 탭 투표 방식">${Object.keys(KINDS).map(k=>`<option value="${k}"${sk===k?' selected':''}>${KINDS[k]}${k===ck?' (현재)':''}</option>`).join('')}</select>`+
+   (pendKind&&pendKind!==ck?`<span class="askt">"${t.title}" 탭을 "${KINDS[pendKind]}" 방식으로 바꿀까요? 참여자와 투표 기록은 그대로 두고 화면만 바뀝니다. 방식마다 체크하는 칸이 달라 이전 방식의 체크는 보이지 않을 수 있으며, 다시 돌아오면 되살아납니다.</span><button class="danger" data-act="tk-yes">바꾸기</button><button data-act="tk-no">취소</button>`:'<button data-act="tk-ask">방식 변경</button>')+`</div>`}
+  h+='</div>';
   {const jc=tabCode(t),okN=[...members].filter(allowedChar).length;
-   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button><span class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 코드를 입력해 참여한 캐릭터도 허용으로 표시됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 코드를 입력해야 하고, 직접 허용한 캐릭터는 유지됩니다. 개별 허용·해제는 아래 참여자 관리에서 합니다.</span></div></div>`}
+   h+=`<div class="sec"><span class="lbl">참여 코드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 숫자 1~4자리 · 코드가 없으면 누구나 참여</span></span><div class="row" style="margin:0"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'참여 코드'}" aria-label="참여 코드" style="width:110px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}<span class="okgrp" style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button></span></div><p class="lbl" style="margin:8px 0 0">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 개별 허용·해제는 아래 참여자 관리에서 합니다.</p></div>`}
   if(kindOf(t)==='hq'){const np=hqNPOf(t);h+=`<div class="sec"><span class="lbl">본부 모드 <span style="font-weight:400;color:var(--text2)">· 현재 탭 · 한 사람의 캐릭터 한도와 포스 수가 함께 바뀝니다</span></span><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="sec"><span class="lbl">시간표 표시 시간</span><div class="row" style="margin:0"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label><span class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</span></div></div>';
   h+='<div class="sec"><span class="lbl">투표·메모·편성 초기화 (새 주 시작)</span><div class="row" style="margin:0">';
@@ -3371,6 +3516,7 @@ $('adm').addEventListener('input',e=>{
 });
 $('adm').addEventListener('change',e=>{
   if(e.target.id==='tk'){tkVal=['vote','day','hq'].includes(e.target.value)?e.target.value:'force';return}
+  if(e.target.id==='tk2'){tk2Val=KINDS[e.target.value]?e.target.value:null;if(pendKind){pendKind=null;renderAdmin()}return}
   if(admin&&(e.target.id==='cal-y'||e.target.id==='cal-m')){
     const y=+$('cal-y').value,m=+$('cal-m').value;
     if(y>=CALY0&&y<=CALY1&&m>=0&&m<=11){calY=y;calM=m;renderAdmin()}
@@ -3409,6 +3555,21 @@ $('adm').addEventListener('click',async e=>{
       }else{
         await ad.renameTab(tabId,v);tnVal='';done('탭 이름을 바꿨습니다.');
       }
+      return;
+    }
+    if(act==='tk-ask'){
+      const k=KINDS[tk2Val]?tk2Val:kindOf(t);
+      if(k===kindOf(t)){setErrMsg('이미 "'+KINDS[k]+'" 방식입니다. 바꿀 방식을 먼저 선택하세요.');return}
+      pendKind=k;status='';renderAdmin();return;
+    }
+    if(act==='tk-no'){pendKind=null;renderAdmin();return}
+    if(act==='tk-yes'){
+      const k=pendKind;
+      if(!KINDS[k]||k===kindOf(t)){pendKind=null;renderAdmin();return}
+      flushAll();
+      await ad.setTabKind(t.id,k);
+      pendKind=null;tk2Val=null;
+      done('"'+t.title+'" 탭을 "'+KINDS[k]+'" 방식으로 바꿨습니다. 참여자와 투표 기록은 그대로입니다.');
       return;
     }
     if(act==='hp2'||act==='hp3'||act==='hp4'||act==='hp5'){
@@ -3526,7 +3687,7 @@ function renderMgr(){
   const w=$('mgr-body');
   if(w.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const list=mgrNames();
-  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 허용된 캐릭터는 이 탭에 참여 코드가 있어도 코드 없이 참여합니다. 코드를 입력해 참여한 캐릭터도 "✓ 허용"으로 표시되며, "허용 해제"를 누르면 코드 참여도 함께 해제됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 코드를 입력해야 하고, "허용"을 눌러 직접 허용한 캐릭터는 그대로 유지됩니다.</p>${ownerGroupsHtml()}<div class="pl">`;
+  let h=`<p class="lbl" style="margin:0 0 8px">${esc(curTab()?curTab().title:'')} 탭의 로그인 캐릭터 ${list.length}명 · 이름 수정과 직업 변경은 모든 탭에 적용되고, 삭제는 이 탭에서만 적용됩니다. 이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 처음 접속하는 기기에서는 본인 캐릭터 확인과 별개로 참여 코드를 입력해야 합니다. 단, 관리자가 "허용"을 눌러 허용한 캐릭터는 코드 없이 참여하며 코드를 바꿔도 유지됩니다. 코드를 입력해 참여한 캐릭터도 "✓ 허용"으로 표시되고, "허용 해제"를 누르면 코드 참여도 함께 해제됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 입력해야 합니다.</p>${ownerGroupsHtml()}<div class="pl">`;
   list.forEach(n=>{
     const j=jobOf(n);
     if(mgrEdit===n)h+=`<span class="pi"><input id="men" type="text" maxlength="20" value="${esc(n)}" style="width:120px;min-height:30px;padding:3px 8px"><select id="mjob" style="min-height:30px">${jobOpts(j||'',true)}</select><button data-mg="save" data-n="${esc(n)}">저장</button><button data-mg="no">취소</button></span>`;
