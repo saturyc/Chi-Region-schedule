@@ -334,7 +334,10 @@ details p{margin:8px 0 0}
 .hqc .hqjob{flex:0 0 auto;min-height:32px;padding:3px 6px;max-width:100%;font-size:13px}
 .hqm{table-layout:fixed}
 .hqm th:first-child,.hqm td:first-child{width:30px;text-align:center;padding-left:2px;padding-right:2px}
-.hqm.c2{min-width:240px}.hqm.c3{min-width:340px}.hqm.c4{min-width:450px}.hqm.c5{min-width:560px}
+.hqm th:nth-child(2),.hqm td:nth-child(2){width:46px;padding-left:3px;padding-right:3px;text-align:center}
+input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px 1px;text-align:center;font-size:13px}
+.hqsv::placeholder{font-size:11px}
+.hqm.c2{min-width:290px}.hqm.c3{min-width:390px}.hqm.c4{min-width:500px}.hqm.c5{min-width:610px}
 .hqm.c4 .hqc .hqin{flex-basis:80px}
 .hqm.c5 .hqc{flex-direction:column;align-items:stretch;gap:3px}
 .hqm.c5 .hqc .hqin{flex:none;width:100%;min-width:0;font-size:13px;padding:4px 5px}
@@ -488,7 +491,8 @@ body.widep .wrap{max-width:1120px}
 .hqe td{overflow:hidden}
 .hqe td:first-child{text-overflow:ellipsis}
 .rno{display:inline-block;min-width:20px;margin-right:6px;text-align:right;font-weight:600;color:var(--text3)}
-.hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle;color:#ffe9b3;border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#b9801a,#f0b94d 30%,#fff0b8 50%,#f0b94d 70%,#b9801a) border-box;box-shadow:0 0 6px rgba(240,185,77,.2)}
+.hqe th .hqcp:hover{color:#fff6d8;background:linear-gradient(var(--surface2),var(--surface2)) padding-box,linear-gradient(135deg,#b9801a,#f0b94d 30%,#fff0b8 50%,#f0b94d 70%,#b9801a) border-box;box-shadow:0 0 9px rgba(240,185,77,.35)}
 .hqe .jq{max-width:calc(100% - 28px);width:var(--jqw,auto)}
 .hqe .jq>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
@@ -2709,6 +2713,9 @@ function hqCompose(){
 }
 /* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(직접 입력, 로그인 캐릭터와 무관) 또는 직업(검성/검 등) */
 const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0]});
+const normSv=x=>[...Array(10)].map((_,r)=>{const v=Array.isArray(x)&&typeof x[r]==='string'?x[r].replace(/[\[\]\/\s]/g,'').slice(0,3):'';return v});
+/* 닉네임[서버] 표기: 닉네임이 이미 ]로 끝나면(직접 [서버]를 적은 경우) 그대로 둔다 */
+const hqFull=d=>{const n=d.name||d.label||'';return d.srv&&!/\]$/.test(n)?`${n}[${d.srv}]`:n};
 const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3,4].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
 /* 직접구성 한 칸의 값: "닉네임/직업"(직업을 고른 경우) 또는 "닉네임"(예전 입력은 직업 이름 하나만 적은 것도 있음) */
 const HQM_JOBNAME=t=>JOBS.includes(t)?t:JOBS.includes(t+'성')?t+'성':'';
@@ -2741,9 +2748,13 @@ function hqDescName(n,h){
   const off=!!(h&&p&&!p.b[idxOf(h.d,h.s)]);
   return {id:n,name:n,label:dn(n),job:jobOf(n)||'',main:!!p&&p.mainsAll.includes(n),mine:chars.includes(n),title:p?`${dn(p.main)} 님의 캐릭터`:'',pk:p?p.key:n,off,nov:!!p&&!anyVis(p.b)};
 }
-function hqDescMap(rows){
+function hqDescMap(rows,sv){
   const m=new Map();
-  hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>m.set(c.id,{id:c.id,name:c.nick,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:`${p.row+1}번 사람`,pk:'r'+p.row})));
+  hqmPeople(rows,5).forEach(p=>p.chars.forEach((c,i)=>{
+    const d={id:c.id,name:c.nick,label:c.label,job:c.job,main:i===0,mine:false,unknown:!!c.unknown,title:'',pk:'r'+p.row,srv:(sv&&sv[p.row])||''};
+    d.full=hqFull(d);d.dlabel=c.job?`${d.full}(${jshort(c.job)})`:d.full;
+    m.set(c.id,d);
+  }));
   return m;
 }
 const hqDescOf=id=>hqDescName(id,plan&&plan.hq);
@@ -2770,7 +2781,7 @@ const hqCellHTML=(d,k,c,ed)=>{
   const dj=ok?` data-j="${d.job}"`:'';
   const sel=ed&&selHq&&selHq.name===d.id;
   const sub=d.unknown?'<small class="cb">직업 확인</small>':`<small class="cs">${ok?d.job:'직업 미등록'}${d.off?`<span class="cb">${d.nov?'미투표':'일정 불가'}</span>`:''}</small>`;
-  return `<div class="cell hq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}${sel?' sel':''}"${dj}${pos}${ed?` data-n="${esc(d.id)}"`:''} title="${esc(d.title||'')}" style="cursor:${ed?'grab':'default'}">${jmHTML(ok?d.job:'')}<span class="ci"><span class="cn">${esc(d.name||d.label)}</span>${sub}</span>${d.main?'<em class="mt">본</em>':''}</div>`;
+  return `<div class="cell hq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}${sel?' sel':''}"${dj}${pos}${ed?` data-n="${esc(d.id)}"`:''} title="${esc(hqFull(d)+(d.title?' · '+d.title:''))}" style="cursor:${ed?'grab':'default'}">${jmHTML(ok?d.job:'')}<span class="ci"><span class="cn">${esc(hqFull(d))}</span>${sub}</span>${d.main?'<em class="mt">본</em>':''}</div>`;
 };
 /* 서폿 표기: 치유·호법을 줄이지 않고 전체 이름으로(둘 다 있으면 둘 다), 같은 직업이 여럿이면 ×N */
 const supTxt=a=>{const c={};a.forEach(d=>{c[d.job]=(c[d.job]||0)+1});return ['치유성','호법성'].filter(j=>c[j]).map(j=>j.replace(/성$/,'')+(c[j]>1?'×'+c[j]:'')).join(', ')};
@@ -2803,13 +2814,13 @@ function hqCardsHTML(g,desc,ed){
 }
 function hqChipHTML(id,d,ed,tag,off){
   const sel=ed&&selHq&&selHq.name===id;
-  return `<span class="wchip${off?' off':''}${sel?' sel':''}"${ed?` data-n="${esc(id)}" data-p="${tag}"`:''} title="${esc(d.title||'')}">${esc(d.label)}<em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em></span>`;
+  return `<span class="wchip${off?' off':''}${sel?' sel':''}"${ed?` data-n="${esc(id)}" data-p="${tag}"`:''} title="${esc(d.full||d.label)}${d.title?' · '+esc(d.title):''}">${esc(d.dlabel||d.label)}<em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em></span>`;
 }
 const HQ_HINT='<p class="hintline" style="margin:0 0 8px">칸 어디든 끌어서 옮기거나, 눌러서 선택한 뒤 옮길 칸(빈칸 포함)이나 바꿀 사람을 누르세요. 포스 밖으로 빼려면 대기·제외 칸으로 옮기세요. 터치 화면은 0.25초 길게 누르면 끌립니다.</p>';
 const jpHTML=d=>{
   if(!d)return '<span class="lbl">쉼</span>';
   const ok=JOBS.includes(d.job);
-  return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''}>${jmHTML(ok?d.job:'')}<span>${esc(d.name||d.label)}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
+  return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''} title="${esc(hqFull(d))}">${jmHTML(ok?d.job:'')}<span data-nick="${esc(d.name||d.label)}">${esc(hqFull(d))}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
 };
 function hqText(){
   const h=plan&&plan.hq;if(!h)return '';
@@ -2978,7 +2989,7 @@ $('hqview').addEventListener('click',e=>{
   const a=b.dataset.hq;
   if(a==='cpk'){
     const k=+b.dataset.k,lab=b.textContent;
-    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?n.textContent.trim():''}).filter(Boolean);
+    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?(n.dataset.nick!=null?n.dataset.nick:n.textContent).trim():''}).filter(Boolean);
     if(!names.length)return;
     const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
     copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
@@ -4321,14 +4332,14 @@ PAGE_HOOKS.arcana=()=>{
 /* ---------- 본부 포스편성 도우미 (이 기기에만 저장 · 인원체크 + 본1·부1~4 직접편성) ---------- */
 const HH_KEY='regi_hqh_v1';
 function hhLoad(){
-  const h={m:3,in:normRows(null),res:null,chk:normChk(null)};
+  const h={m:3,in:normRows(null),sv:normSv(null),res:null,chk:normChk(null)};
   let o=null;try{o=JSON.parse(ls.get(HH_KEY,'null'))}catch(e){}
   if(o&&typeof o==='object'){
     if(o.m==='chk'||[2,3,4,5].includes(o.m))h.m=o.m;
-    h.in=normRows(o.in);h.chk=normChk(o.chk);
+    h.in=normRows(o.in);h.sv=normSv(o.sv);h.chk=normChk(o.chk);
     const r=o.res;
     if(r&&Array.isArray(r.g)&&r.g.length>=2&&r.g.length<=5&&r.g.every(a=>Array.isArray(a)&&a.length===10&&a.every(x=>typeof x==='string')))
-      h.res={rows:normRows(r.rows),seed:Number.isInteger(r.seed)?r.seed:0,g:r.g.map(a=>a.slice())};
+      h.res={rows:normRows(r.rows),sv:normSv(r.sv),seed:Number.isInteger(r.seed)?r.seed:0,g:r.g.map(a=>a.slice())};
   }
   return h;
 }
@@ -4344,7 +4355,7 @@ function hhCompose(){
   if(!P.length){hhSay('입력된 캐릭터가 없습니다. 닉네임을 입력하세요.','err');return}
   const seed=HH.res?HH.res.seed+1:1;
   const res=hqSolve(P.map(p=>({chars:p.chars.map((c,i)=>({job:c.job,main:i===0}))})),seed,NP);
-  HH.res={rows:rows.map(r=>r.slice()),seed,g:res.posses.map(ps=>hqCells(ps,o=>P[o.p].chars[o.c].id))};
+  HH.res={rows:rows.map(r=>r.slice()),sv:normSv(HH.sv),seed,g:res.posses.map(ps=>hqCells(ps,o=>P[o.p].chars[o.c].id))};
   hhSave();hhPend=null;selHq=null;
   hhSay(`${P.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
 }
@@ -4357,10 +4368,11 @@ function hhInputHTML(){
     const opts='<option value="">직업</option>'+JOBS.map(j=>`<option value="${j}"${s.job===j?' selected':''}>${j}</option>`).join('');
     return `<td><div class="hqc"><input type="text" class="hqin" data-r="${ri}" data-c="${ci}" maxlength="20" autocomplete="off" placeholder="${ri+1}번-캐릭터${ci+1}" aria-label="${ri+1}번 ${nm[ci]} 닉네임" value="${esc(s.nick)}"><select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select></div></td>`;
   };
-  const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
+  const sv=normSv(HH.sv);
+  const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td><td class="hqsvc"><input type="text" class="hqsv" data-r="${ri}" maxlength="3" autocomplete="off" placeholder="서버" aria-label="${ri+1}번 서버" value="${esc(sv[ri])}"></td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!HH.res;
   const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(has?(hhPend==='res'?'<span class="askt">편성 결과를 지울까요?</span><button class="danger" data-hh="mclear-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mclear">결과 지우기</button>'):'')+(hhPend==='rows'?'<span class="askt">입력한 내용을 모두 지울까요?</span><button class="danger" data-hh="mrows-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="mrows">입력 지우기</button>');
-  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 번호 옆 칸에 서버(3글자까지), 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요</span></h3><div class="hqtw"><table class="hqt hqm c${NC}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
 }
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
@@ -4369,8 +4381,8 @@ function hhOutHTML(){
   let top='';
   const P=hqmPeople(r.rows),np=hhNP();
   if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
-  if(JSON.stringify(normRows(HH.in))!==JSON.stringify(r.rows))top+='<div class="warnline">입력이 편성한 뒤에 바뀌었습니다. "포스 편성"을 다시 누르면 반영됩니다. (직접 옮긴 배치는 다시 편성하면 새로 계산됩니다)</div>';
-  const map=hqDescMap(r.rows);
+  if(JSON.stringify([normRows(HH.in),normSv(HH.sv)])!==JSON.stringify([r.rows,normSv(r.sv)]))top+='<div class="warnline">입력이 편성한 뒤에 바뀌었습니다. "포스 편성"을 다시 누르면 반영됩니다. (직접 옮긴 배치는 다시 편성하면 새로 계산됩니다)</div>';
+  const map=hqDescMap(r.rows,r.sv);
   const desc=id=>map.get(id)||{id,label:id,job:'',main:false,pk:id};
   let body=hqCardsHTML(r.g,desc,true);
   const at=(p,k)=>{const c=p.chars.find(c=>r.g[k].includes(c.id));return c?map.get(c.id):null};
@@ -4456,7 +4468,7 @@ function hhApplyMove(src,tgt){
 const hhDragCfg={
   canEdit:()=>page==='hqh'&&HH.m!=='chk'&&!!HH.res,
   srcOf:el=>el.dataset.hk!=null?{name:el.dataset.n,k:+el.dataset.hk,c:+el.dataset.hc}:{name:el.dataset.n,w:true},
-  label:s=>{const d=HH.res&&hqDescMap(HH.res.rows).get(s.name);return d?d.label:s.name},
+  label:s=>{const d=HH.res&&hqDescMap(HH.res.rows,HH.res.sv).get(s.name);return d?d.dlabel:s.name},
   targetAt:hqTargetAt,
   drop:(src,t)=>{selHq=null;hhApplyMove(src,t);hhRender()}
 };
@@ -4473,6 +4485,14 @@ $('hhview').addEventListener('input',e=>{
     const i=+t.dataset.i,k=+t.dataset.k;
     if(!(i>=0&&i<10)||k!==0)return;
     HH.chk=normChk(HH.chk);HH.chk[i][0]=t.value.slice(0,20);HH.chk[i][1]='';hhSave();
+    return;
+  }
+  if(t.classList.contains('hqsv')){
+    const i=+t.dataset.r;if(!(i>=0&&i<10))return;
+    const v=t.value.replace(/[\[\]\/\s]/g,'').slice(0,3);
+    if(v!==t.value)t.value=v;
+    const sv=normSv(HH.sv);sv[i]=v;HH.sv=sv;hhSave();
+    $('hh-out').innerHTML=hhOutHTML();
     return;
   }
   if(!(t.classList.contains('hqin')||t.classList.contains('hqjob')))return;
@@ -4513,7 +4533,7 @@ $('hhview').addEventListener('click',e=>{
   const a=b.dataset.hh;
   if(a==='cpk'){
     const k=+b.dataset.k,lab=b.textContent;
-    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?n.textContent.trim():''}).filter(Boolean);
+    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?(n.dataset.nick!=null?n.dataset.nick:n.textContent).trim():''}).filter(Boolean);
     if(!names.length)return;
     const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
     copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
@@ -4525,7 +4545,7 @@ $('hhview').addEventListener('click',e=>{
   if(a==='mrows'){hhPend='rows';hhRender(true);return}
   if(a==='clear-no'){hhPend=null;hhRender(true);return}
   if(a==='mclear-yes'){HH.res=null;hhPend=null;hhSave();hhRender(true);return}
-  if(a==='mrows-yes'){HH.in=normRows(null);hhPend=null;hhSave();hhRender(true);return}
+  if(a==='mrows-yes'){HH.in=normRows(null);HH.sv=normSv(null);hhPend=null;hhSave();hhRender(true);return}
 });
 PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
 
