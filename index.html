@@ -411,6 +411,15 @@ button.mini{padding:3px 10px;min-height:28px;font-size:12.5px}
 #pv-lock[data-pa="unlock"]:hover{background:var(--warn-bg)}
 #pv-lock[hidden]{display:none}
 .lockhint{font-size:11px;color:var(--text3);opacity:.85;text-align:right;margin:-2px 2px 10px;line-height:1.4}
+.lockrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-2px 2px 10px}
+.lockrow .lockhint{margin:0 0 0 auto}
+.svs{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.svs .svl{font-size:11px;color:var(--text3);margin-right:2px}
+.svs button.sv{min-height:0;height:26px;width:30px;padding:0;font-size:12.5px;font-weight:600;border-radius:7px;color:var(--text2)}
+.svs button.sv.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-btn)}
+.svs button.sv:disabled{opacity:.35;cursor:default}
+.svs .askt{font-size:12px}
+.svs button.sm{min-height:0;height:26px;padding:0 10px;font-size:12px}
 .lockhint[hidden]{display:none}
 .cbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .cbx[hidden]{display:none}
@@ -721,7 +730,7 @@ html.lbx-open{overflow:hidden}
       </div>
       <div id="pv-msgwrap" class="pmsg" style="margin:0 0 8px"></div>
       <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-all" hidden title="이 투표의 모든 인원(대기·미투표 포함)으로 편성합니다. 이미 편성된 경우 빈자리만 채웁니다">모든인원 포스편성</button><button id="pv-lock" data-pa="lock" hidden>확정</button><button id="pv-copy">복사하기</button></div>
-      <p class="lockhint" id="pv-lockhint" hidden>확정하면 참여 인원에게 '확정'으로, 확정 전엔 '조정 중'으로 보입니다.</p>
+      <div class="lockrow" id="pv-lockrow" hidden><span class="svs" id="pv-saves"></span><p class="lockhint" id="pv-lockhint" hidden>확정 시 최대 3개까지 저장됩니다.</p></div>
       <div class="cbx" id="cbx" hidden role="dialog" aria-modal="true" aria-label="편성 복사"><div class="cbx-in"><p id="cbx-p">이 환경에서는 자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.</p><textarea id="cbx-t" readonly rows="9"></textarea><div class="cbx-b"><button id="cbx-sel">전체 선택</button><button id="cbx-x">닫기</button></div></div></div>
       <div class="parties" id="pv-cards"></div>
       <div class="wait" id="pv-wait"></div>
@@ -1232,6 +1241,9 @@ function demoAdapter(){
   const nEnt=t=>{persist();(entSubs.get(t)||new Set()).forEach(cb=>cb(entList(t)))};
   const nMemo=t=>{persist();(memoSubs.get(t)||new Set()).forEach(cb=>cb(memoList(t)))};
   const nPlan=t=>{persist();(planSubs.get(t)||new Set()).forEach(cb=>cb(plans[t]))};
+  const psv={},psvSubs=new Map();
+  const psvList=t=>Object.keys(psv[t]||{}).map(n=>({slot:+n,json:psv[t][n]}));
+  const nPsv=t=>(psvSubs.get(t)||new Set()).forEach(cb=>cb(psvList(t)));
   const nProf=()=>{persist();profSubs.forEach(cb=>cb(profList()))};
   const memList=t=>[...(members[t]||new Set())].map(name=>({name,main:!!(mains[t]&&mains[t].has(name)),off:!!(offs[t]&&offs[t].has(name)),ok:!!(oks[t]&&oks[t].has(name)),cv:cvs[t]&&typeof cvs[t][name]==='string'?cvs[t][name]:null}));
   const nMem=t=>{persist();(memSubs.get(t)||new Set()).forEach(cb=>cb(memList(t),{fromCache:false}))};
@@ -1247,6 +1259,9 @@ function demoAdapter(){
     subscribeEntries:(t,cb)=>sub(entSubs,t,cb,()=>entList(t)),
     subscribeMemos:(t,cb)=>sub(memoSubs,t,cb,()=>memoList(t)),
     subscribePlan:(t,cb)=>sub(planSubs,t,cb,()=>plans[t]),
+    subscribePlanSaves:(t,cb)=>sub(psvSubs,t,cb,()=>psvList(t)),
+    async getPlanSaves(t){return psvList(t)},
+    async savePlanSlot(t,n,json){(psv[t]||(psv[t]={}))[n]=json;nPsv(t)},
     subscribeMembers(t,cb){if(!memSubs.has(t))memSubs.set(t,new Set());memSubs.get(t).add(cb);setTimeout(()=>cb(memList(t),{fromCache:false}),0);return()=>memSubs.get(t).delete(cb)},
     async saveMember(t,name,main,off,ok,cv){(members[t]||(members[t]=new Set())).add(name);if(typeof main==='boolean'){const m=mains[t]||(mains[t]=new Set());if(main)m.add(name);else m.delete(name)}if(typeof off==='boolean'){const o=offs[t]||(offs[t]=new Set());if(off)o.add(name);else o.delete(name)}if(typeof ok==='boolean'){const k=oks[t]||(oks[t]=new Set());if(ok)k.add(name);else k.delete(name)}if(typeof cv==='string'){(cvs[t]||(cvs[t]={}))[name]=cv}nMem(t)},
     async deleteMember(t,name){if(members[t])members[t].delete(name);if(mains[t])mains[t].delete(name);if(offs[t])offs[t].delete(name);if(oks[t])oks[t].delete(name);if(cvs[t])delete cvs[t][name];nMem(t)},
@@ -1269,7 +1284,7 @@ function demoAdapter(){
     async savePlan(t,json){plans[t]=json;nPlan(t)},
     async getPlan(t){return plans[t]||null},
     async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set();cvs[t]={}}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
-    async deleteTab(t){const i=tabsData.findIndex(x=>x.id===t);if(i>=0)tabsData.splice(i,1);delete ent[t];delete memo[t];delete plans[t];delete members[t];delete mains[t];delete offs[t];delete oks[t];delete cvs[t];nTabs()},
+    async deleteTab(t){const i=tabsData.findIndex(x=>x.id===t);if(i>=0)tabsData.splice(i,1);delete ent[t];delete memo[t];delete plans[t];delete psv[t];delete members[t];delete mains[t];delete offs[t];delete oks[t];delete cvs[t];nTabs()},
     async addTab(title,order,hue,kind,jc){const id='t'+Date.now();tabsData.push(Object.assign({id,title,order,hue},kind==='vote'||kind==='hq'||kind==='day'?{kind}:{},jc?{jc:String(jc)}:{}));ent[id]=new Map();memo[id]=new Map();plans[id]=null;members[id]=new Set();nTabs();return id},
     async renameTab(id,title){tabsData.find(t=>t.id===id).title=title;nTabs()},
     async setTabHp(id,hp){tabsData.find(t=>t.id===id).hp=hp;nTabs()},
@@ -1290,6 +1305,7 @@ async function firebaseAdapter(onErr){
   const id=n=>encodeURIComponent(n);
   const jcol=m=>m&&m!=='tip'?'comments_'+m:'comments';
   const planDoc=t=>F.doc(db,'tabs',t,'plan','current');
+  const savedOf=snap=>snap.docs.filter(d=>/^saved[1-3]$/.test(d.id)).map(d=>({slot:+d.id.slice(5),json:d.data().json}));
   return {
     label:'실시간 연결됨',
     subscribeTabs(cb){
@@ -1339,11 +1355,15 @@ async function firebaseAdapter(onErr){
     deleteProfile:name=>F.deleteDoc(F.doc(db,'profiles',id(name))),
     saveSettings:json=>F.setDoc(F.doc(db,'config','party'),{json}),
     savePlan:(t,json)=>F.setDoc(planDoc(t),{json,updatedAt:F.serverTimestamp()}),
+    subscribePlanSaves:(t,cb)=>F.onSnapshot(F.collection(db,'tabs',t,'plan'),snap=>cb(savedOf(snap)),onErr),
+    async getPlanSaves(t){return savedOf(await F.getDocs(F.collection(db,'tabs',t,'plan')))},
+    savePlanSlot:(t,n,json)=>F.setDoc(F.doc(db,'tabs',t,'plan','saved'+n),{json,updatedAt:F.serverTimestamp()}),
     async getPlan(t){const s=await F.getDoc(planDoc(t));return s.exists()?s.data().json:null},
     async clearTab(t,withMembers){
       const cols=['entries','memos','plan'];if(withMembers)cols.push('members');
       const snaps=await Promise.all(cols.map(c=>F.getDocs(F.collection(db,'tabs',t,c))));
-      const docs=snaps.flatMap(s=>s.docs);
+      // 투표 초기화(withMembers 없음)에서는 저장해 둔 포스편성(saved1~3)을 남긴다. 투표를 삭제할 때만 함께 지운다.
+      const docs=snaps.flatMap(s=>s.docs).filter(d=>withMembers||!/\/plan\/saved[1-3]$/.test(d.ref.path));
       for(let i=0;i<docs.length;i+=400){
         const b=F.writeBatch(db);
         docs.slice(i,i+400).forEach(d=>b.delete(d.ref));
@@ -1369,6 +1389,7 @@ let adResolve,adReject;
 const adReady=new Promise((a,b)=>{adResolve=a;adReject=b});
 adReady.catch(()=>{});
 let tabs=[],tabId=null,ents=new Map(),unsubE=null,unsubM=null,unsubP=null;
+let unsubSv=null,saves=[],pendLoad=null;  /* 확정해 둔 포스편성(최대 3개) 목록과 불러오기 확인 대기 번호 */
 let memos=[],memosTab=null,memoDraft=false,pendMemoDel=null;
 let tabChars={};try{tabChars=JSON.parse(ls.get('regi_tc','{}'))||{}}catch(e){tabChars={}}
 let tabCi={};try{tabCi=JSON.parse(ls.get('regi_tci','{}'))||{}}catch(e){tabCi={}}
@@ -2040,6 +2061,61 @@ function onPlan(json){
   if(view==='party'){renderParty();renderPartyAdmin()}
   else refresh();
 }
+/* ---------- 확정한 포스편성 저장(최대 3개) / 불러오기 ---------- */
+const SNAP_KEYS=['leaders','days','slots','override','ovt','parties','lay','np','cn','rj','seed','dt','dd'];
+const planSnap=p=>{const o={};SNAP_KEYS.forEach(k=>{o[k]=p[k]});return o};
+/* 같은 편성인지 비교(편성 결과 문구·무작위 시드는 제외) */
+const snapKey=o=>JSON.stringify([o.parties,o.lay,o.days,o.slots,o.leaders,o.override,o.ovt,o.np,o.cn,o.dt,o.dd]);
+function parseSave(r){try{const o=JSON.parse(r.json);if(o&&o.p&&Array.isArray(o.p.parties))return {slot:r.slot,sv:+o.sv||0,p:o.p}}catch(e){}return null}
+function onSaves(list){saves=(list||[]).map(parseSave).filter(Boolean).sort((a,b)=>a.slot-b.slot);renderSaves()}
+const curKey=()=>plan&&plan.parties?snapKey(planSnap(plan)):null;
+function renderSaves(){
+  const row=$('pv-lockrow'),w=$('pv-saves');if(!row||!w)return;
+  const show=!!(admin&&view==='party');
+  row.hidden=!show;if(!show)return;
+  if(pendLoad!=null){
+    w.innerHTML=`<span class="askt">현재 편성은 저장되어 있지 않아 사라집니다. ${pendLoad}번을 불러올까요?</span><button type="button" class="sm" data-sva="yes">불러오기</button><button type="button" class="sm" data-sva="no">취소</button>`;
+    return;
+  }
+  const ck=curKey();
+  w.innerHTML='<span class="svl">저장</span>'+[1,2,3].map(n=>{
+    const s=saves.find(x=>x.slot===n),on=!!(s&&ck&&snapKey(s.p)===ck);
+    const d=s&&s.sv?new Date(s.sv):null;
+    const tt=s?`${n}번 · ${d?`${d.getMonth()+1}.${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())} 저장`:'저장됨'}`:`${n}번 · 비어 있음`;
+    return `<button type="button" class="sv${on?' on':''}" data-sv="${n}"${s?'':' disabled'} aria-pressed="${on}" aria-label="저장된 포스편성 ${n}번 불러오기${s?'':' (비어 있음)'}" title="${tt}">${n}</button>`;
+  }).join('');
+}
+/* 확정할 때 호출: 빈 번호에 저장, 3개가 다 찼으면 가장 오래된 번호를 덮어쓴다. 이미 같은 편성이 저장돼 있으면 그 번호의 저장 시각만 갱신 */
+async function saveConfirmed(){
+  const tid=tabId;if(!plan||!plan.parties)return;
+  const snap=planSnap(plan),key=snapKey(snap);
+  let cur=saves;
+  try{cur=(await ad.getPlanSaves(tid)).map(parseSave).filter(Boolean)}catch(e){}
+  let slot,note='';
+  const same=cur.find(x=>snapKey(x.p)===key);
+  if(same){slot=same.slot;note=' (같은 편성이 이미 저장되어 있습니다.)'}
+  else{
+    const used=new Set(cur.map(x=>x.slot));
+    slot=[1,2,3].find(n=>!used.has(n));
+    if(!slot){slot=cur.slice().sort((a,b)=>a.sv-b.sv||a.slot-b.slot)[0].slot;note=' (가장 오래된 저장을 대체했습니다.)'}
+  }
+  const json=JSON.stringify({sv:Date.now(),p:snap});
+  try{
+    if(json.length>7900)throw new Error('too large');
+    await ad.savePlanSlot(tid,slot,json);
+    if(tid===tabId)pvMsg(`확정했습니다. 포스편성 ${slot}번에 저장했습니다.${note}`);
+  }catch(e){if(tid===tabId)pvMsg('확정했지만 저장 목록에 담지 못했습니다. 연결을 확인하세요.','err')}
+}
+function doLoadSave(n){
+  const s=saves.find(x=>x.slot===n);if(!s||!admin)return;
+  const o=parsePlan(JSON.stringify(Object.assign({},s.p,{confirmed:true})));
+  if(!o||!o.parties){pvMsg('저장된 편성을 불러오지 못했습니다.','err');return}
+  const cur=ensurePlan();
+  o.hq=cur.hq;o.chk=cur.chk;o.hqo=cur.hqo;
+  plan=o;selMove=null;pendClearPlan=false;pendLoad=null;bump();savePlanSoon();
+  pvMsg(`포스편성 ${n}번을 불러왔습니다.`);
+  renderParty();renderPartyAdmin();
+}
 /* 일반투표(시간·요일) 탭에서는 '포스 편성' 보기를 숨기고, 그 화면에 있었다면 내 체크로 돌린다 */
 function syncKind(){
   const k=kindOf(curTab());
@@ -2053,8 +2129,9 @@ function selectTab(id){
   if(unsubE){unsubE();unsubE=null}
   if(unsubM){unsubM();unsubM=null}
   if(unsubP){unsubP();unsubP=null}
+  if(unsubSv){unsubSv();unsubSv=null}
   if(unsubMb){unsubMb();unsubMb=null}
-  ents=new Map();plan=null;bump();selMove=null;pendClearPlan=false;
+  ents=new Map();plan=null;saves=[];pendLoad=null;bump();selMove=null;pendClearPlan=false;
   members=new Set();membersLoaded=false;mainSet=new Set();offSet=new Set();okSet=new Set();cvMap=new Map();revSet=new Set();
   chars=tabChars[id]||(tabChars[id]=[]);ci=Math.min(tabCi[id]||0,Math.max(chars.length-1,0));
   act=new Set(tabAct[id]||[]);
@@ -2074,6 +2151,7 @@ function selectTab(id){
   renderMemos();fillMemoInput();
   unsubM=ad.subscribeMemos(id,list=>{if(tabId===id)onMemos(list,id)});
   unsubP=ad.subscribePlan(id,onPlan);
+  unsubSv=ad.subscribePlanSaves(id,onSaves);
   if(admin&&!$('adm').hidden)renderAdmin();
   renderMgr();
 }
@@ -3045,6 +3123,7 @@ function renderPartyBtns(){
 function renderLockBtn(){
   const composed=!!(plan&&plan.parties);
   {const a=$('pv-all');if(a)a.hidden=!admin;const c=$('pv-copy');if(c)c.hidden=!composed;const bar=$('pv-copybar');if(bar)bar.hidden=!(composed||admin)}
+  renderSaves();
   const b=$('pv-lock');if(!b)return;
   const show=!!(admin&&plan&&plan.parties);
   b.hidden=!show;
@@ -3091,8 +3170,19 @@ $('pv-leaders').addEventListener('change',e=>{
 $('pv-lock').addEventListener('click',()=>{
   if(!admin||!plan||!plan.parties)return;
   if(plan.confirmed){plan.confirmed=false;savePlanSoon();pvMsg('확정을 해제했습니다.')}
-  else{plan.confirmed=true;savePlanSoon();selMove=null;pvMsg('확정했습니다.')}
+  else{plan.confirmed=true;savePlanSoon();selMove=null;pvMsg('확정했습니다.');saveConfirmed()}
   renderParty();renderPartyBtns();
+});
+$('pv-saves').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!admin)return;
+  if(b.dataset.sva==='no'){pendLoad=null;renderSaves();return}
+  if(b.dataset.sva==='yes'){const n=pendLoad;pendLoad=null;doLoadSave(n);return}
+  const n=+b.dataset.sv;if(!n)return;
+  const sv=saves.find(x=>x.slot===n);if(!sv)return;
+  const ck=curKey();
+  if(ck&&ck===snapKey(sv.p)){pvMsg(`포스편성 ${n}번과 같은 편성입니다.`);return}
+  if(ck&&!saves.some(x=>snapKey(x.p)===ck)){pendLoad=n;renderSaves();return}  // 저장되지 않은 현재 편성이 사라지는 경우만 확인
+  doLoadSave(n);
 });
 $('pv-btns').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
