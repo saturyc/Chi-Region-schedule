@@ -403,6 +403,13 @@ button.mini{padding:3px 10px;min-height:28px;font-size:12.5px}
 
 .copybar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 10px;margin:0 0 8px}
 #pv-copy{font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)}
+#pv-lock{font-weight:600;background:var(--ok-bg);color:var(--ok-text);border-color:rgba(47,191,146,.38)}
+#pv-lock:hover{background:var(--ok-bg);filter:brightness(1.15)}
+#pv-lock[data-pa="unlock"]{background:var(--warn-bg);color:var(--warn-text);border-color:rgba(242,207,122,.38)}
+#pv-lock[data-pa="unlock"]:hover{background:var(--warn-bg)}
+#pv-lock[hidden]{display:none}
+.lockhint{font-size:11px;color:var(--text3);opacity:.85;text-align:right;margin:-2px 2px 10px;line-height:1.4}
+.lockhint[hidden]{display:none}
 .cbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .cbx[hidden]{display:none}
 .cbx-in{background:var(--surface);color:var(--text);border-radius:12px;padding:14px;width:min(420px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -702,6 +709,7 @@ html.lbx-open{overflow:hidden}
       </div>
       <div id="pv-msgwrap" class="pmsg" style="margin:0 0 8px"></div>
       <div class="copybar" id="pv-copybar" hidden><span id="pv-copymsg" class="pmsg"></span><button id="pv-all" hidden title="이 투표의 모든 인원(대기·미투표 포함)으로 편성합니다. 이미 편성된 경우 빈자리만 채웁니다">모든인원 포스편성</button><button id="pv-lock" data-pa="lock" hidden>확정</button><button id="pv-copy">복사하기</button></div>
+      <p class="lockhint" id="pv-lockhint" hidden>확정하면 참여 인원에게 '확정'으로, 확정 전엔 '조정 중'으로 보입니다.</p>
       <div class="cbx" id="cbx" hidden role="dialog" aria-modal="true" aria-label="편성 복사"><div class="cbx-in"><p id="cbx-p">이 환경에서는 자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택한 뒤 복사하세요.</p><textarea id="cbx-t" readonly rows="9"></textarea><div class="cbx-b"><button id="cbx-sel">전체 선택</button><button id="cbx-x">닫기</button></div></div></div>
       <div class="parties" id="pv-cards"></div>
       <div class="wait" id="pv-wait"></div>
@@ -3025,6 +3033,7 @@ function renderLockBtn(){
   const b=$('pv-lock');if(!b)return;
   const show=!!(admin&&plan&&plan.parties);
   b.hidden=!show;
+  {const h=$('pv-lockhint');if(h)h.hidden=!show}
   if(!show)return;
   b.dataset.pa=plan.confirmed?'unlock':'lock';
   b.textContent=plan.confirmed?'확정 해제':'확정';
