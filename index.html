@@ -3235,7 +3235,10 @@ function forceCells(pi,editable,day,other){
     const mine=chars.includes(n);
     const ld=L===n?'<span class="ld">★</span>':'';
     const jj=jobOf(n),okj=JOBS.includes(jj),dj=okj?` data-j="${jj}"`:'',mk=jmHTML(okj?jj:'');
-    if(!editable&&!admin)return `<div class="cell fc${mine?' mine':''}"${dj} data-n="${esc(n)}" style="cursor:default">${mk}<span class="cn">${ld}${esc(n)}</span></div>`;
+    if(!editable&&!admin){
+      const bp=other&&day&&availAt(n,day)&&availAt(n,other);
+      return `<div class="cell fc${mine?' mine':''}"${dj} data-n="${esc(n)}" style="cursor:default">${mk}<span class="cn">${ld}${esc(n)}</span>${bp?'<small class="cb2">양쪽 가능</small>':''}</div>`;
+    }
     const av=!day||availAt(n,day),both=other&&day&&av&&availAt(n,other);
     return `<div class="cell fc${mine?' mine':''}${selMove&&selMove.name===n?' sel':''}"${dj} data-n="${esc(n)}" data-p="${pi}" data-c="${c}">${editable?'<span class="grip" data-drag="1" title="끌어서 이동">⋮</span>':''}${mk}<span class="cn">${ld}${esc(n)}</span>${av?'':`<small class="cb">${ents.get(n)&&anyVis(ents.get(n))?'일정 불가':'미투표'}</small>`}${both?'<small class="cb2">양쪽 가능</small>':''}</div>`;
   }).join('')+'</div>';
@@ -3333,7 +3336,7 @@ function renderParty(){
       const day=days[pi];
       const n=plan.parties[pi].length;
       if(!day&&!n)return '';
-      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,null)}</div>`;
+      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,npShow===2?days[1-pi]:null)}</div>`;
     }).join('');
     return;
   }
