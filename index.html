@@ -185,7 +185,7 @@ body.adm-open{overflow:hidden}
 .vt:hover{background:var(--surface2)}
 .vt .vn{font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .vt .vx{margin-left:auto;color:var(--text2);font-size:12px;justify-self:end}
-.chip{font-size:11.5px;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text2);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;line-height:1;min-height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text2);white-space:nowrap}
 .chip.k{border-color:rgba(165,139,255,.55);color:#d3c8ff}
 .chip.c.on{border-color:rgba(47,191,146,.6);color:var(--ok-text)}
 .vh .vdel{font-size:12px;min-height:28px;padding:2px 10px;flex:none}
@@ -203,6 +203,11 @@ body.adm-open{overflow:hidden}
 .ab .row.nw>input[type=text],.ab .row.nw>select{flex:1 1 0;min-width:0}
 .ab .row.nw>button{flex:none;white-space:nowrap;padding-left:10px;padding-right:10px}
 .ab .rl{flex:none;width:30px;font-size:12px;color:var(--text2)}
+.ab .row.nw.cd{flex-wrap:wrap;gap:6px}
+.ab .cd .cur{flex:1 1 auto;min-width:0;font-size:12px;color:var(--text2);white-space:nowrap}
+.ab .cd .cur b{color:var(--text)}
+.okrow{margin:0 0 8px}
+.okrow .lbl{margin:0}
 .ab p.lbl{margin:8px 0 0}
 .ab .cal{max-width:100%}
 .hlp{margin:0 0 10px;font-size:12px}
@@ -386,6 +391,12 @@ details p{margin:8px 0 0}
 .ghost{position:fixed;pointer-events:none;z-index:60;background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:6px 14px;font-size:14px;font-weight:600;opacity:.95}
 .hintline{font-size:12px;color:var(--text3);margin:8px 0 0}
 .nov{font-size:12px;color:var(--text2);margin:8px 2px 0;line-height:1.9}
+.botrow{display:flex;align-items:flex-start;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.botrow .nov{flex:1 1 200px;min-width:0}
+#myreset{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;margin-top:6px}
+button.mini{padding:3px 10px;min-height:28px;font-size:12.5px}
+.aq{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.admcal{margin:0 0 10px}
 .nvn{display:inline-block;background:var(--surface2);border-radius:6px;padding:0 7px;margin:0 2px}
 .nvn.mine{font-weight:700;color:var(--accent-text)}
 .qa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
@@ -423,6 +434,7 @@ details p{margin:8px 0 0}
 .cell.fc.sel,.cell.fc.dt{background:var(--accent-bg);border-color:var(--accent)}
 .cell.blank.fc.dt{background:var(--accent-bg)}
 body.widep .wrap{max-width:1120px}
+#pv-admin{max-width:752px}
 #partyview .pcard{padding:12px 10px}
 #partyview .pgrid{gap:4px}
 /* 본부 편성: 직업 마크 + 본캐(보라)/서폿(직업색 연하게) 배경 */
@@ -655,9 +667,10 @@ html.lbx-open{overflow:hidden}
       <div class="seg" id="vseg"><button data-v="me" class="on">내 체크</button><button data-v="all">전체 현황</button><button data-v="party">포스 편성</button><button data-v="hq" hidden>포스편성(본부)</button></div>
       <span class="lg" id="lg" hidden><i style="background:color-mix(in srgb,var(--ok) 15%,transparent)"></i>적음<i style="background:var(--ok)"></i>많음</span>
       <div class="right">
-        <span id="myreset" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
+        <span id="admquick" class="aq" hidden></span>
       </div>
     </div>
+    <div id="admcal" class="admcal" hidden></div>
 
     <div id="gridwrap">
       <div id="grid"></div>
@@ -666,7 +679,7 @@ html.lbx-open{overflow:hidden}
         <p class="lbl dyhint" id="dyhint">가능한 요일을 선택하세요.</p>
         <p class="lbl dyhint" id="dyadm" hidden></p>
       </div>
-      <div class="nov" id="nov" hidden></div>
+      <div class="botrow"><div class="nov" id="nov" hidden></div><span id="myreset"></span></div>
       <div class="savebar" id="savebar"></div>
       <p class="sum" id="sum"></p>
       <div id="best"></div>
@@ -1569,7 +1582,7 @@ function renderChars(){
   const t=curTab();
   if(isHq())hqSyncAct();
   const multi=act.size>1;
-  let h=`<span class="lbl">참여 캐릭터${t?' · '+esc(t.title):''}</span>`;
+  let h='<span class="lbl">참여 캐릭터</span>';
   const hqm=isHq();
   chars.forEach((c,i)=>{const on=act.has(c);h+=`<span class="cc${on?' on':''}" data-i="${i}" role="button" aria-pressed="${on}">${esc(dn(c))}${hqm?`<em class="mt${isMainChar(c)?'':' sub'}">${isMainChar(c)?'본':'부'}</em>`:''}</span>`});
   if(!chars.length)h+='<span class="lbl">이 투표에서 사용할 캐릭터를 추가하세요</span>';
@@ -1613,8 +1626,8 @@ function renderMyReset(){
   const w=$('myreset');if(!w)return;
   if(!chars.length){w.innerHTML='';return}
   w.innerHTML=pendMy
-    ?`<span class="askt">${actives().map(n=>'"'+esc(n)+'"').join(', ')}의 이 투표 체크를 지울까요?</span><button class="danger" data-act="my-yes">지우기</button><button data-act="my-no">취소</button>`
-    :'<button data-act="my-ask" title="선택한 캐릭터의 체크만 이 투표에서 지웁니다">내 체크 초기화</button>';
+    ?`<span class="askt">${actives().map(n=>'"'+esc(n)+'"').join(', ')}의 이 투표 체크를 지울까요?</span><button class="danger mini" data-act="my-yes">지우기</button><button class="mini" data-act="my-no">취소</button>`
+    :'<button class="mini" data-act="my-ask" title="선택한 캐릭터의 체크만 이 투표에서 지웁니다">내 체크 초기화</button>';
 }
 function renderJobFix(){
   const w=$('jobfix');
@@ -1965,7 +1978,7 @@ function onSettings(json){
     if(wk!==WK){WK=wk;rebuilt=true}
   }
   bump();
-  if(rebuilt){buildGrid();if(admin&&!$('adm').hidden)renderAdmin(true)}
+  if(rebuilt){buildGrid();if(admin&&!$('adm').hidden)renderAdmin(true);else renderAdmQuick()}
   if(view==='party'){if(!$('pv-rules').contains(document.activeElement))buildRulesGrid();renderParty()}
   else if(view==='all')refresh();
 }
@@ -2031,7 +2044,7 @@ function selectTab(id){
   pendHqClear=null;selHq=null;hqMsg={t:'',k:''};clearTimeout(hqTimer);
   $('cerr').textContent='';hideAsk('cask');
   syncKind();
-  renderTabs();renderChars();renderMyReset();renderJobFix();buildGrid();
+  renderTabs();renderChars();renderMyReset();renderJobFix();buildGrid();renderAdmQuick();
   unsubMb=ad.subscribeMembers(id,onMembers);
   unsubE=ad.subscribeEntries(id,onEntries);
   memos=[];memosTab=id;memoDraft=false;pendMemoDel=null;memoMsg('');
@@ -2364,7 +2377,7 @@ function setView(v){
   $('gridwrap').hidden=v==='party'||hqv;
   $('partyview').hidden=v!=='party';
   $('hqview').hidden=!hqv;
-  $('myreset').hidden=v==='party'||hqv;
+  renderAdmQuick();
   if(v==='party'){buildRulesGrid();renderParty();renderPartyAdmin()}
   else if(hqv){selHq=null;renderHq(true)}
   else refresh();
@@ -3548,36 +3561,52 @@ function calHTML(){
   return `<div class="cal" id="cal"><div class="cal-h"><select id="cal-y" aria-label="년도">${yo}</select><select id="cal-m" aria-label="월">${mo}</select><span class="sp"></span><button type="button" data-act="cal-prev" aria-label="이전 달">▲</button><button type="button" data-act="cal-next" aria-label="다음 달">▼</button></div><div class="cal-g">${cells}</div><p class="cal-n">날짜를 누르면 그 날짜가 속한 수요일~화요일 주차로 설정됩니다.${ws==null?'':`<br>현재 설정: ${wkText(false)}`}</p><div class="cal-f"><button type="button" data-act="cal-today">오늘</button>${ws==null?'':'<button type="button" data-act="cal-clear">표시 해제</button>'}<button type="button" data-act="cal-close">닫기</button></div></div>`;
 }
 const kindChip=t=>`<span class="chip k">${esc(KINDS[kindOf(t)])}</span>`;
-const codeChip=t=>{const c=tabCode(t);return c?`<span class="chip c on">코드 ${esc(c)}</span>`:'<span class="chip c">코드 없음</span>'};
+const codeChip=t=>{const c=tabCode(t);return c?`<span class="chip c on">참여 코드 : ${esc(c)}</span>`:'<span class="chip c">참여 코드 : 없음</span>'};
 function openAdm(){
-  vfold=true;pendTabDel=false;
+  vfold=true;pendTabDel=false;pendReset=null;calOpen=false;status='';
   $('adm').hidden=false;document.body.classList.add('adm-open');
   renderAdmin();renderMgr();
   try{(admin?$('awin'):($('ac')||$('awin'))).focus({preventScroll:true})}catch(_){}
 }
 function closeAdm(){
-  $('adm').hidden=true;document.body.classList.remove('adm-open');
+  $('adm').hidden=true;document.body.classList.remove('adm-open');pendReset=null;calOpen=false;renderAdmQuick();
   try{$('admbtn').focus({preventScroll:true})}catch(_){}
 }
 /* 열려 있는 투표(=지금 선택된 투표)의 관리 항목. 이름·유형 / 참여 코드 / (본부 모드) / 표시 시간 / 초기화 / 참여자 */
 function voteDetailHtml(t){
-  const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck,asking=!!(pendKind&&pendKind!==ck);
+  const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck,asking=!!(pendKind&&pendKind!==ck),mcal=calOpen&&!$('adm').hidden;
   let h='<div class="vd"><div class="ablocks">';
-  h+=`<div class="ab"><h4>이름 · 유형</h4><div class="row nw"><span class="rl">이름</span><input id="trn" type="text" maxlength="20" placeholder="새 투표 이름" aria-label="투표 이름 변경" value="${esc(trnVal)}" autocomplete="off"><button data-act="tren">이름 변경</button></div><div class="row nw"><span class="rl">유형</span><select id="tk2" aria-label="투표 유형">${Object.keys(KINDS).map(k=>`<option value="${k}"${sk===k?' selected':''}>${KINDS[k]}</option>`).join('')}</select><button data-act="tk-ask">유형 변경</button></div>`;
-  if(asking)h+=`<div class="vconf"><span class="askt">"${esc(t.title)}" 투표를 "${KINDS[pendKind]}" 유형으로 바꿀까요? 참여자와 체크 기록은 그대로 두고 화면만 바뀝니다. 유형마다 체크하는 칸이 달라 이전 유형의 체크는 보이지 않을 수 있으며, 다시 돌아오면 되살아납니다.</span><button class="danger" data-act="tk-yes">바꾸기</button><button data-act="tk-no">취소</button></div>`;
-  h+='</div>';
-  {const jc=tabCode(t),okN=[...members].filter(allowedChar).length;
-   h+=`<div class="ab"><h4>참여 코드<small>숫자 1~4자리 · 없으면 누구나 참여</small></h4><div class="row nw"><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="${jc?'새 코드':'코드'}" aria-label="참여 코드" style="flex:none;width:84px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">${jc?'코드 변경':'코드 설정'}</button>${jc?'<button data-act="jc-clear">코드 해제</button>':''}</div><div class="row"><button data-act="ok-all">전체 허용</button><button data-act="ok-none">허용 모두 해제</button></div><p class="lbl">${jc?`현재 코드 <b style="color:var(--text)">${esc(jc)}</b>`:'현재 코드 없음'} · 허용 ${okN}/${members.size}명 · 개별 허용·해제는 아래 참여자 관리에서 합니다.</p></div>`}
+  {const jc=tabCode(t);
+   h+=`<div class="ab"><h4>이름 · 참여 코드 · 유형</h4><div class="row nw"><span class="rl">이름</span><input id="trn" type="text" maxlength="20" placeholder="새 투표 이름" aria-label="투표 이름 변경" value="${esc(trnVal)}" autocomplete="off"><button data-act="tren">이름 변경</button></div>`+
+     `<div class="row nw cd"><span class="rl">코드</span><input id="jcv" type="text" inputmode="numeric" maxlength="4" placeholder="새 코드" aria-label="참여 코드 (비우고 변경하면 해제)" style="flex:none;width:72px" autocomplete="off" value="${esc(jcVal)}"><button data-act="jc-set">코드 변경</button><span class="cur">현재 참여코드 : <b>${jc?esc(jc):'없음'}</b></span></div>`+
+     `<div class="row nw"><span class="rl">유형</span><select id="tk2" aria-label="투표 유형">${Object.keys(KINDS).map(k=>`<option value="${k}"${sk===k?' selected':''}>${KINDS[k]}</option>`).join('')}</select><button data-act="tk-ask">유형 변경</button></div>`;
+   if(asking)h+=`<div class="vconf"><span class="askt">"${esc(t.title)}" 투표를 "${KINDS[pendKind]}" 유형으로 바꿀까요? 참여자와 체크 기록은 그대로 두고 화면만 바뀝니다. 유형마다 체크하는 칸이 달라 이전 유형의 체크는 보이지 않을 수 있으며, 다시 돌아오면 되살아납니다.</span><button class="danger" data-act="tk-yes">바꾸기</button><button data-act="tk-no">취소</button></div>`;
+   h+='<p class="lbl">참여 코드는 숫자 1~4자리이고, 비우고 [코드 변경]을 누르면 해제되어 누구나 참여할 수 있습니다.</p></div>';
+  }
   if(ck==='hq'){const np=hqNPOf(t);h+=`<div class="ab"><h4>본부 모드<small>캐릭터 한도와 포스 수가 함께 바뀝니다</small></h4><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label></div><p class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</p></div>';
   h+='<div class="ab"><h4>초기화<small>새 주 시작</small></h4><div class="row">';
   if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
-  else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${calOpen?' on':''}" data-act="wk-toggle" aria-expanded="${calOpen}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
-  h+='</div>'+(pendReset==='tab'?'':'<p class="lbl">투표·캐릭터·편성 규칙은 그대로 남고 체크, 메모, 포스 편성만 지워집니다.</p>')+(calOpen?calHTML():'')+'</div>';
+  else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${mcal?' on':''}" data-act="wk-toggle" aria-expanded="${mcal}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
+  h+='</div>'+(pendReset==='tab'?'':'<p class="lbl">투표·캐릭터·편성 규칙은 그대로 남고 체크, 메모, 포스 편성만 지워집니다.</p>')+(mcal?calHTML():'')+'</div>';
   h+='<div class="ab wide" id="mgr-slot"></div>';
   return h+'</div></div>';
 }
+/* 투표 화면 위쪽(관리자만 보임): 투표 초기화 · 주차 선택. 관리자창이 열려 있으면 숨겨 같은 기능이 두 곳에 겹치지 않게 한다 */
+function renderAdmQuick(){
+  const w=$('admquick'),c=$('admcal');if(!w||!c)return;
+  const t=curTab(),show=!!admin&&!!t&&(view==='me'||view==='all')&&$('adm').hidden;
+  w.hidden=!show;
+  const showCal=show&&calOpen;
+  c.hidden=!showCal;
+  if(!show){w.innerHTML='';c.innerHTML='';return}
+  w.innerHTML=pendReset==='tab'
+    ?`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성을 지울까요?</span><button class="danger mini" data-act="reset-yes">예, 지우기</button><button class="mini" data-act="reset-no">취소</button>`
+    :`<button class="mini" data-act="reset-tab">투표 초기화</button><button class="mini calbtn${calOpen?' on':''}" data-act="wk-toggle" aria-expanded="${calOpen}">주차 선택${WK?` ${wkText(true)}`:''}</button>`;
+  c.innerHTML=showCal?calHTML():'';
+}
 function renderAdmin(soft){
+  renderAdmQuick();
   const w=$('adm-top'),mg=$('mgr'),body=$('abody');
   const ae=document.activeElement;
   if(soft&&ae&&w.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))return;
@@ -3624,7 +3653,7 @@ $('adm').addEventListener('input',e=>{
   else if(i==='trn')trnVal=e.target.value;
   else if(i==='tjc'||i==='jcv'){const v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;if(i==='tjc')tjcVal=v;else jcVal=v}
 });
-$('adm').addEventListener('change',e=>{
+function admChange(e){
   if(e.target.id==='tk'){tkVal=['vote','day','hq'].includes(e.target.value)?e.target.value:'force';return}
   if(e.target.id==='tk2'){tk2Val=KINDS[e.target.value]?e.target.value:null;if(pendKind){pendKind=null;renderAdmin()}return}
   if(admin&&(e.target.id==='cal-y'||e.target.id==='cal-m')){
@@ -3637,13 +3666,15 @@ $('adm').addEventListener('change',e=>{
   if(!(v>=18&&v<=44))return;
   VIS0=v;bump();buildGrid();saveRulesSoon();
   done(v===36?'표시 시간을 기본(18:00~24:00)으로 바꿨습니다.':`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`);
-});
+}
+$('adm').addEventListener('change',admChange);
+$('admcal').addEventListener('change',admChange);
 $('adm').addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;
   const go={ac:'login',tn:'tadd-go',tjc:'tadd-go',trn:'tren',jcv:'jc-set'}[e.target.id];
   if(go){const b=$('adm').querySelector('[data-act="'+go+'"]');if(b)b.click()}
 });
-$('adm').addEventListener('click',async e=>{
+async function admClick(e){
   if(e.target===$('adm')){if(bdDown)closeAdm();return}
   const b=e.target.closest('button');if(!b||!b.dataset.act)return;
   const act=b.dataset.act,t=curTab();
@@ -3700,16 +3731,16 @@ $('adm').addEventListener('click',async e=>{
       return;
     }
     if(act==='jc-set'){
-      const v=jcVal.trim();
+      const v=jcVal.trim(),had=!!tabCode(t);
+      if(!v){
+        if(!had){setErrMsg('설정할 참여 코드를 숫자 1~4자리로 입력하세요.');return}
+        await ad.setTabCode(t.id,'');delete JV[t.id];saveJV();jcVal='';
+        done(`"${t.title}" 투표의 참여 코드를 해제했습니다. 누구나 참여할 수 있습니다.`);return;
+      }
       if(!/^[0-9]{1,4}$/.test(v)){setErrMsg('참여 코드는 숫자 1~4자리로 입력하세요.');return}
-      const had=!!tabCode(t);
       await ad.setTabCode(t.id,v);
       delete JV[t.id];saveJV();jcVal='';
       done(`"${t.title}" 투표의 참여 코드를 ${v}(으)로 ${had?'바꿨습니다':'설정했습니다'}. 허용한 캐릭터를 뺀 나머지는 이 코드를 입력해야 투표할 수 있습니다.`);return;
-    }
-    if(act==='jc-clear'){
-      await ad.setTabCode(t.id,'');delete JV[t.id];saveJV();jcVal='';
-      done(`"${t.title}" 투표의 참여 코드를 해제했습니다. 누구나 참여할 수 있습니다.`);return;
     }
     if(act==='ok-all'||act==='ok-none'){
       const on=act==='ok-all',names=[...members].filter(n=>on?!okSet.has(n):allowedChar(n));
@@ -3759,7 +3790,10 @@ $('adm').addEventListener('click',async e=>{
     const denied=err&&(err.code==='permission-denied'||/permission/i.test(String(err.message||'')));
     setErrMsg(/^hp[2-5]$/.test(act)&&denied?'본부 모드 전환은 새 firestore.rules를 Firebase에 게시해야 합니다. 규칙을 게시한 뒤 다시 시도하세요.':act==='tadd-go'&&(tkVal!=='force'||!!tjcVal)&&denied?'이 투표 유형·참여 코드는 새 firestore.rules를 Firebase에 게시해야 추가됩니다. 규칙을 게시한 뒤 다시 시도하세요.':(act==='jc-set'||act==='jc-clear'||act==='ok-all'||act==='ok-none')&&denied?'참여 코드·허용은 새 firestore.rules를 Firebase에 게시해야 저장됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
   }
-});
+}
+$('adm').addEventListener('click',admClick);
+$('admquick').addEventListener('click',admClick);
+$('admcal').addEventListener('click',admClick);
 
 /* ---------- 참여자 관리 (하단 접이식) ---------- */
 function mgrNames(){
@@ -3809,7 +3843,7 @@ function renderMgr(){
   if(w.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const list=mgrNames();
   {const sm=d.querySelector('summary');if(sm)sm.textContent='참여자 관리 · '+list.length+'명'}
-  let h=`<p class="lbl" style="margin:0 0 6px">"${esc(curTab()?curTab().title:'')}"의 로그인 캐릭터 ${list.length}명 · 이름·직업 변경은 모든 투표에 적용되고, 삭제는 이 투표에서만 적용됩니다.</p><details class="hlp"><summary>자세한 설명</summary><p class="lbl">이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 처음 접속하는 기기에서는 본인 캐릭터 확인과 별개로 참여 코드를 입력해야 합니다. 단, 관리자가 "허용"을 눌러 허용한 캐릭터는 코드 없이 참여하며 코드를 바꿔도 유지됩니다. 코드를 입력해 참여한 캐릭터도 "✓ 허용"으로 표시되고, "허용 해제"를 누르면 코드 참여도 함께 해제됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 입력해야 합니다.</p></details>${ownerGroupsHtml()}<div class="pl">`;
+  let h=`<p class="lbl" style="margin:0 0 6px">"${esc(curTab()?curTab().title:'')}"의 로그인 캐릭터 ${list.length}명 · 이름·직업 변경은 모든 투표에 적용되고, 삭제는 이 투표에서만 적용됩니다.</p><div class="row okrow"><button data-act="ok-all">전체 허용</button><button data-act="ok-none">전체 허용 해제</button><span class="lbl">허용 ${list.filter(allowedChar).length}/${list.length}명</span></div><details class="hlp"><summary>자세한 설명</summary><p class="lbl">이미 있는 이름으로 바꾸면 두 캐릭터가 합쳐집니다. 직업 수정과 이름 변경은 캐릭터의 소유자를 바꾸지 않습니다. 처음 접속하는 기기에서는 본인 캐릭터 확인과 별개로 참여 코드를 입력해야 합니다. 단, 관리자가 "허용"을 눌러 허용한 캐릭터는 코드 없이 참여하며 코드를 바꿔도 유지됩니다. 코드를 입력해 참여한 캐릭터도 "✓ 허용"으로 표시되고, "허용 해제"를 누르면 코드 참여도 함께 해제됩니다. 코드를 바꾸면 코드로 참여한 캐릭터는 다시 입력해야 합니다.</p></details>${ownerGroupsHtml()}<div class="pl">`;
   list.forEach(n=>{
     const j=jobOf(n);
     if(mgrEdit===n)h+=`<span class="pi"><input id="men" type="text" maxlength="20" value="${esc(n)}" style="width:120px;min-height:30px;padding:3px 8px"><select id="mjob" style="min-height:30px">${jobOpts(j||'',true)}</select><button data-mg="save" data-n="${esc(n)}">저장</button><button data-mg="no">취소</button></span>`;
@@ -4437,13 +4471,13 @@ function jbLinkify(t){
   return out+esc(s.slice(last));
 }
 // 직업 탭 하단에 붙는 안내 이미지 (탭 이름 → 이미지 목록). 누르면 크게 보기
-const JB_IMGS={'공통':[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}]};
+const JB_IMGS={'공통':[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}],'궁성':[{src:'img/archer-3kkuk.webp',w:1390,h:1640,alt:'인게임 매크로 3꾹 (저격·스킬매크로·조준화살, 스킬 배치와 매크로 설정)'}]};
 let jbImgKey=null,lbxOpener=null;
 function jbRenderImgs(){
   if(jbImgKey===jbJob)return;jbImgKey=jbJob;
   const w=$('jb-img'),a=JB_IMGS[jbJob]||[];
   w.hidden=!a.length;
-  w.innerHTML=a.map((m,i)=>`<button type="button" class="jb-im" data-i="${i}" aria-label="${esc(m.alt)} — 크게 보기"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></button>`).join('');
+  w.innerHTML=a.map((m,i)=>`<button type="button" class="jb-im" data-i="${i}"${m.h>m.w?' style="max-width:640px"':''} aria-label="${esc(m.alt)} — 크게 보기"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></button>`).join('');
 }
 function lbxClose(){
   const o=document.querySelector('.lbx');if(!o)return;
