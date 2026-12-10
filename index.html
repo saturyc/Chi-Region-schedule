@@ -2714,8 +2714,8 @@ function hqCompose(){
 /* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(직접 입력, 로그인 캐릭터와 무관) 또는 직업(검성/검 등) */
 const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0]});
 const normSv=x=>[...Array(10)].map((_,r)=>{const v=Array.isArray(x)&&typeof x[r]==='string'?x[r].replace(/[\[\]\/\s]/g,'').slice(0,3):'';return v});
-/* 닉네임[서버] 표기: 닉네임이 이미 ]로 끝나면(직접 [서버]를 적은 경우) 그대로 둔다 */
-const hqFull=d=>{const n=d.name||d.label||'';return d.srv&&!/\]$/.test(n)?`${n}[${d.srv}]`:n};
+/* 닉네임[서버] 표기: 서버 칸이 있으면 항상 뒤에 붙인다(닉네임에 직접 적은 [서버]가 있어도 닉[~][서버]) */
+const hqFull=d=>{const n=d.name||d.label||'';return d.srv?`${n}[${d.srv}]`:n};
 const normRows=x=>[...Array(10)].map((_,r)=>[0,1,2,3,4].map(c=>{const v=x&&x[r]&&typeof x[r][c]==='string'?x[r][c].trim().slice(0,24):'';return v}));
 /* 직접구성 한 칸의 값: "닉네임/직업"(직업을 고른 경우) 또는 "닉네임"(예전 입력은 직업 이름 하나만 적은 것도 있음) */
 const HQM_JOBNAME=t=>JOBS.includes(t)?t:JOBS.includes(t+'성')?t+'성':'';
@@ -4395,13 +4395,13 @@ function hhOutHTML(){
   if(unk.length)top+=`<div class="warnline">직업을 알 수 없는 입력: ${esc(unk.join(', '))} · 옆 직업 칸에서 직업을 골라 주세요(직업 없는 캐릭터는 딜러 자리로 편성됩니다).</div>`;
   return hhMsgHTML()+top+hhCopyBar()+HQ_HINT+body;
 }
+/* 상단 복사하기: 포스별 복사하기(“N포스 / 닉1,  닉2…”, 서버 제외)를 포스 순서대로 빈 줄을 두고 이어 붙인 것 */
 function hhText(){
   const r=HH.res;if(!r)return '';
-  const m=hqDescMap(r.rows);
-  const out=['직접구성'];
+  const P=hqmPeople(r.rows,5),out=[];
   r.g.forEach((cells,k)=>{
-    const ds=cells.map(c=>c?(m.get(c)||{label:c}).label:'');
-    out.push(`${k+1}포스\n1파티: ${ds.slice(0,5).filter(Boolean).join(' ')}\n2파티: ${ds.slice(5,10).filter(Boolean).join(' ')}`);
+    const names=P.map(p=>{const c=p.chars.find(c=>cells.includes(c.id));return c?c.nick:''}).filter(Boolean);
+    if(names.length)out.push(`${k+1}포스 / ${names.join(',  ')}`);
   });
   return out.join('\n\n');
 }
