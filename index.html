@@ -566,6 +566,16 @@ body[data-pg="jobs"] .shell .wrap,body[data-pg="jobs"].wide .shell .wrap,body[da
 .jb-tabs button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-btn)}
 .jb-board{border:1px solid var(--border);border-radius:12px;padding:14px 14px 10px;background:var(--surface)}
 .jb-head{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;font-weight:600}
+.jb-top{display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--border);margin:0 0 4px}
+.jb-top .jb-head{margin:0 0 8px}
+.jb-menus{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.jb-menus::-webkit-scrollbar{display:none}
+.jb-menus button{flex:none;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:0;padding:10px 13px 9px;margin-bottom:-1px;font-size:14.5px;font-weight:500;color:var(--text3);white-space:nowrap}
+.jb-menus button:hover{background:transparent;color:var(--text)}
+.jb-menus button:active{transform:none}
+.jb-menus button[aria-pressed="true"]{color:var(--text);font-weight:700;border-bottom-color:var(--accent)}
+.jb-cmt h4[hidden]+#jb-list>.jb-c:first-child{border-top:0}
+.jb-imgs:not([hidden])+.jb-cmt{margin-top:16px;padding-top:2px;border-top:1px solid var(--border)}
 .jb-cmt h4{font-size:16px;font-weight:600;margin:12px 0 8px}
 #jb-list+.mform{margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--border)}
 #jb-id{width:150px;max-width:100%;font-size:16px}
@@ -594,7 +604,7 @@ html.lbx-open{overflow:hidden}
 .lbx-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;z-index:1;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;background:rgba(30,35,52,.95)}
 .lbx-s{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:60px 12px 16px}
 .lbx-s img{display:block;margin:0 auto;max-width:none;width:min(1684px,max(100%,1100px));height:auto;border-radius:8px;background:#fff}
-@media (max-width:820px){.jb-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.jb-tabs button[data-job="공통"]{grid-column:1/-1;justify-content:center}.jb-tabs button{flex-direction:row;justify-content:flex-start;min-height:42px;padding:4px 6px 4px 4px;gap:5px;font-size:13px}.jb-tabs .jm{--t:32px;--d:23px;--i:19px}.jb-board{padding:12px 10px 8px}}
+@media (max-width:820px){.jb-top .jb-head{width:100%;margin-bottom:2px}.jb-menus{width:100%}.jb-menus button{padding:10px 11px 9px;font-size:14px}.jb-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.jb-tabs button[data-job="공통"]{grid-column:1/-1;justify-content:center}.jb-tabs button{flex-direction:row;justify-content:flex-start;min-height:42px;padding:4px 6px 4px 4px;gap:5px;font-size:13px}.jb-tabs .jm{--t:32px;--d:23px;--i:19px}.jb-board{padding:12px 10px 8px}}
 </style>
 </head>
 <body>
@@ -740,10 +750,11 @@ html.lbx-open{overflow:hidden}
   <div class="pg" id="pg-jobs" hidden><div class="pg-title"><h2>직업 세팅 및 팁</h2></div>
     <div id="jb-tabs" class="jb-tabs" role="group" aria-label="직업 선택"></div>
     <section class="jb-board" id="jb-board">
-      <h3 id="jb-head" class="jb-head"></h3>
+      <div class="jb-top"><h3 id="jb-head" class="jb-head"></h3><div id="jb-menus" class="jb-menus" role="group" aria-label="세부 메뉴"></div></div>
       <div id="jb-content"></div>
+      <div id="jb-img" class="jb-imgs" hidden></div>
       <div class="jb-cmt">
-        <h4>팁</h4>
+        <h4 id="jb-ch">팁</h4>
         <div id="jb-list"></div>
         <div class="mform">
           <div class="mrow"><input type="text" id="jb-id" maxlength="20" placeholder="아이디" autocomplete="off" aria-label="아이디"><input type="text" id="jb-pw" class="pw" maxlength="4" placeholder="암호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-label="암호"></div>
@@ -752,7 +763,7 @@ html.lbx-open{overflow:hidden}
         </div>
       </div>
     </section>
-    <div id="jb-img" class="jb-imgs" hidden></div></div>
+  </div>
 </div>
 </div>
 
@@ -1227,6 +1238,7 @@ function demoAdapter(){
   const sub=(map,key,cb,init)=>{if(!map.has(key))map.set(key,new Set());map.get(key).add(cb);setTimeout(()=>cb(init()),0);return()=>map.get(key).delete(cb)};
   const JCK='regi_demo_jobs_v1',jcm={},jcSubs=new Map();
   try{Object.assign(jcm,JSON.parse(localStorage.getItem(JCK)||'{}')||{})}catch(e){}
+  const jk=(j,m)=>m&&m!=='tip'?j+'|'+m:j;
   const jcList=j=>(jcm[j]||[]).map(x=>({...x}));
   const jcNote=j=>{try{localStorage.setItem(JCK,JSON.stringify(jcm))}catch(e){}(jcSubs.get(j)||new Set()).forEach(cb=>cb(jcList(j)))};
   return {
@@ -1247,10 +1259,10 @@ function demoAdapter(){
     async saveMemo(t,name,text){memo[t].set(name,{text,t:Date.now()});nMemo(t)},
     async deleteMemo(t,name){memo[t].delete(name);nMemo(t)},
     async getMemo(t,name){const m=memo[t]&&memo[t].get(name);return m?{text:m.text}:null},
-    subscribeJobComments:(j,cb)=>sub(jcSubs,j,cb,()=>jcList(j)),
-    async saveJobComment(j,c){(jcm[j]||(jcm[j]=[])).push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,text:c.text,owner:c.owner||'',pw:c.pw||'',t:Date.now(),u:Date.now()});jcNote(j)},
-    async updateJobComment(j,cid,text){const x=(jcm[j]||[]).find(c=>c.id===cid);if(x){x.text=text;x.u=Date.now()}jcNote(j)},
-    async deleteJobComment(j,cid){jcm[j]=(jcm[j]||[]).filter(c=>c.id!==cid);jcNote(j)},
+    subscribeJobComments:(j,cb,m)=>{const k=jk(j,m);return sub(jcSubs,k,cb,()=>jcList(k))},
+    async saveJobComment(j,c,m){j=jk(j,m);(jcm[j]||(jcm[j]=[])).push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,text:c.text,owner:c.owner||'',pw:c.pw||'',t:Date.now(),u:Date.now()});jcNote(j)},
+    async updateJobComment(j,cid,text,m){j=jk(j,m);const x=(jcm[j]||[]).find(c=>c.id===cid);if(x){x.text=text;x.u=Date.now()}jcNote(j)},
+    async deleteJobComment(j,cid,m){j=jk(j,m);jcm[j]=(jcm[j]||[]).filter(c=>c.id!==cid);jcNote(j)},
     async saveProfile(name,job,owner){prof.set(name,{job,owner});nProf()},
     async deleteProfile(name){prof.delete(name);nProf()},
     async saveSettings(json){settingsJson=json;persist();setSubs.forEach(cb=>cb(settingsJson))},
@@ -1276,6 +1288,7 @@ async function firebaseAdapter(onErr){
   try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}
   catch(e){db=F.getFirestore(app)}
   const id=n=>encodeURIComponent(n);
+  const jcol=m=>m&&m!=='tip'?'comments_'+m:'comments';
   const planDoc=t=>F.doc(db,'tabs',t,'plan','current');
   return {
     label:'실시간 연결됨',
@@ -1311,16 +1324,16 @@ async function firebaseAdapter(onErr){
     async getEntry(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'entries',id(name)));return s.exists()?s.data().slots:null},
     saveMemo:(t,name,text)=>F.setDoc(F.doc(db,'tabs',t,'memos',id(name)),{name,text,updatedAt:F.serverTimestamp()}),
     deleteMemo:(t,name)=>F.deleteDoc(F.doc(db,'tabs',t,'memos',id(name))),
-    subscribeJobComments(j,cb){
-      return F.onSnapshot(F.collection(db,'jobs',j,'comments'),snap=>cb(snap.docs.map(d=>{
+    subscribeJobComments(j,cb,m){
+      return F.onSnapshot(F.collection(db,'jobs',j,jcol(m)),snap=>cb(snap.docs.map(d=>{
         const x=d.data({serverTimestamps:'estimate'});
         const ms=v=>v&&v.toMillis?v.toMillis():Date.now();
         return {id:d.id,name:x.name,text:x.text,owner:x.owner||'',pw:x.pw||'',t:ms(x.createdAt),u:ms(x.updatedAt)};
       })),onErr);
     },
-    saveJobComment:(j,c)=>F.setDoc(F.doc(db,'jobs',j,'comments','c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),{name:c.name,text:c.text,owner:String(c.owner||''),pw:String(c.pw||''),createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()}),
-    updateJobComment:(j,cid,text)=>F.updateDoc(F.doc(db,'jobs',j,'comments',cid),{text,updatedAt:F.serverTimestamp()}),
-    deleteJobComment:(j,cid)=>F.deleteDoc(F.doc(db,'jobs',j,'comments',cid)),
+    saveJobComment:(j,c,m)=>F.setDoc(F.doc(db,'jobs',j,jcol(m),'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),{name:c.name,text:c.text,owner:String(c.owner||''),pw:String(c.pw||''),createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()}),
+    updateJobComment:(j,cid,text,m)=>F.updateDoc(F.doc(db,'jobs',j,jcol(m),cid),{text,updatedAt:F.serverTimestamp()}),
+    deleteJobComment:(j,cid,m)=>F.deleteDoc(F.doc(db,'jobs',j,jcol(m),cid)),
     async getMemo(t,name){const s=await F.getDoc(F.doc(db,'tabs',t,'memos',id(name)));return s.exists()?{text:s.data().text}:null},
     saveProfile:(name,job,owner)=>F.setDoc(F.doc(db,'profiles',id(name)),{name,job,owner:String(owner||''),updatedAt:F.serverTimestamp()}),
     deleteProfile:name=>F.deleteDoc(F.doc(db,'profiles',id(name))),
@@ -4429,7 +4442,16 @@ PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
 /* ---------- 직업 세팅 및 팁: 직업 선택 + 직업별 팁 (보기는 로그인 없이, 쓰기는 아이디·암호 입력) ---------- */
 const JB_MAX=200,JB_PAGE=30;
 const JB_TABS=['공통',...JOBS];
+/* 소메뉴: [키, 이름]. 키 'tip'은 기존 팁 저장소(comments)를 그대로 쓰고, 나머지는 comments_<키> 에 저장한다 */
+const JB_MENUS=[['tip','팁'],['macro','매크로 세팅'],['skill','스킬 세팅'],['x1','기타 1'],['x2','기타 2']];
+const JB_MENUS_C=[['tip','팁'],['dungeon','던전'],['setting','세팅'],['etc','기타']];  // '공통' 탭 전용
+const jbMenus=()=>jbJob==='공통'?JB_MENUS_C:JB_MENUS;
+let jbPref=ls.get('regi_jb_menu','tip'),jbMenu='tip';  // jbPref: 마지막으로 직접 고른 소메뉴, jbMenu: 현재 직업에서 실제로 보는 소메뉴
+function jbSync(){jbMenu=jbMenus().some(x=>x[0]===jbPref)?jbPref:'tip'}
+const jbWord=()=>jbMenu==='tip'?'팁':'메모';
+const jbSalt=(job,m)=>m==='tip'?job:job+'|'+m;
 let jbJob=ls.get('regi_jb_job','');if(!JB_TABS.includes(jbJob))jbJob=JB_TABS[0];
+jbSync();
 let jbList=[],jbLoaded=false,jbUnsub=null,jbSubJob='',jbShown=JB_PAGE,jbEditId=null,jbEditVal='',jbDelId=null,jbBusy=false;
 let jbAskId=null,jbAskAct='',jbAskVal='',jbAskErr=false;
 /* 암호는 SHA-256 해시로만 저장한다(암호 자체는 저장·전송하지 않음) */
@@ -4485,11 +4507,11 @@ function jbLinkify(t){
   return out+esc(s.slice(last));
 }
 // 직업 탭 하단에 붙는 안내 이미지 (탭 이름 → 이미지 목록). 누르면 크게 보기
-const JB_IMGS={'공통':[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}],'궁성':[{src:'img/archer-3kkuk.webp',w:1390,h:1640,alt:'인게임 매크로 3꾹 (저격·스킬매크로·조준화살, 스킬 배치와 매크로 설정)'}]};
+const JB_IMGS={'공통':{setting:[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}]},'궁성':{macro:[{src:'img/archer-3kkuk.webp',w:1390,h:1640,alt:'인게임 매크로 3꾹 (저격·스킬매크로·조준화살, 스킬 배치와 매크로 설정)'}]}};
 let jbImgKey=null,lbxOpener=null;
 function jbRenderImgs(){
-  if(jbImgKey===jbJob)return;jbImgKey=jbJob;
-  const w=$('jb-img'),a=JB_IMGS[jbJob]||[];
+  const key=jbJob+'|'+jbMenu;if(jbImgKey===key)return;jbImgKey=key;
+  const w=$('jb-img'),a=(JB_IMGS[jbJob]||{})[jbMenu]||[];
   w.hidden=!a.length;
   w.innerHTML=a.map((m,i)=>`<button type="button" class="jb-im" data-i="${i}"${m.h>m.w?' style="max-width:640px"':''} aria-label="${esc(m.alt)} — 크게 보기"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" loading="lazy" decoding="async"></button>`).join('');
 }
@@ -4515,11 +4537,13 @@ function jbRenderTabs(){
   jbRenderImgs();
   $('jb-tabs').innerHTML=JB_TABS.map(j=>`<button type="button" data-job="${j}" data-j="${j}" class="${j===jbJob?'on':''}" aria-pressed="${j===jbJob}">${jmHTML(j)}<span>${j}</span></button>`).join('');
   $('jb-head').innerHTML=`<span data-j="${jbJob}" style="display:inline-flex">${jmHTML(jbJob)}</span>${esc(jbJob)}`;
+  $('jb-menus').innerHTML=jbMenus().map(([k,n])=>`<button type="button" data-menu="${k}" aria-pressed="${k===jbMenu}">${n}</button>`).join('');
+  $('jb-ch').textContent=jbWord();$('jb-ch').hidden=jbMenu==='tip';
 }
 function jbRenderList(){
   const w=$('jb-list');
   if(!jbLoaded){w.innerHTML='<p class="lbl" style="margin:8px 0 0">불러오는 중…</p>';return}
-  if(!jbList.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">아직 팁이 없습니다.</p>';return}
+  if(!jbList.length){w.innerHTML='<p class="lbl" style="margin:8px 0 0">'+(jbMenu==='tip'?'아직 팁이 없습니다.':'아직 메모가 없습니다.')+'</p>';return}
   if(jbEditId&&!jbList.some(c=>c.id===jbEditId))jbEditId=null;
   if(jbAskId&&!jbList.some(c=>c.id===jbAskId))jbAskId=null;
   const show=jbList.slice(0,jbShown);
@@ -4527,7 +4551,7 @@ function jbRenderList(){
     const can=admin||!!c.pw;
     let body,acts='',ask='';
     if(jbEditId===c.id){
-      body=`<textarea class="jb-edit" maxlength="${JB_MAX}" aria-label="팁 수정">${esc(jbEditVal)}</textarea>`;
+      body=`<textarea class="jb-edit" maxlength="${JB_MAX}" aria-label="${jbWord()} 수정">${esc(jbEditVal)}</textarea>`;
       acts=`<button type="button" data-a="e-save" data-id="${esc(c.id)}">저장</button><button type="button" data-a="e-no">취소</button>`;
     }else{
       body=`<div class="jb-ct">${jbLinkify(c.text)}</div>`;
@@ -4544,27 +4568,35 @@ function jbRenderList(){
 function jbRender(){jbRenderTabs();jbRenderList()}
 function jbSubscribe(){
   if(!ad)return;
-  if(jbUnsub&&jbSubJob===jbJob)return;
+  const key=jbJob+'|'+jbMenu;
+  if(jbUnsub&&jbSubJob===key)return;
   if(jbUnsub){try{jbUnsub()}catch(e){}jbUnsub=null}
-  jbSubJob=jbJob;jbList=[];jbLoaded=false;
-  const job=jbJob;
+  jbSubJob=key;jbList=[];jbLoaded=false;
+  const job=jbJob,m=jbMenu;
   try{
     jbUnsub=ad.subscribeJobComments(job,list=>{
-      if(job!==jbJob)return;
+      if(job!==jbJob||m!==jbMenu)return;
       jbLoaded=true;
       jbList=list.filter(c=>c&&c.id&&c.name&&typeof c.text==='string').sort((a,b)=>b.t-a.t||(a.id<b.id?1:-1));
       jbRenderList();
-    });
+    },m);
   }catch(e){jbLoaded=true;jbRenderList()}
   jbRenderList();
 }
 function jbUnsubscribe(){if(jbUnsub){try{jbUnsub()}catch(e){}jbUnsub=null;jbSubJob=''}}
 function jbAdReady(){if(page==='jobs')jbSubscribe()}
+function jbResetUi(){jbShown=JB_PAGE;jbEditId=null;jbEditVal='';jbDelId=null;jbAskId=null;jbAskVal='';jbAskErr=false;jbMsg('')}
 function jbPick(j){
   if(!JB_TABS.includes(j)||j===jbJob)return;
-  jbJob=j;ls.set('regi_jb_job',j);
-  jbShown=JB_PAGE;jbEditId=null;jbEditVal='';jbDelId=null;jbAskId=null;jbAskVal='';jbAskErr=false;jbMsg('');
-  jbRenderTabs();jbSubscribe();
+  jbJob=j;ls.set('regi_jb_job',j);jbSync();
+  jbResetUi();jbRenderTabs();jbSubscribe();
+}
+function jbPickMenu(k){
+  if(!jbMenus().some(x=>x[0]===k))return;
+  jbPref=k;ls.set('regi_jb_menu',k);
+  if(k===jbMenu)return;
+  jbMenu=k;
+  jbResetUi();jbRenderTabs();jbCnt();jbSubscribe();
 }
 function jbCnt(){$('jb-cnt').textContent=jbLen($('jb-in').value)+'/'+JB_MAX}
 async function jbSave(){
@@ -4579,7 +4611,7 @@ async function jbSave(){
   if(!ad){jbMsg('연결 중입니다. 잠시 뒤 다시 시도하세요.','err');return}
   jbBusy=true;$('jb-save').disabled=true;
   try{
-    await ad.saveJobComment(jbJob,{name,text,owner:OWNER,pw:jbPwHash(jbJob,name,pw)});
+    await ad.saveJobComment(jbJob,{name,text,owner:OWNER,pw:jbPwHash(jbSalt(jbJob,jbMenu),name,pw)},jbMenu);
     ls.set('regi_jid',name);
     $('jb-in').value='';$('jb-pw').value='';jbCnt();jbMsg('등록했습니다.','ok');
   }catch(e){jbMsg('등록하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
@@ -4593,11 +4625,12 @@ $('jb-id').addEventListener('input',()=>{jbMsg('');ls.set('regi_jid',$('jb-id').
 $('jb-pw').addEventListener('input',()=>jbMsg(''));
 $('jb-pw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();jbSave()}});
 $('jb-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-job]');if(b)jbPick(b.dataset.job)});
+$('jb-menus').addEventListener('click',e=>{const b=e.target.closest('button[data-menu]');if(b)jbPickMenu(b.dataset.menu)});
 $('jb-list').addEventListener('input',e=>{if(e.target.classList.contains('jb-edit'))jbEditVal=e.target.value;else if(e.target.classList.contains('jb-apw')){jbAskVal=e.target.value;if(jbAskErr){jbAskErr=false;const er=e.target.parentNode.querySelector('.err');if(er)er.remove()}}});
 $('jb-list').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.classList.contains('jb-apw')){e.preventDefault();const b=e.target.parentNode.querySelector('button[data-a="a-ok"]');if(b)b.click()}});
 $('jb-list').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
-  const a=b.dataset.a,id=b.dataset.id,job=jbJob;
+  const a=b.dataset.a,id=b.dataset.id,job=jbJob,m=jbMenu,live=()=>job===jbJob&&m===jbMenu;
   if(a==='more'){jbShown+=JB_PAGE;jbRenderList();return}
   const jbAskFocus=()=>{const t=$('jb-list').querySelector('.jb-apw');if(t)t.focus()};
   const jbDoEdit=c=>{jbEditId=c.id;jbEditVal=c.text;jbDelId=null;jbAskId=null;jbAskVal='';jbAskErr=false;jbMsg('');jbRenderList();const t=$('jb-list').querySelector('.jb-edit');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}};
@@ -4611,9 +4644,9 @@ $('jb-list').addEventListener('click',async e=>{
   if(a==='a-ok'){
     const c=jbList.find(x=>x.id===id);if(!c)return;
     const v=jbAskVal;
-    if(!v||!c.pw||jbPwHash(job,c.name,v)!==c.pw){jbAskVal='';jbAskErr=true;jbRenderList();jbAskFocus();return}
+    if(!v||!c.pw||jbPwHash(jbSalt(job,m),c.name,v)!==c.pw){jbAskVal='';jbAskErr=true;jbRenderList();jbAskFocus();return}
     if(jbAskAct==='edit'){jbDoEdit(c);return}
-    try{await ad.deleteJobComment(job,id);jbAskId=null;jbAskVal='';jbAskErr=false;if(job===jbJob){jbMsg('삭제했습니다.','ok');jbRenderList()}}
+    try{await ad.deleteJobComment(job,id,m);jbAskId=null;jbAskVal='';jbAskErr=false;if(live()){jbMsg('삭제했습니다.','ok');jbRenderList()}}
     catch(err){jbMsg('삭제하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
     return;
   }
@@ -4622,19 +4655,19 @@ $('jb-list').addEventListener('click',async e=>{
     const text=jbClean(jbEditVal);
     if(!text){jbMsg('내용을 입력하세요.','err');return}
     if(jbLen(text)>JB_MAX){jbMsg(JB_MAX+'자 이내로 입력하세요.','err');return}
-    try{await ad.updateJobComment(job,id,text);if(job===jbJob){jbEditId=null;jbEditVal='';jbMsg('수정했습니다.','ok');jbRenderList()}}
+    try{await ad.updateJobComment(job,id,text,m);if(live()){jbEditId=null;jbEditVal='';jbMsg('수정했습니다.','ok');jbRenderList()}}
     catch(err){jbMsg('수정하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err')}
     return;
   }
   if(a==='d-no'){jbDelId=null;jbRenderList();return}
   if(a==='d-yes'){
-    try{await ad.deleteJobComment(job,id);jbDelId=null;if(job===jbJob){jbMsg('삭제했습니다.','ok');jbRenderList()}}
+    try{await ad.deleteJobComment(job,id,m);jbDelId=null;if(live()){jbMsg('삭제했습니다.','ok');jbRenderList()}}
     catch(err){jbDelId=null;jbMsg('삭제하지 못했습니다. 연결을 확인하고 다시 시도하세요.','err');jbRenderList()}
   }
 });
 PAGE_HOOKS.jobs=()=>{jbShown=JB_PAGE;jbEditId=null;jbDelId=null;jbAskId=null;jbAskVal='';jbAskErr=false;jbRender();jbSubscribe()};
 PAGE_LEAVE.jobs=()=>{jbUnsubscribe();lbxClose()};
-$('jb-img').addEventListener('click',e=>{const b=e.target.closest('.jb-im');if(!b)return;const m=(JB_IMGS[jbJob]||[])[+b.dataset.i];if(m)lbxOpen(m,b)});
+$('jb-img').addEventListener('click',e=>{const b=e.target.closest('.jb-im');if(!b)return;const m=((JB_IMGS[jbJob]||{})[jbMenu]||[])[+b.dataset.i];if(m)lbxOpen(m,b)});
 
 showPage(pageFromHash());
 
