@@ -2496,14 +2496,21 @@ $('vseg').addEventListener('click',e=>{
    입력 P: [{chars:[{job}]}]  (chars[0]=본캐, 최대 3개). 출력: 3개 포스, 포스마다 1파티(본캐라인)·2파티 각 {p,c} 목록.
    - 각 사람은 포스마다 캐릭터 1개만 쓰고, 본캐는 정확히 한 포스에만 들어간다. 캐릭터 2개면 한 포스, 1개면 두 포스를 쉰다.
    - 한 포스의 본캐는 모두 1파티. 1파티 빈자리는 부캐로 채운다(탱커·서폿 우선). 2파티에는 서폿 1개 이상.
-   - 같은 직업 중복은 대체 인원이 있는 한 피한다. 치유는 앞 포스부터 2개씩 채운다.
-   - 본캐 탱커(수호·검성)는 모든 모드에서 서로 다른 포스로 고르게 나눈다(HQ_TANKSP). 파티 안에서는 본캐를 앞쪽에 먼저 놓는다. */
+   - 같은 직업 중복은 대체 인원이 있는 한 피한다. 어쩔 수 없을 때는 원딜 > 근딜 > 검성 > 서폿 > 수호 순으로 중복을 덜 아프게 본다(HQ_DUPW). 치유는 앞 포스부터 2개씩 채운다.
+   - 본캐 탱커(수호·검성)는 모든 모드에서 서로 다른 포스로 고르게 나눈다(HQ_TANKSP). 피할 수 없이 겹치면 검성+검성처럼 같은 직업끼리보다 수호+검성처럼 다른 직업끼리 겹치게 한다(HQ_TANKJOB).
+   - 파티 안에서는 본캐를 앞쪽에 먼저 놓는다. */
 const HQ_PEN={mainOut:30,noSup1:12,noTank1:8,noSup2:10,dupParty:3,supExtra:4,tankExtra:2,dupPosse:1,heal:[0.6,0.4,0.2],balance:6,skip:0.3,size:0.5};
+/* 같은 직업이 한 파티에 겹칠 때 직업별 감점(겹친 1건당). 중복이 덜 아픈 순서: 원딜 > 근딜 > 검성 > 서폿 > 수호.
+   실제로 깎이는 점수는 원딜 1 · 근딜 2 · 검성 3 · 서폿 6 · 수호 7 — 서폿은 '한 파티 서폿 2명 이상' 감점(supExtra 4)이 따로 붙으므로 같은 직업 가산은 2,
+   3포스 1파티는 탱커 2명 감점(tankExtra 2)이 검성·수호에 더 붙어도 순서가 그대로 유지된다. 포스 안 3번째 이상 중복(dupPosse)도 같은 비율로 맞춘다 */
+const HQ_DUPW={'궁성':1,'정령성':1,'마도성':1,'살성':2,'권성':2,'검성':3,'호법성':2,'치유성':2,'수호성':7};
+const hqDupW=j=>HQ_DUPW[j]===undefined?HQ_PEN.dupParty:HQ_DUPW[j];
 /* 본1·부3(4포스)·본1·부4(5포스) 전용 점수: 두 파티 모두 서폿 1개(치유 우선, 차선 호법)가 가장 중요하고, 탱커 조건은 없다.
    본캐 서폿은 앞 포스부터 치유 → 호법 순으로 하나씩 넣고(남으면 다시 앞 포스부터), 편성 뒤 포스를 그 순서로 늘어놓는다(supOrd) */
 const HQ_PEN4={mainOut:30,noSup:40,hoOnly:2,balance:12,supOrd:2};
-/* 본캐 탱커 분산(모든 모드 공통): 같은 포스에 겹치는 본캐 탱커 쌍마다(피할 수 없는 최소 쌍은 제외) 감점. 수호·검성은 구분하지 않는다 */
-const HQ_TANKSP=6;
+/* 본캐 탱커 분산(모든 모드 공통): 같은 포스에 겹치는 본캐 탱커 쌍마다(피할 수 없는 최소 쌍은 제외) 감점(HQ_TANKSP).
+   그중 같은 직업끼리 겹친 쌍(검성+검성, 수호+수호)은 수호+검성 쌍보다 조금 더 감점한다(HQ_TANKJOB, 쌍당 추가분; 수호가 검성보다 중복이 더 안 좋다) */
+const HQ_TANKSP=10,HQ_TANKJOB={'검성':2,'수호성':3};
 const hqRank=j=>TANK_JOBS.includes(j)?0:MELEE_JOBS.includes(j)?1:RANGE_JOBS.includes(j)?2:j==='호법성'?4:j==='치유성'?5:3;
 const hqSup=j=>j==='치유성'||j==='호법성';
 const hqCombos=(n,k)=>{const out=[];const cur=[];(function go(s){if(cur.length===k){out.push(cur.slice());return}for(let i=s;i<n;i++){cur.push(i);go(i+1);cur.pop()}})(0);return out};
@@ -2512,7 +2519,7 @@ function hqCombosOf(n,k){const key=n+','+k;let v=hqComboMemo.get(key);if(!v){v=h
 function hqPartyPen(items,tank){
   let pen=0,sup=0,tk=0;const cnt={};
   items.forEach(o=>{cnt[o.job]=(cnt[o.job]||0)+1;if(hqSup(o.job))sup++;if(TANK_JOBS.includes(o.job))tk++});
-  Object.keys(cnt).forEach(j=>{if(cnt[j]>1)pen+=HQ_PEN.dupParty*(cnt[j]-1)});
+  Object.keys(cnt).forEach(j=>{if(cnt[j]>1)pen+=hqDupW(j)*(cnt[j]-1)});
   if(sup>1)pen+=HQ_PEN.supExtra*(sup-1);
   return {pen,sup,tk};
 }
@@ -2535,7 +2542,7 @@ function hqSplitRaw(items){
     if(a.tk>1)pen+=HQ_PEN.tankExtra*(a.tk-1);
     if(B.length&&!b.sup)pen+=HQ_PEN.noSup2;
     const cnt={};items.forEach(o=>{cnt[o.job]=(cnt[o.job]||0)+1});
-    Object.keys(cnt).forEach(j=>{if(cnt[j]>2)pen+=HQ_PEN.dupPosse*(cnt[j]-2)});
+    Object.keys(cnt).forEach(j=>{if(cnt[j]>2)pen+=HQ_PEN.dupPosse*hqDupW(j)/HQ_PEN.dupParty*(cnt[j]-2)});
     if(!best||pen<best.pen-1e-9)best={pen,A:comb.slice()};
   }
   return best||{pen:0,A:[]};
@@ -2556,7 +2563,7 @@ function hqSplitRaw4(items){
     if(!a.sup)pen+=HQ_PEN4.noSup;else if(!heal(A))pen+=HQ_PEN4.hoOnly;
     if(B.length){if(!b.sup)pen+=HQ_PEN4.noSup;else if(!heal(B))pen+=HQ_PEN4.hoOnly}
     const cnt={};items.forEach(o=>{cnt[o.job]=(cnt[o.job]||0)+1});
-    Object.keys(cnt).forEach(j=>{if(cnt[j]>2)pen+=HQ_PEN.dupPosse*(cnt[j]-2)});
+    Object.keys(cnt).forEach(j=>{if(cnt[j]>2)pen+=HQ_PEN.dupPosse*hqDupW(j)/HQ_PEN.dupParty*(cnt[j]-2)});
     if(!best||pen<best.pen-1e-9)best={pen,A:comb.slice()};
   }
   return best||{pen:0,A:[]};
@@ -2613,10 +2620,10 @@ function hqEval(P,assign,withParts,NP){
   NP=hqNPn(NP);const m4=NP!==3;
   const pos=[];for(let k=0;k<NP;k++)pos.push([]);
   P.forEach((pp,p)=>{const a=assign[p];for(let k=0;k<NP;k++){const c=a[k];if(c>=0)pos[k].push({p,c,job:pp.chars[c].job,main:(pp.chars[c].main===undefined?c===0:!!pp.chars[c].main)?1:0})}});
-  let sc=0;const parts=[],mc=new Array(NP).fill(0),sz=new Array(NP).fill(0),tm=new Array(NP).fill(0);
+  let sc=0;const parts=[],mc=new Array(NP).fill(0),sz=new Array(NP).fill(0),tm=new Array(NP).fill(0),tg=new Array(NP).fill(0);
   for(let k=0;k<NP;k++){
     const r=hqSplit(pos[k],m4);sc+=r.pen;if(withParts)parts.push(r);
-    mc[k]=pos[k].reduce((t,o)=>t+o.main,0);sz[k]=pos[k].length;tm[k]=pos[k].reduce((t,o)=>t+(o.main&&TANK_JOBS.includes(o.job)?1:0),0);
+    mc[k]=pos[k].reduce((t,o)=>t+o.main,0);sz[k]=pos[k].length;tm[k]=pos[k].reduce((t,o)=>t+(o.main&&TANK_JOBS.includes(o.job)?1:0),0);tg[k]=pos[k].reduce((t,o)=>t+(o.main&&o.job==='검성'?1:0),0);
     if(!m4){
       const h=pos[k].filter(o=>o.job==='치유성').length;
       sc+=HQ_PEN.heal[k]*(2-Math.min(2,h));
@@ -2628,7 +2635,12 @@ function hqEval(P,assign,withParts,NP){
     for(let k=0;k<NP;k++)if(hqKeyCmp(sk[k],T[k])!==0)sc+=HQ_PEN4.supOrd;
   }
   {const T=tm.reduce((a,x)=>a+x,0);
-    if(T>1){let pr=0;tm.forEach(x=>{pr+=x*(x-1)/2});const q=Math.floor(T/NP),rm=T%NP;sc+=HQ_TANKSP*(pr-((NP-rm)*q*(q-1)/2+rm*(q+1)*q/2))}}
+    if(T>1){
+      const mp=n=>{const q=Math.floor(n/NP),rm=n%NP;return (NP-rm)*q*(q-1)/2+rm*(q+1)*q/2};   /* n명을 포스에 가장 고르게 나눴을 때 겹치는 쌍 수 */
+      const G=tg.reduce((a,x)=>a+x,0);let pr=0,sg=0,ss=0;
+      tm.forEach((x,k)=>{const g=tg[k],s=x-g;pr+=x*(x-1)/2;sg+=g*(g-1)/2;ss+=s*(s-1)/2});
+      sc+=HQ_TANKSP*(pr-mp(T))+HQ_TANKJOB['검성']*(sg-mp(G))+HQ_TANKJOB['수호성']*(ss-mp(T-G));
+    }}
   sc+=HQ_PEN.size*(Math.max(...sz)-Math.min(...sz));
   P.forEach((pp,p)=>{
     const a=assign[p],nc=pp.chars.length;
