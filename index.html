@@ -509,6 +509,10 @@ body.widep .wrap{max-width:1120px}
 .ckt th:first-child,.ckt td:first-child{width:28px;text-align:center;padding-left:2px;padding-right:2px;color:var(--text3)}
 .ckt th:last-child,.ckt td:last-child{width:48px;text-align:center}
 .ckt .hqin{min-width:0;width:100%}
+.ckt .ckc{display:flex;gap:4px;align-items:center}
+.ckt .ckc .cki{flex:1 1 0;min-width:0;width:auto}
+.ckt .ckc .cks{flex:0 0 38%}
+.ckt .cks::placeholder{font-size:12px}
 .ckt td{overflow:hidden;text-overflow:ellipsis}
 .ckt tr.on td{background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .ckb{width:32px;height:32px;min-height:0;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;font-weight:700;color:transparent;background:transparent;vertical-align:middle}
@@ -2760,7 +2764,8 @@ function hqCompose(){
   hqSay(`${hqWhenText(w)} 기준 ${chosen.length}명으로 ${NP}개 포스를 편성했습니다.`,'ok');
 }
 /* 직접구성 입력: 10행 × 3칸(본캐·부캐·부캐, 본1부3 모드는 4칸, 본1부4 모드는 5칸). 닉네임(직접 입력, 로그인 캐릭터와 무관) 또는 직업(검성/검 등) */
-const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0]});
+const normChkSv=v=>typeof v==='string'?v.replace(/[\[\]\/\s]/g,'').slice(0,3):'';
+const normChk=r=>[...Array(10)].map((_,i)=>{const x=Array.isArray(r)&&Array.isArray(r[i])?r[i]:[];return [typeof x[0]==='string'?x[0].slice(0,20):'',typeof x[1]==='string'?x[1].slice(0,20):'',x[2]?1:0,normChkSv(x[3])]});
 const normSv=x=>[...Array(10)].map((_,r)=>{const v=Array.isArray(x)&&typeof x[r]==='string'?x[r].replace(/[\[\]\/\s]/g,'').slice(0,3):'';return v});
 /* 닉네임[서버] 표기: 서버 칸이 있으면 항상 뒤에 붙인다(닉네임에 직접 적은 [서버]가 있어도 닉[~][서버]) */
 const hqFull=d=>{const n=d.name||d.label||'';return d.srv?`${n}[${d.srv}]`:n};
@@ -4460,12 +4465,13 @@ function hhChkHTML(){
     const rs=rows.slice(g*5,g*5+5),gn=rs.filter(r=>r[2]).length;
     const body=rs.map((r,k)=>{
       const i=g*5+k,lab=`${g+1}파티 ${k+1}번`;
-      return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td><input type="text" class="hqin cki" data-i="${i}" data-k="0" maxlength="20" autocomplete="off" placeholder="닉네임 직접 입력" aria-label="${lab} 닉네임" value="${esc(r[0]||r[1])}"></td><td><button type="button" class="ckb${r[2]?' on':''}" data-ck="t" data-i="${i}" aria-pressed="${!!r[2]}" aria-label="${lab} 체크">✓</button></td></tr>`;
+      return `<tr class="${r[2]?'on':''}"><td>${k+1}</td><td><div class="ckc"><input type="text" class="hqin cki" data-i="${i}" data-k="0" maxlength="20" autocomplete="off" placeholder="닉네임 직접 입력" aria-label="${lab} 닉네임" value="${esc(r[0]||r[1])}"><input type="text" class="hqin cki cks" data-i="${i}" data-k="1" maxlength="3" autocomplete="off" placeholder="서버 입력" aria-label="${lab} 서버" value="${esc(r[3])}"></div></td><td><button type="button" class="ckb${r[2]?' on':''}" data-ck="t" data-i="${i}" aria-pressed="${!!r[2]}" aria-label="${lab} 체크">✓</button></td></tr>`;
     }).join('');
     return `<div class="ckp"><div class="ckpt">${g+1}파티 <i>5명</i><em>${gn}/5</em></div><div class="hqtw"><table class="hqt ckt"><thead><tr><th>#</th><th>닉네임</th><th>체크</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
   };
   const btn=`<button type="button" class="ckall${all?' on':''}" data-ck="all" aria-pressed="${all}"><span class="ckbox">✓</span>${all?'모두 해제':'모두 체크'}</button>`;
-  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div></div>`;
+  const clr=hhPend==='chk'?'<span class="askt">닉네임·서버·체크를 모두 지울까요?</span><button class="danger" data-hh="crows-yes">지우기</button><button data-hh="clear-no">취소</button>':'<button data-hh="crows">입력 지우기</button>';
+  return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div></div><div class="pbar">${clr}</div>`;
 }
 function hhRender(force){
   if(page!=='hqh')return;
@@ -4531,8 +4537,11 @@ $('hhview').addEventListener('input',e=>{
   const t=e.target;if(!t.classList)return;
   if(t.classList.contains('cki')){
     const i=+t.dataset.i,k=+t.dataset.k;
-    if(!(i>=0&&i<10)||k!==0)return;
-    HH.chk=normChk(HH.chk);HH.chk[i][0]=t.value.slice(0,20);HH.chk[i][1]='';hhSave();
+    if(!(i>=0&&i<10)||(k!==0&&k!==1))return;
+    HH.chk=normChk(HH.chk);
+    if(k===1){const v=normChkSv(t.value);if(v!==t.value)t.value=v;HH.chk[i][3]=v}
+    else{HH.chk[i][0]=t.value.slice(0,20);HH.chk[i][1]=''}
+    hhSave();
     return;
   }
   if(t.classList.contains('hqsv')){
@@ -4591,6 +4600,8 @@ $('hhview').addEventListener('click',e=>{
   if(a==='mgo'){hhCompose();return}
   if(a==='mclear'){hhPend='res';hhRender(true);return}
   if(a==='mrows'){hhPend='rows';hhRender(true);return}
+  if(a==='crows'){hhPend='chk';hhRender(true);return}
+  if(a==='crows-yes'){HH.chk=normChk(null);hhPend=null;hhSave();hhRender(true);return}
   if(a==='clear-no'){hhPend=null;hhRender(true);return}
   if(a==='mclear-yes'){HH.res=null;hhPend=null;hhSave();hhRender(true);return}
   if(a==='mrows-yes'){HH.in=normRows(null);HH.sv=normSv(null);hhPend=null;hhSave();hhRender(true);return}
