@@ -1251,6 +1251,8 @@ function demoAdapter(){
   const members={t1:new Set([...pool.slice(0,24),'민수1','지연1','푸른','달빛']),t2:new Set([...pool.slice(0,14),'푸른']),t3:new Set([...pool.slice(0,9)])};
   prof.set('푸른',{job:'궁성',owner:'o_푸른'});prof.set('달빛',{job:'권성',owner:'o_달빛'});
   let settingsJson=null;
+  let arcDoc=null;try{arcDoc=JSON.parse(localStorage.getItem('regi_demo_arc')||'null')}catch(e){arcDoc=null}
+  const arcSubs=new Set();
   const tabSubs=new Set(),entSubs=new Map(),memoSubs=new Map(),planSubs=new Map(),profSubs=new Set(),setSubs=new Set(),memSubs=new Map();
   const DKEY='regi_demo_v3';
   const snap=()=>({prof:[...prof],tabs:tabsData,ent:Object.fromEntries(Object.entries(ent).map(([t,m])=>[t,[...m]])),memo:Object.fromEntries(Object.entries(memo).map(([t,m])=>[t,[...m]])),plans,members:Object.fromEntries(Object.entries(members).map(([t,x])=>[t,[...x]])),mains:Object.fromEntries(Object.entries(mains).map(([t,x])=>[t,[...x]])),offs:Object.fromEntries(Object.entries(offs).map(([t,x])=>[t,[...x]])),oks:Object.fromEntries(Object.entries(oks).map(([t,x])=>[t,[...x]])),cvs,settingsJson});
@@ -1319,6 +1321,8 @@ function demoAdapter(){
     async saveProfile(name,job,owner){prof.set(name,{job,owner});nProf()},
     async deleteProfile(name){prof.delete(name);nProf()},
     async saveSettings(json){settingsJson=json;persist();setSubs.forEach(cb=>cb(settingsJson))},
+    subscribeArc(cb){arcSubs.add(cb);setTimeout(()=>cb(arcDoc,false),0);return()=>arcSubs.delete(cb)},
+    async saveArc(o){arcDoc={pw:String(o&&o.pw||''),json:String(o&&o.json||'')};try{localStorage.setItem('regi_demo_arc',JSON.stringify(arcDoc))}catch(e){}arcSubs.forEach(cb=>cb(arcDoc,false))},
     async savePlan(t,json){plans[t]=json;nPlan(t)},
     async getPlan(t){return plans[t]||null},
     async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set();cvs[t]={}}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
@@ -1392,6 +1396,10 @@ async function firebaseAdapter(onErr){
     saveProfile:(name,job,owner)=>F.setDoc(F.doc(db,'profiles',id(name)),{name,job,owner:String(owner||''),updatedAt:F.serverTimestamp()}),
     deleteProfile:name=>F.deleteDoc(F.doc(db,'profiles',id(name))),
     saveSettings:json=>F.setDoc(F.doc(db,'config','party'),{json}),
+    subscribeArc(cb,onE){
+      return F.onSnapshot(F.doc(db,'config','arcana'),s=>cb(s.exists()?{pw:typeof s.data().pw==='string'?s.data().pw:'',json:typeof s.data().json==='string'?s.data().json:''}:null,!!(s.metadata&&s.metadata.fromCache)),e=>{if(onE)onE(e)});
+    },
+    saveArc:o=>F.setDoc(F.doc(db,'config','arcana'),{pw:String(o&&o.pw||''),json:String(o&&o.json||'')}),
     savePlan:(t,json)=>F.setDoc(planDoc(t),{json,updatedAt:F.serverTimestamp()}),
     subscribePlanSaves:(t,cb)=>F.onSnapshot(F.collection(db,'tabs',t,'plan'),snap=>cb(savedOf(snap)),onErr),
     async getPlanSaves(t){return savedOf(await F.getDocs(F.collection(db,'tabs',t,'plan')))},
@@ -1426,6 +1434,11 @@ let ad=null;
 let adResolve,adReject;
 const adReady=new Promise((a,b)=>{adResolve=a;adReject=b});
 adReady.catch(()=>{});
+/* 아르카나 계산기 연결: 관리자가 정한 추천 세팅·추천 특화(config/arcana)를 계산기가 읽고 쓰는 통로 */
+window.__arcHost={
+  sub(cb,onE){let un=null,dead=false;adReady.then(a=>{if(!dead)un=a.subscribeArc(cb,onE)}).catch(e=>{if(onE)onE(e)});return()=>{dead=true;if(un)un()}},
+  async save(o){const a=await adReady;return a.saveArc(o)}
+};
 let tabs=[],tabId=null,ents=new Map(),unsubE=null,unsubM=null,unsubP=null;
 let unsubSv=null,saves=[],pendLoad=null;  /* 확정해 둔 포스편성(최대 3개) 목록과 불러오기 확인 대기 번호 */
 let memos=[],memosTab=null,memoDraft=false,pendMemoDel=null;
