@@ -161,6 +161,8 @@ body.adm-open{overflow:hidden}
 .ahead .asp{flex:1}
 .ahead button{min-height:32px;padding:3px 12px;font-size:13px}
 .ahead .aclose{min-width:36px;padding:3px 0;font-size:15px;line-height:1}
+.ahead #admout{background:none;border:0;border-radius:4px;padding:3px 6px;font-size:12px;color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.ahead #admout:hover{background:none;color:var(--text)}
 .abody{padding:14px 16px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
 .amsg{position:sticky;top:-14px;z-index:3}
 .amsg .err,.amsg .ok{margin:0 0 10px;padding:8px 12px;border-radius:8px;font-size:13px}
@@ -786,7 +788,7 @@ html.lbx-open{overflow:hidden}
 
 <div class="amodal" id="adm" hidden>
   <div class="awin sm" id="awin" role="dialog" aria-modal="true" aria-labelledby="admt" tabindex="-1">
-    <div class="ahead"><b id="admt">관리자</b><span class="asub" id="admsub"></span><span class="asp"></span><button type="button" data-act="alogout" id="admout" hidden>관리자 나가기</button><button type="button" id="admfold" class="aclose" title="닫기" aria-label="관리자 창 닫기">✕</button></div>
+    <div class="ahead"><b id="admt">관리자</b><span class="asub" id="admsub"></span><span class="asp"></span><button type="button" data-act="alogout" id="admout" hidden>관리자 로그아웃</button><button type="button" id="admfold" class="aclose" title="닫기" aria-label="관리자 창 닫기">✕</button></div>
     <div class="abody" id="abody">
       <div id="adm-top"></div>
       <details id="mgr" hidden>
