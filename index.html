@@ -1060,6 +1060,10 @@ let LINKED=new Set(),linkedInit=ls.get('regi_linked','')!=='';
 try{(JSON.parse(ls.get('regi_linked','[]'))||[]).forEach(o=>{if(typeof o==='string'&&o)LINKED.add(o)})}catch(e){}
 const saveLinked=()=>ls.set('regi_linked',JSON.stringify([...LINKED]));
 const mineOwners=()=>{const m=new Set(LINKED);if(OWNER)m.add(OWNER);return m};
+/* 같은 owner 라서 자동으로 로그인 목록에 올라온 캐릭터. 직접 등록하거나 본인 확인한 캐릭터가 아니므로, 이 기기가 그 owner 의 주인이라는 근거로 쓰지 않는다 */
+const AUTO=new Set();try{(JSON.parse(ls.get('regi_auto','[]'))||[]).forEach(n=>{if(typeof n==='string'&&n)AUTO.add(n)})}catch(e){}
+const saveAuto=()=>ls.set('regi_auto',JSON.stringify([...AUTO]));
+const appearedAt=new Map();  /* 이번 접속 중에 새로 생긴 프로필 이름 → 시각(관리자 이름 변경을 알아보는 데 씀) */
 
 /* ---------- 편성 알고리즘 (순수 함수) ---------- */
 const cmp=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]>b[i]?1:-1}return 0};
@@ -1985,15 +1989,66 @@ function onMembers(list,meta){
       renderChars();renderMyReset();syncMemoUI();
     }
   }
+  checkStale();
   if(syncSiblings())afterSiblings();
   else if(isHq()){renderChars();rerender()}
   renderNov();renderMgr();renderJoin();
   if(admin&&!$('adm').hidden)renderAdmin(true);
 }
+/* ---------- 낡은 owner 정리 ----------
+   "같은 사람" 은 한 기기에 함께 로그인했거나 본인 확인(본인 캐릭터입니다)을 거친 캐릭터만 묶는다.
+   이 기기가 직접 등록·확인한 캐릭터가 하나도 남아 있지 않은데(관리자가 ID 를 지우는 등) 이 기기의 owner 를 다른 캐릭터가 아직 쓰고 있다면
+   그 owner 는 더 이상 이 기기 것이 아니다. 그대로 두면 다시 로그인하는 새 ID 가 그 owner 를 받아 남과 같은 사람으로 묶이므로 새 owner 로 바꾼다. */
+let retireTimer=null;
+function heldOwners(){
+  const s=new Set();
+  Object.values(tabChars).forEach(a=>(a||[]).forEach(n=>{if(AUTO.has(n))return;const p=profiles.get(n),o=p?p.owner:profOwners.get(n);if(o)s.add(o)}));
+  return s;
+}
+function staleOwners(){
+  const out=new Set();if(!profilesLoaded)return out;
+  const held=heldOwners(),used=new Set();
+  profiles.forEach(p=>{if(p.owner)used.add(p.owner)});profOwners.forEach(o=>{if(o)used.add(o)});
+  mineOwners().forEach(o=>{if(!held.has(o)&&used.has(o))out.add(o)});
+  return out;
+}
+/* 관리자가 이름을 바꾸면 내 캐릭터가 사라지고 같은 owner 의 새 이름이 막 생긴다. 막 생긴 같은 owner 캐릭터는 내 캐릭터로 이어받는다 */
+function adoptRenamed(){
+  if(!tabId)return false;
+  const mo=mineOwners(),now=Date.now();
+  const add=[...members].filter(n=>now-(appearedAt.get(n)||0)<60000&&mo.has((profiles.get(n)||{}).owner));
+  if(!add.length)return false;
+  add.forEach(n=>{if(!chars.includes(n))chars.push(n);AUTO.delete(n);known.add(n)});
+  saveAuto();ls.set('regi_known',JSON.stringify([...known]));normAct();saveChars();
+  return true;
+}
+function retireStaleOwner(selfReg){
+  if(!profilesLoaded||unifyBusy)return false;
+  if(!selfReg&&pendingReg.size)return false;
+  const st=staleOwners();if(!st.size)return false;
+  if(selfReg&&retireTimer){clearTimeout(retireTimer);retireTimer=null}
+  if(!selfReg&&!heldOwners().size&&adoptRenamed())return 'adopt';
+  st.forEach(o=>LINKED.delete(o));
+  if(st.has(OWNER)){OWNER=newOwnerId();ls.set('regi_owner',OWNER)}
+  LINKED.add(OWNER);saveLinked();
+  return true;
+}
+/* 프로필·멤버가 바뀔 때마다 호출. 직접 등록한 캐릭터가 남아 있으면 바로, 하나도 없으면(이름 변경일 수 있어) 잠시 기다렸다가 정리한다 */
+function checkStale(){
+  if(!profilesLoaded||pendingReg.size||!staleOwners().size)return false;
+  if(heldOwners().size)return retireStaleOwner(false);
+  if(!retireTimer)retireTimer=setTimeout(()=>{
+    retireTimer=null;
+    const r=retireStaleOwner(false);
+    if(r===true){dropForeign();syncSiblings();afterSiblings()}
+    else{unifyOwners().then(()=>{const d=dropForeign(),sy=syncSiblings();if(d||sy||r==='adopt')afterSiblings()}).catch(()=>{})}
+  },3500);
+  return false;
+}
 /* 본인 확인을 마친 owner(LINKED)와 이 기기가 만든 owner 만 하나로 합친다(가장 작은 owner 기준). 다른 사람 캐릭터는 확인 전에는 합치지 않는다 */
 let unifyBusy=false;
 async function unifyOwners(){
-  if(unifyBusy||!profilesLoaded)return false;
+  if(unifyBusy||!profilesLoaded||retireTimer)return false;
   const mo=mineOwners();
   const mine=new Set();Object.values(tabChars).forEach(a=>(a||[]).forEach(n=>mine.add(n)));
   const owners=new Set();
@@ -2037,14 +2092,18 @@ function dropForeign(){
 }
 /* 이 탭에서 같은 사람(owner 같음)의 다른 캐릭터를 이 기기 로그인에 함께 올린다. 본부 투표는 모두 활성화 */
 function syncSiblings(){
-  if(!membersLoaded||!profilesLoaded||!tabId)return false;
+  if(!membersLoaded||!profilesLoaded||!tabId||retireTimer)return false;
   const mo=mineOwners();
   const cap=maxChars();
   if(chars.length>=cap)return false;
   const add=[...members].filter(n=>!chars.includes(n)&&!pendingReg.has(tabId+'\u0000'+n)&&mo.has((profiles.get(n)||{}).owner)).sort((x,y)=>(mainSet.has(y)-mainSet.has(x))||x.localeCompare(y,'ko'));
   if(!add.length)return false;
-  add.slice(0,cap-chars.length).forEach(n=>{chars.push(n);known.add(n)});
-  ls.set('regi_known',JSON.stringify([...known]));
+  add.slice(0,cap-chars.length).forEach(n=>{
+    /* 다른 투표에 직접 등록해 둔 캐릭터는 자동으로 올라왔다고 표시하지 않는다 */
+    const mineElsewhere=Object.entries(tabChars).some(([k,a])=>k!==tabId&&(a||[]).includes(n)&&!AUTO.has(n));
+    chars.push(n);known.add(n);if(!mineElsewhere)AUTO.add(n);
+  });
+  saveAuto();ls.set('regi_known',JSON.stringify([...known]));
   normAct();saveChars();
   return true;
 }
@@ -2052,11 +2111,13 @@ function afterSiblings(){renderChars();renderMyReset();syncMemoUI();renderJobFix
 function onProfiles(list){
   const m=new Map();
   list.forEach(p=>{if(p&&p.name&&JOBS.includes(p.job))m.set(p.name,{job:p.job,owner:p.owner||null})});
+  {const had=profilesLoaded,prev=profiles;if(had){const now=Date.now();m.forEach((v,n)=>{if(!prev.has(n))appearedAt.set(n,now)})}}
   profiles=m;profilesLoaded=true;
   profOwners=new Map(list.filter(p=>p&&p.name).map(p=>[p.name,p.owner||'']));bump();
   if(!linkedInit){const mo=new Set([OWNER]);Object.values(tabChars).forEach(a=>(a||[]).forEach(n=>{const q=profiles.get(n);if(q&&q.owner&&!q.owner.startsWith('sp_'))mo.add(q.owner)}));LINKED=mo;saveLinked();linkedInit=true}
   renderChars();renderJobFix();renderMemos();renderMgr();rerender();renderQuick();
   if(!$('onboard').hidden)renderObQuick();
+  checkStale();
   unifyOwners().then(()=>{const d=dropForeign(),sy=syncSiblings();if(d||sy)afterSiblings()}).catch(()=>{});
 }
 function parseRules(json){
@@ -2436,6 +2497,7 @@ async function registerCharInner(name,job,tid,asMain,ok,code){
   tid=tid||tabId;
   const m=validName(name);if(m)return m;
   await waitProfiles();
+  retireStaleOwner(true);  /* 이 기기의 낡은 owner 를 새 캐릭터가 물려받지 않게 먼저 정리 */
   const hq=kindOf(tabs.find(t=>t.id===tid))==='hq';
   const list=tabChars[tid]||(tabChars[tid]=[]);
   if(list.includes(name))return '이미 이 투표에 추가한 캐릭터입니다.';
@@ -2478,6 +2540,7 @@ async function registerCharInner(name,job,tid,asMain,ok,code){
     members.add(name);bump();
   }
   if(!list.includes(name))list.push(name);known.add(name);addedAt.set(tid+'\u0000'+name,Date.now());
+  AUTO.delete(name);saveAuto();
   tabCi[tid]=list.length-1;tabAct[tid]=hq?[...list]:[name];
   if(tid===tabId){chars=list;ci=list.length-1;act=hq?new Set([...act].filter(c=>list.includes(c)&&c!==name).concat(off?[]:[name])):new Set([name])}
   ls.set('regi_tact',JSON.stringify(tabAct));
@@ -3440,7 +3503,12 @@ function planText(){
     const day=days[pi];
     const cells=layoutCells(pi);
     if(!day&&!cells.some(Boolean))return;
-    const rows=[cells.slice(0,5),cells.slice(5,10)].map(r=>r.filter(Boolean).join(' ')).filter(Boolean);
+    /* 빈칸은 자리에 맞춰 표시한다: 수호성이 없으면 제일 먼저 [탱공석], 치유성이 2명보다 적으면 모자란 만큼(최대 2) [치유공석], 나머지는 [공석] */
+    const need=[];
+    if(!cells.some(n=>n&&jobOf(n)==='수호성'))need.push('[탱공석]');
+    for(let k=cells.filter(n=>n&&jobOf(n)==='치유성').length;k<2;k++)need.push('[치유공석]');
+    const lab2=cells.map(n=>n||need.shift()||'[공석]');
+    const rows=[lab2.slice(0,5),lab2.slice(5,10)].map(r=>r.join(' ')).filter(Boolean);
     out.push([`${pi+1}포스${day?` ${D[day.d]}요일 ${lab(day.s)}`:''}`].concat(rows).join('\n'));
   });
   return out.join('\n\n');
@@ -4110,6 +4178,8 @@ $('mgr-body').addEventListener('click',async e=>{
   }catch(ex){const pd=ex&&(ex.code==='permission-denied'||/permission/i.test(String(ex.message||'')));err((a==='ok'||a==='ok-off')&&pd?'허용은 새 firestore.rules를 Firebase에 게시해야 저장됩니다. 규칙을 게시한 뒤 다시 시도하세요.':'처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.')}
 });
 async function renameChar(old,nv,job,oldProf){
+  /* 새 이름의 프로필을 먼저 만든다. 소유자 기기는 "내 캐릭터가 사라지고 같은 owner 의 새 이름이 막 생겼다" 로 이름 변경을 알아보고 새 이름을 이어받는다 */
+  {const tp0=profiles.get(nv);await ad.saveProfile(nv,tp0?tp0.job:job,(tp0&&tp0.owner)||(oldProf&&oldProf.owner)||keepOwner(old))}
   for(const t of tabs){
     const a=await ad.getEntry(t.id,old);
     if(a){
@@ -4130,8 +4200,6 @@ async function renameChar(old,nv,job,oldProf){
     const mo=await ad.getMember(t.id,old);
     if(mo){await ad.saveMember(t.id,nv,t.kind==='hq'?!!mo.main:undefined,t.kind==='hq'?!!mo.off:undefined,mo.ok?true:undefined);await ad.deleteMember(t.id,old)}
   }
-  const tp=profiles.get(nv);
-  await ad.saveProfile(nv,tp?tp.job:job,(tp&&tp.owner)||(oldProf&&oldProf.owner)||keepOwner(old));
   await ad.deleteProfile(old);
   Object.keys(tabChars).forEach(k=>{tabChars[k]=[...new Set(tabChars[k].map(c=>c===old?nv:c))]});
   if(known.has(old)){known.delete(old);known.add(nv)}
