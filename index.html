@@ -734,7 +734,7 @@ html.lbx-open{overflow:hidden}
       <div id="pv-admin" hidden>
         <div class="pv-sec"><h3>포스 모드 <span>현재 투표 · 1포스만 편성하거나 1·2포스를 함께 편성합니다</span></h3><div class="seg" id="pv-np" role="group" aria-label="포스 모드"><button type="button" data-np="1" aria-pressed="false">1포스 모드</button><button type="button" data-np="2" aria-pressed="true" class="on">2포스 모드</button></div></div>
         <div class="pv-sec"><h3>시간 지정 <span>자동은 추천 요일·시간을 따릅니다</span></h3><div class="lead"><div class="sc"><label>1포스 요일<select id="pv-d0"></select></label><label>1포스 시간<select id="pv-t0"></select></label></div><div class="sc"><label>2포스 요일<select id="pv-d1"></select></label><label>2포스 시간<select id="pv-t1"></select></label></div></div></div>
-        <div class="pv-sec"><h3>편성 규칙 <span>모든 투표 공통 · 체크를 풀면 고려하지 않음</span></h3><div class="rgrid" id="pv-rules"></div><p class="hintline">조건을 못 맞춰도 오류 없이 가능한 만큼 채우고, 못 맞춘 조건은 결과에 표시합니다. 인원이 부족하면 두 포스의 필수 직업(최소·정확히)을 먼저 채운 뒤, 남은 인원은 1포스부터 10명까지 채우고 나머지를 2포스에 넣습니다. 같은 사람의 캐릭터는 서로 다른 포스에 넣습니다. 근접딜러(살성·권성)와 원거리딜러(궁성·정령성·마도성)는 묶어서 세고, 묶음 안에서는 가능한 사람 중 무작위로 편성합니다. 포스 편성을 다시 누르면 무작위 선택이 새로 바뀝니다.</p></div>
+        <div class="pv-sec"><h3>편성 규칙 <span>모든 투표 공통 · 체크를 풀면 고려하지 않음</span></h3><div class="rgrid" id="pv-rules"></div><p class="hintline">조건을 못 맞춰도 오류 없이 가능한 만큼 채우고, 못 맞춘 조건은 결과에 표시합니다. 인원이 부족하면 두 포스의 필수 직업(최소·정확히)을 먼저 채운 뒤, 남은 자리는 근접딜러·원거리딜러·호법성 중에서 무작위로, 그래도 모자라면 검성으로 채웁니다. 수호성·치유성은 필수 직업 조건으로 넣고, 그 뒤에도 자리가 남을 때만 상한을 넘지 않는 범위에서 채웁니다. 여러 편성안 중에는 총 인원 > 조건 충족 > 10명 완성 순으로 고릅니다. 같은 사람의 캐릭터는 서로 다른 포스에 넣습니다. 근접딜러(살성·권성)와 원거리딜러(궁성·정령성·마도성)는 묶어서 세고, 묶음 안에서는 가능한 사람 중 무작위로 편성합니다. 포스 편성을 다시 누르면 무작위 선택이 새로 바뀝니다.</p></div>
         <div class="pv-sec"><h3>포스장 <span>해당 요일에 투표한 캐릭터 중에서</span></h3><div class="lead" id="pv-leaders"></div></div>
         <div class="pbar" id="pv-btns"></div>
       </div>
@@ -1099,6 +1099,15 @@ function compose(people,rules,leaders,R,mode,init){
     if(r.mode==='max'||r.mode==='exact')return cnt(pi,g)<r.n;
     return true;
   };
+  /* 빈자리 채우기 순서: 근접·원거리 딜러·호법성(직업 미정 포함)을 먼저 — 사람 순서(무작위)대로 — 그다음 검성, 마지막으로 수호성·치유성.
+     수호성·치유성은 상한을 지킬 때만 채우고, 상한을 무시하는 2단계에서는 아예 채우지 않는다(치유 정확히 2인데 4명이 되는 일을 막음).
+     같은 순서 안에서는 이 포스에만 올 수 있는 사람을 먼저 쓴다. */
+  const tierOf=p=>p.job==='검성'?1:(p.job==='수호성'||p.job==='치유성')?2:0;
+  const pick=(pi,c)=>{
+    let t=9;c.forEach(p=>{const k=tierOf(p);if(k<t)t=k});
+    const ct=c.filter(p=>tierOf(p)===t),only=ct.filter(p=>!av(p,1-pi));
+    return (only.length?only:ct)[0];
+  };
   const fill=strict=>{
     let again=true;
     while(again){
@@ -1106,10 +1115,9 @@ function compose(people,rules,leaders,R,mode,init){
       const order=[0,1].sort((x,y)=>members[x].length-members[y].length);
       for(const pi of order){
         if(members[pi].length>=R)continue;
-        const c=pool(pi,p=>!oc(pi,p)&&(!strict||okMax(pi,p)));
+        const c=pool(pi,p=>!oc(pi,p)&&(strict?okMax(pi,p):tierOf(p)<2));
         if(!c.length)continue;
-        const only=c.filter(p=>!av(p,1-pi));
-        add(pi,(only.length?only:c)[0]);
+        add(pi,pick(pi,c));
         again=true;break;
       }
     }
@@ -1120,10 +1128,9 @@ function compose(people,rules,leaders,R,mode,init){
      1단계: 상한을 지킴 / 2단계: 상한만 무시. 같은 사람(owner)의 캐릭터 중복은 어떤 단계에서도 넣지 않는다. */
   const fillOne=(pi,lv)=>{
     while(members[pi].length<R){
-      const c=pool(pi,p=>lv===1?(okMax(pi,p)&&!oc(pi,p)):!oc(pi,p));
+      const c=pool(pi,p=>lv===1?(okMax(pi,p)&&!oc(pi,p)):(!oc(pi,p)&&tierOf(p)<2));
       if(!c.length)break;
-      const only=c.filter(p=>!av(p,1-pi));
-      add(pi,(only.length?only:c)[0]);
+      add(pi,pick(pi,c));
     }
   };
   if(mode==='seq0'||mode==='seq1'){(mode==='seq1'?[1,0]:[0,1]).forEach(pi=>{reqPhase([pi]);fillOne(pi,1);fillOne(pi,2)})}
@@ -1158,8 +1165,8 @@ function evalRes(res,rules,R,nP){
   const fill0=uniq(res.members[0]);
   const nFull=res.members.slice(0,nP).filter(m=>m.length>=R).length;
   const mx=Math.max(...res.members.slice(0,nP).map(uniq));
-  /* 우선순위: 편성 인원 > 완성된 포스(R명) 수 > 필수 직업 충족 > 가장 많이 찬 포스의 인원(1·2포스 무관) > 그 밖의 위반 */
-  return {viol,need,checks,F,full,tier,n0,n1,fill0,nFull,mx,S:tier?[1,F,0,0,0,0]:[0,F,nFull,-need,mx,-(viol-need)]};
+  /* 우선순위: 편성 인원 > 필수 직업 충족 > 그 밖의 조건 위반(상한 초과 등) > 완성된 포스(R명) 수 > 가장 많이 찬 포스의 인원(1·2포스 무관) */
+  return {viol,need,checks,F,full,tier,n0,n1,fill0,nFull,mx,S:tier?[1,F,0,0,0,0]:[0,F,-need,-(viol-need),nFull,mx]};
 }
 function composeBest(people,rules,leaders,R,nP,K,seed,init){
   const base=people.slice().sort((x,y)=>x.name.localeCompare(y.name,'ko'));
