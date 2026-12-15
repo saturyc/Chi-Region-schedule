@@ -1325,7 +1325,7 @@ function demoAdapter(){
     async saveArc(o){arcDoc={pw:String(o&&o.pw||''),json:String(o&&o.json||'')};try{localStorage.setItem('regi_demo_arc',JSON.stringify(arcDoc))}catch(e){}arcSubs.forEach(cb=>cb(arcDoc,false))},
     async savePlan(t,json){plans[t]=json;nPlan(t)},
     async getPlan(t){return plans[t]||null},
-    async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set();cvs[t]={}}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
+    async clearTab(t,withMembers){ent[t]=new Map();memo[t]=new Map();plans[t]=null;psv[t]={};nPsv(t);if(withMembers){members[t]=new Set();mains[t]=new Set();offs[t]=new Set();oks[t]=new Set();cvs[t]={}}nEnt(t);nMemo(t);nPlan(t);if(withMembers)nMem(t)},
     async deleteTab(t){const i=tabsData.findIndex(x=>x.id===t);if(i>=0)tabsData.splice(i,1);delete ent[t];delete memo[t];delete plans[t];delete psv[t];delete members[t];delete mains[t];delete offs[t];delete oks[t];delete cvs[t];nTabs()},
     async addTab(title,order,hue,kind,jc){const id='t'+Date.now();tabsData.push(Object.assign({id,title,order,hue},kind==='vote'||kind==='hq'||kind==='day'?{kind}:{},jc?{jc:String(jc)}:{}));ent[id]=new Map();memo[id]=new Map();plans[id]=null;members[id]=new Set();nTabs();return id},
     async renameTab(id,title){tabsData.find(t=>t.id===id).title=title;nTabs()},
@@ -1408,8 +1408,8 @@ async function firebaseAdapter(onErr){
     async clearTab(t,withMembers){
       const cols=['entries','memos','plan'];if(withMembers)cols.push('members');
       const snaps=await Promise.all(cols.map(c=>F.getDocs(F.collection(db,'tabs',t,c))));
-      // 투표 초기화(withMembers 없음)에서는 저장해 둔 포스편성(saved1~3)을 남긴다. 투표를 삭제할 때만 함께 지운다.
-      const docs=snaps.flatMap(s=>s.docs).filter(d=>withMembers||!/\/plan\/saved[1-3]$/.test(d.ref.path));
+      // 투표 초기화·삭제 모두 저장해 둔 포스편성(saved1~3)까지 함께 지운다.
+      const docs=snaps.flatMap(s=>s.docs);
       for(let i=0;i<docs.length;i+=400){
         const b=F.writeBatch(db);
         docs.slice(i,i+400).forEach(d=>b.delete(d.ref));
@@ -3780,9 +3780,9 @@ function voteDetailHtml(t){
   if(ck==='hq'){const np=hqNPOf(t);h+=`<div class="ab"><h4>본부 모드<small>캐릭터 한도와 포스 수가 함께 바뀝니다</small></h4><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label></div><p class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</p></div>';
   h+='<div class="ab"><h4>초기화<small>새 주 시작</small></h4><div class="row">';
-  if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
+  if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성(저장한 1~3번 포함)을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
   else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${mcal?' on':''}" data-act="wk-toggle" aria-expanded="${mcal}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
-  h+='</div>'+(pendReset==='tab'?'':'<p class="lbl">투표·캐릭터·편성 규칙은 그대로 남고 체크, 메모, 포스 편성만 지워집니다.</p>')+(mcal?calHTML():'')+'</div>';
+  h+='</div>'+(pendReset==='tab'?'':'<p class="lbl">투표·캐릭터·편성 규칙은 그대로 남고 체크, 메모, 포스 편성(저장한 1~3번 포함)만 지워집니다.</p>')+(mcal?calHTML():'')+'</div>';
   h+='<div class="ab wide" id="mgr-slot"></div>';
   return h+'</div></div>';
 }
@@ -3795,7 +3795,7 @@ function renderAdmQuick(){
   c.hidden=!showCal;
   if(!show){w.innerHTML='';c.innerHTML='';return}
   w.innerHTML=pendReset==='tab'
-    ?`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성을 지울까요?</span><button class="danger mini" data-act="reset-yes">예, 지우기</button><button class="mini" data-act="reset-no">취소</button>`
+    ?`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성(저장한 1~3번 포함)을 지울까요?</span><button class="danger mini" data-act="reset-yes">예, 지우기</button><button class="mini" data-act="reset-no">취소</button>`
     :`<button class="mini" data-act="reset-tab">투표 초기화</button><button class="mini calbtn${calOpen?' on':''}" data-act="wk-toggle" aria-expanded="${calOpen}">주차 선택${WK?` ${wkText(true)}`:''}</button>`;
   c.innerHTML=showCal?calHTML():'';
 }
@@ -3971,14 +3971,14 @@ async function admClick(e){
     if(act==='reset-tab'){pendReset='tab';status='';renderAdmin();return}
     if(act==='reset-no'){pendReset=null;renderAdmin();return}
     if(act==='reset-yes'){
-      pendReset=null;
+      pendReset=null;pendLoad=null;
       const targets=[tabId];
       planSaving=null;clearTimeout(planTimer);
       const keepChk=new Map();
       for(const id of targets){try{const o=parsePlan(await ad.getPlan(id));if(o&&o.chk&&o.chk.on)keepChk.set(id,o.chk.r)}catch(_){}}
       for(const id of targets){clearDirtyFor(id);await ad.clearTab(id)}
       for(const [id,r] of keepChk){const p=newPlan();p.chk={on:true,r:r.map(x=>[x[0],x[1],0])};try{await ad.savePlan(id,JSON.stringify(p))}catch(_){}}
-      done(`"${t.title}" 투표의 체크, 메모, 포스 편성을 초기화했습니다.`);return;
+      done(`"${t.title}" 투표의 체크, 메모, 포스 편성(저장한 1~3번 포함)을 초기화했습니다.`);return;
     }
   }catch(err){
     const denied=err&&(err.code==='permission-denied'||/permission/i.test(String(err.message||'')));
