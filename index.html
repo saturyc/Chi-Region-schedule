@@ -756,7 +756,7 @@ html.lbx-open{overflow:hidden}
       <div id="memo-list"></div>
       <div class="mform">
         <textarea id="memo-in" maxlength="100" placeholder="가능한 일정이나 전달할 내용을 남겨 주세요 (100자 이내)"></textarea>
-        <div class="mrow"><button id="memo-save" style="font-weight:600">메모 남기기</button><span class="lbl" id="memo-cnt">0/100</span><span id="memo-msg" class="lbl"></span></div>
+        <div class="mrow"><button id="memo-save" style="font-weight:600">등록</button><span class="lbl" id="memo-cnt">0/100</span><span id="memo-msg" class="lbl"></span></div>
       </div>
     </section>
 
@@ -1878,7 +1878,7 @@ function refreshDay(A){
     }).join('');
     $('dyhint').textContent='가능한 요일을 선택하세요.';
     const ah=$('dyadm');ah.hidden=!admin;
-    if(admin)ah.textContent='관리자: 요일 위 칸에서 요일별 시간을 고릅니다(18:00~24:00, 30분 단위). 요일을 한 번 누르면 체크, 두 번 누르면 비활성(참여자 투표 불가, 흐리게 표시), 세 번 누르면 처음 상태로 돌아갑니다.';
+    if(admin)ah.textContent='요일을 두번 누르면 비활성화되어 해당 요일 투표를 제한합니다.';
     $('best').innerHTML='';
     const dl=b=>{const r=D.filter((_,d)=>b&&b[idxOf(d,48)]&&!dayOff(d));return r.length?r.join(', '):'없음'};
     $('sum').textContent=names.length>1
@@ -3907,9 +3907,9 @@ function voteDetailHtml(t){
   }
   if(ck==='hq'){const np=hqNPOf(t);h+=`<div class="ab"><h4>본부 모드<small>캐릭터 한도와 포스 수가 함께 바뀝니다</small></h4><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
   {const dm=dayOf(t),hf=ck==='force'||ck==='hq';   /* 요일만 투표는 모든 유형에서 투표마다 켜고 끈다 */
-   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row vfr"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">시작 시각 <select id="vf" aria-label="시작 시각">'+`<option value="day"${dm?' selected':''}>요일만 투표</option>`+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${!dm&&sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label>'+`<button type="button" class="calbtn dyb${dm?' on':''}" data-act="dayonly" aria-pressed="${dm}">${dm?'✓ ':''}요일만 투표</button>`+'</div><p class="lbl">'+(dm
+   h+='<div class="ab"><h4>시간표 표시 시간<small>(~24:00)</small></h4><div class="row vfr"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">시작 시각 <select id="vf" aria-label="시작 시각">'+`<option value="day"${dm?' selected':''}>요일만 투표 (기본)</option>`+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${!dm&&sv===VIS0?' selected':''}>${lab(sv)}</option>`}).join('')+'</select></label>'+`<button type="button" class="calbtn dyb${dm?' on':''}" data-act="dayonly" aria-pressed="${dm}">${dm?'✓ ':''}요일만 투표</button>`+'</div><p class="lbl">'+(dm
      ?'요일만 투표 중입니다. 시간표 없이 가능한 요일만 체크하고, 요일별 시간은 투표 화면의 요일 위 칸에서 정합니다. 시작 시각을 고르거나 버튼을 다시 누르면 시간표 투표로 바뀌며, 요일 체크와 시간표 체크는 각각 그대로 남아 있습니다.'+(hf?' 포스·본부 편성도 요일 체크로 하며, 편성 결과의 시간에는 요일별 시간이 표시됩니다.':'')
-     :'기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.'+' 시간표 없이 요일만 받으려면 [요일만 투표]를 고르세요.')+'</p></div>';}
+     :'시작 시각은 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.'+' 시간표 없이 요일만 받으려면 [요일만 투표]를 고르세요.')+'</p></div>';}
   h+='<div class="ab"><h4>초기화<small>새 주 시작</small></h4><div class="row">';
   if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성(저장한 1~3번 포함)을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
   else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${mcal?' on':''}" data-act="wk-toggle" aria-expanded="${mcal}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
@@ -3992,7 +3992,7 @@ function admChange(e){
   if(!(v>=18&&v<=44))return;
   const t=curTab(),wasDay=!!t&&dayOf(t);
   if(v!==VIS0){VIS0=v;bump();buildGrid();saveRulesSoon()}
-  const msg=v===36?'표시 시간을 기본(18:00~24:00)으로 바꿨습니다.':`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`;
+  const msg=`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`;
   if(wasDay){setDayOnly(false,msg);return}   /* 요일만 투표에서 시작 시각을 고르면 시간표 투표로 바뀐다 */
   done(msg);
 }
