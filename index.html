@@ -342,6 +342,7 @@ details p{margin:8px 0 0}
 .hqm th:nth-child(2),.hqm td:nth-child(2){width:46px;padding-left:3px;padding-right:3px;text-align:center}
 input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px 1px;text-align:center;font-size:13px}
 .hqsv::placeholder{font-size:11px}
+.hqm .hqsv::placeholder,.hqm .hqin::placeholder,.hqm .hhcp::placeholder{color:rgba(117,117,117,.9);opacity:1}   /* 직접 구성 칸의 서버·닉네임·전투력 안내 글자: 기본 회색(117)에서 투명도 10% 증가(직업 칸은 그대로) */
 .hqm.c2{min-width:290px}.hqm.c3{min-width:390px}.hqm.c4{min-width:500px}.hqm.c5{min-width:610px}
 .hqm.c4 .hqc .hqin{flex-basis:80px}
 .hqc .hqn{display:flex;gap:4px;align-items:center;flex:1 1 96px;min-width:0}
@@ -4954,7 +4955,7 @@ function hhInputHTML(){
   const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td><td class="hqsvc"><input type="text" class="hqsv" data-r="${ri}" maxlength="3" autocomplete="off" placeholder="서버" aria-label="${ri+1}번 서버" value="${esc(sv[ri])}"></td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!HH.res;
   const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(hhPend==='rows'?`<span class="askt">${has?'입력과 편성 결과를':'입력한 내용을'} 모두 초기화할까요?</span><button class="danger" data-hh="mrows-yes">초기화</button><button data-hh="clear-no">취소</button>`:'<button data-hh="mrows">초기화</button>');   /* 초기화 = 입력과 편성 결과를 함께 지움(저장 1~5번은 그대로). 결과만 따로 지우는 버튼은 없다 */
-  return `<div class="pv-sec"><h3>직접 구성 <span>${hqModeName(NC)} · 사람마다 캐릭터 최대 ${NC}개 · 번호 옆 칸에 서버(3글자까지), 닉네임 칸에 닉네임을 쓰고 옆 칸에서 직업을 고르세요${HH.pm?' · 닉네임 오른쪽 칸에는 전투력을 K 없이 숫자만 쓰세요(비우면 입력된 값들의 평균으로 계산합니다)':''}</span></h3><div class="hqtw"><table class="hqt hqm c${NC}${HH.pm?' cp':''}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>직접 구성</h3><div class="hqtw"><table class="hqt hqm c${NC}${HH.pm?' cp':''}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
 }
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
