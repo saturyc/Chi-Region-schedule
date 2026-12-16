@@ -736,7 +736,7 @@ html.lbx-open{overflow:hidden}
       <div id="pv-top"></div>
       <div id="pv-admin" hidden>
         <div class="pv-sec"><h3>포스 모드 <span>현재 투표 · 1포스만 편성하거나 1·2포스를 함께 편성합니다</span></h3><div class="seg" id="pv-np" role="group" aria-label="포스 모드"><button type="button" data-np="1" aria-pressed="false">1포스 모드</button><button type="button" data-np="2" aria-pressed="true" class="on">2포스 모드</button></div></div>
-        <div class="pv-sec"><h3>시간 지정 <span>자동은 추천 요일·시간을 따릅니다</span></h3><div class="lead"><div class="sc"><label>1포스 요일<select id="pv-d0"></select></label><label>1포스 시간<select id="pv-t0"></select></label></div><div class="sc"><label>2포스 요일<select id="pv-d1"></select></label><label>2포스 시간<select id="pv-t1"></select></label></div></div></div>
+        <div class="pv-sec"><h3 id="pv-th">시간 지정 <span>자동은 추천 요일·시간을 따릅니다</span></h3><div class="lead"><div class="sc"><label>1포스 요일<select id="pv-d0"></select></label><label>1포스 시간<select id="pv-t0"></select></label></div><div class="sc"><label>2포스 요일<select id="pv-d1"></select></label><label>2포스 시간<select id="pv-t1"></select></label></div></div></div>
         <div class="pv-sec"><h3>편성 규칙 <span>모든 투표 공통 · 체크를 풀면 고려하지 않음</span></h3><div class="rgrid" id="pv-rules"></div><p class="hintline">조건을 못 맞춰도 오류 없이 가능한 만큼 채우고, 못 맞춘 조건은 결과에 표시합니다. 인원이 부족하면 두 포스의 필수 직업(최소·정확히)을 먼저 채운 뒤, 남은 자리는 근접딜러·원거리딜러·호법성 중에서 무작위로, 그래도 모자라면 검성으로 채웁니다. 수호성·치유성은 필수 직업 조건으로 넣고, 그 뒤에도 자리가 남을 때만 상한을 넘지 않는 범위에서 채웁니다. 여러 편성안 중에는 총 인원 > 조건 충족 > 10명 완성 순으로 고릅니다. 같은 사람의 캐릭터는 서로 다른 포스에 넣습니다. 근접딜러(살성·권성)와 원거리딜러(궁성·정령성·마도성)는 묶어서 세고, 묶음 안에서는 가능한 사람 중 무작위로 편성합니다. 포스 편성을 다시 누르면 무작위 선택이 새로 바뀝니다.</p></div>
         <div class="pv-sec"><h3>포스장 <span>해당 요일에 투표한 캐릭터 중에서</span></h3><div class="lead" id="pv-leaders"></div></div>
         <div class="pbar" id="pv-btns"></div>
@@ -1036,7 +1036,9 @@ function wkText(short){
 const toBits=s=>{const b=new Uint8Array(N);if(typeof s==='string')for(let i=0;i<N&&i<s.length;i++)b[i]=s.charCodeAt(i)===49?1:0;return b};
 const toStr=b=>{let n=BASE;for(let i=BASE;i<N;i++)if(b[i])n=N;let s='';for(let i=0;i<n;i++)s+=b[i]?'1':'0';return s};
 const anyBit=b=>{for(let i=0;i<N;i++)if(b[i])return true;return false};
-const anyVis=b=>{for(let d=0;d<7;d++)for(let s=VIS0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
+/* 체크를 읽을 시작 칸: 시간표는 표시 시작 시각부터, 요일만 투표는 요일 칸(48)만 */
+const S0=()=>isDay()?48:VIS0;
+const anyVis=b=>{const s0=S0();for(let d=0;d<7;d++)for(let s=s0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
 const ls={
   get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -1191,6 +1193,8 @@ function composeBest(people,rules,leaders,R,nP,K,seed,init){
   return best;
 }
 function dayBest(counts,d){
+  /* 요일만 투표: 요일 칸(48) 하나뿐이고, 관리자가 막은 요일은 후보에서 뺀다 */
+  if(isDay()){const c=counts[idxOf(d,48)]||0;return c>0&&!dayOff(d)?{d,s:48,c}:null}
   let bc=0,bs=-1;
   for(let s=VIS0;s<SEND;s++){const c=counts[idxOf(d,s)];if(c>bc){bc=c;bs=s}}
   return bc>0?{d,s:bs,c:bc}:null;
@@ -1207,11 +1211,11 @@ function peopleFor(E,days,meta){
 function computeRec(E,counts,meta,rules,override,R,ovt,np){
   const ov=override||[null,null];
   /* 지정 시간: 표시 시간 안의 값만 인정(그 밖이면 자동) */
-  const ot=[0,1].map(i=>{const t=ovt&&ovt[i];return Number.isInteger(t)&&t>=VIS0&&t<SEND?t:null});
+  const ot=isDay()?[null,null]:[0,1].map(i=>{const t=ovt&&ovt[i];return Number.isInteger(t)&&t>=VIS0&&t<SEND?t:null});  /* 요일만 투표에는 시간 지정이 없다 */
   const bests=D.map((_,d)=>dayBest(counts,d));
   const cnt=(d,t)=>counts[idxOf(d,t)]||0;
   /* i번째 포스(0=1포스, 1=2포스)가 d요일에 열릴 때의 시간: 지정 시간이 있으면 그 시간, 없으면 그 요일에 가장 많이 되는 시간 */
-  const slot=(d,i)=>ot[i]!=null?{d,s:ot[i],c:cnt(d,ot[i])}:(bests[d]||{d,s:40,c:0});
+  const slot=(d,i)=>ot[i]!=null?{d,s:ot[i],c:cnt(d,ot[i])}:(bests[d]||{d,s:isDay()?48:40,c:0});
   /* 후보 요일: 지정했으면 그 요일만, 자동이면 투표(지정 시간이 있으면 그 시간에 투표)가 있는 요일 */
   const cand=i=>{
     if(ov[i]!=null)return [ov[i]];
@@ -1347,6 +1351,7 @@ function demoAdapter(){
     async renameTab(id,title){tabsData.find(t=>t.id===id).title=title;nTabs()},
     async setTabHp(id,hp){tabsData.find(t=>t.id===id).hp=hp;nTabs()},
     async setTabKind(id,kind){const t=tabsData.find(x=>x.id===id);if(!t)return;t.kind=kind;nTabs()},
+    async setTabFields(id,o){const t=tabsData.find(x=>x.id===id);if(!t)return;Object.assign(t,o);nTabs()},
     async setTabCode(id,code){const t=tabsData.find(x=>x.id===id);if(!t)return;if(code)t.jc=String(code);else delete t.jc;nTabs()},
     async seedTabs(){},
     _snap:snap
@@ -1437,6 +1442,7 @@ async function firebaseAdapter(onErr){
     renameTab:(tid,title)=>F.updateDoc(F.doc(db,'tabs',tid),{title}),
     setTabHp:(tid,hp)=>F.updateDoc(F.doc(db,'tabs',tid),{hp}),
     setTabKind:(tid,kind)=>F.updateDoc(F.doc(db,'tabs',tid),{kind}),
+    setTabFields:(tid,o)=>F.updateDoc(F.doc(db,'tabs',tid),o),
     setTabCode:(tid,code)=>F.updateDoc(F.doc(db,'tabs',tid),{jc:code?String(code):F.deleteField()}),
     async seedTabs(){
       const base=[['t1','성역1',1,0],['t2','본부',2,1],['t3','본캐팟',3,2]];
@@ -1496,13 +1502,22 @@ const grid=$('grid');
 const curTab=()=>tabs.find(t=>t.id===tabId);
 /* 탭 유형(투표 방식): force=일반 투표(포스 편성)(기존 탭), vote=일반 투표(시간표: 내 체크·전체 현황만), day=일반 투표(요일만 투표: 요일만 체크), hq=본부 투표.
    선택 목록(KINDS)에는 vote·day를 '일반 투표' 하나로 보여 준다. 시간표/요일만 투표는 관리자 창 '시간표 표시 시간'에서 고르며 저장값은 그대로 vote/day이다.
-   새 투표를 '일반 투표'로 만들면 요일만 투표(day)로 시작한다 */
+   새 투표는 유형과 관계없이 요일만 투표로 시작한다(일반 투표는 kind=day, 포스 편성·본부 투표는 hue 표시) */
 const KINDS={vote:'일반 투표',force:'일반 투표(포스 편성)',hq:'본부 투표'};
 const KIND_CHIP={force:'일반 투표(포스 편성)',vote:'일반 투표(시간표)',day:'일반 투표(요일만)',hq:'본부 투표'};
 const selKind=k=>k==='day'?'vote':k;
 const kindOf=t=>t&&(t.kind==='vote'||t.kind==='hq'||t.kind==='day')?t.kind:'force';
 const isVote=()=>kindOf(curTab())==='vote';
-const isDay=()=>kindOf(curTab())==='day';
+/* 요일만 투표(체크는 요일 칸만) 여부.
+   - 일반 투표(vote/day): 저장값 kind 가 day 이면 요일만 투표. 켜고 끌 때 kind 를 vote↔day 로 바꾼다
+   - 포스 편성(force)·본부 투표(hq): kind 는 그대로 두고 탭 문서의 hue 에 1000을 더해 표시한다.
+     firestore.rules 는 tabs 문서의 키만 제한하고 hue 값은 검사하지 않으며, hue 는 화면에 쓰이지 않으므로 규칙을 바꾸지 않고 투표마다 따로 저장할 수 있다 */
+const DAYHUE=1000;
+const hueNum=t=>t&&Number.isFinite(t.hue)?t.hue:0;
+const hueDay=t=>hueNum(t)>=DAYHUE;
+const hueWith=(t,on)=>(hueNum(t)%DAYHUE)+(on?DAYHUE:0);
+const dayOf=t=>{const k=kindOf(t);return k==='day'||((k==='force'||k==='hq')&&hueDay(t))};
+const isDay=()=>dayOf(curTab());
 const isHq=()=>kindOf(curTab())==='hq';
 const isForce=()=>kindOf(curTab())==='force';
 /* ---------- 참여 코드: 탭마다 숫자 1~4자리(선택). 코드가 있는 탭은 코드를 입력한 기기, 관리자가 허용한 캐릭터, 관리자만 투표·메모를 쓸 수 있다 ---------- */
@@ -1658,14 +1673,14 @@ const bounds=()=>[VIS0,SEND];
 
 /* ---------- 집계 ---------- */
 function agg(){
-  const E=[];
+  const E=[],s0=S0();
   if(isHq())people().forEach(p=>{if(anyVis(p.b))E.push({n:p.main,b:p.b,p})});
   else ents.forEach((b,n)=>{if(anyVis(b))E.push({n,b})});
   E.sort((x,y)=>x.n.localeCompare(y.n,'ko'));
   const counts=new Uint16Array(N);
   E.forEach(o=>{for(let i=0;i<N;i++)if(o.b[i])counts[i]++});
   const days=D.map((_,d)=>{
-    const v=E.filter(o=>{for(let s=VIS0;s<SEND;s++)if(o.b[idxOf(d,s)])return true;return false}).map(o=>o.n);
+    const v=E.filter(o=>{for(let s=s0;s<SEND;s++)if(o.b[idxOf(d,s)])return true;return false}).map(o=>o.n);
     return {d,v};
   });
   return {E,counts,days,tot:Math.max(E.length,1)};
@@ -1766,7 +1781,7 @@ function buildGrid(){
 }
 const BG=['transparent','linear-gradient(135deg,var(--accent) 50%,transparent 50%)','var(--accent)'];
 function cellState(ab,i){let k=0;ab.forEach(b=>{if(b&&b[i])k++});return !k?0:k===ab.length?2:1}
-const hasDay=(b,d)=>{if(!b)return false;for(let s=VIS0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
+const hasDay=(b,d)=>{if(!b)return false;const s0=S0();for(let s=s0;s<SEND;s++)if(b[idxOf(d,s)])return true;return false};
 function rerender(){
   if(view==='hq'){renderHq();return}
   if(view==='party'){renderParty();if(admin){if(!$('pv-leaders').contains(document.activeElement))renderPartyLeaders();fillTimeOpts()}}
@@ -1842,6 +1857,10 @@ function refresh(){
 const DAYT0=36,DAYT1=48;
 const dayTime=d=>{const t=plan&&plan.dt?plan.dt[d]:null;return Number.isInteger(t)?t:null};
 const dayOff=d=>!!(plan&&plan.dd&&plan.dd[d]);
+/* 포스·본부 편성의 시간 표시. 요일만 투표에는 시간 칸이 없으므로 관리자가 요일 위 칸에서 정한 요일별 시간을 쓰고, 정하지 않았으면 비운다.
+   시간표 투표는 예전과 똑같이 시:분을 그대로 쓴다 */
+const whenLab=(d,s)=>isDay()?(dayTime(d)!=null?lab(dayTime(d)):''):lab(s);
+const whenSp=(d,s)=>{const t=whenLab(d,s);return t?' '+t:''};
 function refreshDay(A){
   const names=actives(),ab=names.map(n=>ents.get(n)||null),tt=curTab()?curTab().title:'';
   const rdays=view==='all'?A.days.map(x=>({d:x.d,c:x.v.length})).filter(x=>x.c>0&&!dayOff(x.d)).sort((x,y)=>y.c-x.c||x.d-y.d).slice(0,2):[];
@@ -1916,7 +1935,7 @@ function renderDayList(A,rdays){
     const off=dayOff(i),tm=dayTime(i);
     return `<div class="dcell${rank===0?' best':''}${off?' off':''}"><div class="dh">${d}요일${tm!=null?`<span class="tm">${lab(tm)}</span>`:''}<small>${v.length}명</small>${off?'<em>비활성</em>':rank>=0?`<em>${rank+1}위</em>`:''}</div>${v.length?`<div class="dn">${v.map(n=>`<span${isMine(n)?' class="mine"':''}>${esc(n)}</span>`).join('')}</div>`:'<div class="none">투표한 사람 없음</div>'}</div>`;
   }).join('');
-  w.innerHTML=`<div class="dl"><h3>요일별 투표 인원</h3><p class="dsub">${isDay()?'가능한 요일로 선택한 캐릭터입니다.':`${VIS0===36?'':lab(VIS0)+'~24:00 · '}해당 요일에 1칸 이상 체크한 ${isHq()?'사람(본캐 기준)':'캐릭터'}입니다.`}</p><div class="dgrid">${cells}</div></div>`;
+  w.innerHTML=`<div class="dl"><h3>요일별 투표 인원</h3><p class="dsub">${isDay()?(isHq()?'가능한 요일로 선택한 사람(본캐 기준)입니다.':'가능한 요일로 선택한 캐릭터입니다.'):`${VIS0===36?'':lab(VIS0)+'~24:00 · '}해당 요일에 1칸 이상 체크한 ${isHq()?'사람(본캐 기준)':'캐릭터'}입니다.`}</p><div class="dgrid">${cells}</div></div>`;
 }
 function renderNov(){
   const w=$('nov');if(!w)return;
@@ -2821,12 +2840,13 @@ let hqMsg={t:'',k:''},hqCopyMsg='',pendHqClear=null,hqTimer=null,selHq=null,pend
 const hqG=()=>plan&&plan.hq?plan.hq.g:null;
 const hqCanEdit=()=>admin&&view==='hq'&&!!hqG();
 function hqSay(t,k){hqMsg={t,k:k||''};clearTimeout(hqTimer);if(t)hqTimer=setTimeout(()=>{hqMsg={t:'',k:''};renderHq()},5000);renderHq()}
-const hqWhenText=w=>`${D[w.d]}요일 ${lab(w.s)}`;
+const hqWhenText=w=>`${D[w.d]}요일${whenSp(w.d,w.s)}`;
 /* 편성할 요일·시간: 관리자가 지정한 값을 따르고, '자동'이면 가능한 사람이 가장 많은 시간 */
 function hqWhen(){
-  const A=agg(),o=(plan&&plan.hqo)||[null,null];
-  const ds=o[0]!=null?[o[0]]:D.map((_,d)=>d);
-  const ss=o[1]!=null?[o[1]]:[...Array(SEND-VIS0).keys()].map(k=>VIS0+k);
+  const A=agg(),dm=isDay(),o0=(plan&&plan.hqo)||[null,null];
+  const o=dm?[o0[0],null]:o0;   /* 요일만 투표에는 시간 지정이 없고 요일 칸(48)만 본다 */
+  const ds=o[0]!=null?[o[0]]:D.map((_,d)=>d).filter(d=>!(dm&&dayOff(d)));
+  const ss=dm?[48]:o[1]!=null?[o[1]]:[...Array(SEND-VIS0).keys()].map(k=>VIS0+k);
   let best=null;
   ds.forEach(d=>ss.forEach(s=>{
     const c=A.counts[idxOf(d,s)]||0;
@@ -2837,7 +2857,7 @@ function hqWhen(){
   return best?{d:best.d,s:best.s,c:best.c}:null;
 }
 function hqPick(w){
-  const i=idxOf(w.d,w.s);
+  const i=idxOf(w.d,isDay()?48:w.s);   /* 요일만 투표로 바꾼 뒤에는 이전에 시간 기준으로 저장된 편성도 요일 칸으로 본다 */
   const avail=people().filter(p=>p.b[i]).sort((x,y)=>y.chars.length-x.chars.length||x.main.localeCompare(y.main,'ko'));
   return {chosen:avail.slice(0,HQ_P),wait:avail.slice(HQ_P)};
 }
@@ -2890,7 +2910,7 @@ function hqmPeople(rows,np){
 /* 화면용 셀 설명: {id,label,job,main,mine,title,pk,off} */
 function hqDescName(n,h){
   const p=personOf(n);
-  const off=!!(h&&p&&!p.b[idxOf(h.d,h.s)]);
+  const off=!!(h&&p&&!p.b[idxOf(h.d,isDay()?48:h.s)]);
   return {id:n,name:n,label:dn(n),job:jobOf(n)||'',main:!!p&&p.mainsAll.includes(n),mine:chars.includes(n),title:p?`${dn(p.main)} 님의 캐릭터`:'',pk:p?p.key:n,off,nov:!!p&&!anyVis(p.b)};
 }
 function hqDescMap(rows,sv){
@@ -2967,10 +2987,11 @@ const jpHTML=d=>{
   const ok=JOBS.includes(d.job);
   return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''} title="${esc(hqFull(d))}">${jmHTML(ok?d.job:'')}<span data-nick="${esc(d.name||d.label)}">${esc(hqFull(d))}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
 };
-/* 본부 복사(본부 투표·본부계산기 공통): 포스 구성 표의 사람 줄 순서대로 그 포스의 닉네임을 적고 직업은 적지 않는다.
+/* 본부 복사(본부 투표·본부계산기 공통): 포스 구성 표의 사람 줄 순서대로 그 포스의 닉네임을 적는다. 직업은 적지 않고, 치유성 캐릭터만 닉네임 뒤에 (치)를 붙인다.
    빈칸은 자리 표시로 채운다: 사람은 있는데 그 포스에 캐릭터가 없으면 [부캐없음], 10자리 중 사람이 없는 자리는 [공석1], [공석2]…(앞 순번부터, 모든 포스에 같은 번호) */
+const hqHealMark=job=>job==='치유성'?`(${jshort(job)})`:'';
 function hqSlotNames(es,total){
-  const at=new Map(es.map(e=>[e.at,e.nick||'']));
+  const at=new Map(es.map(e=>[e.at,e.nick?e.nick+hqHealMark(e.job):'']));
   const n=Math.max(total,...es.map(e=>e.at+1));
   const out=[];let v=0;
   for(let i=0;i<n;i++){
@@ -2985,11 +3006,11 @@ function hqCopyRows(){
   const h=plan&&plan.hq;if(!h)return null;
   const inG=new Set(h.g.flat().filter(Boolean));
   const ppl=people().filter(p=>p.chars.concat(p.extra).some(n=>inG.has(n)));
-  return h.g.map(cells=>ppl.map((p,i)=>({at:i,nick:p.chars.concat(p.extra).find(x=>cells.includes(x))||''})));
+  return h.g.map(cells=>ppl.map((p,i)=>{const nick=p.chars.concat(p.extra).find(x=>cells.includes(x))||'';return {at:i,nick,job:nick?(jobOf(nick)||''):''}}));
 }
 function hqText(){
   const h=plan&&plan.hq;if(!h)return '';
-  const out=[`본부 ${D[h.d]}요일 ${lab(h.s)}`];
+  const out=[`본부 ${D[h.d]}요일${whenSp(h.d,h.s)}`];
   hqCopyRows().forEach((es,k)=>{if(es.some(e=>e.nick))out.push(hqCopyLine(k,es))});
   return out.join('\n\n');
 }
@@ -3013,7 +3034,8 @@ function hqAdminHTML(){
   const has=!!(plan&&plan.hq);
   const btns='<button id="hq-go" data-hq="go">포스 편성</button>'+(has?(pendHqClear==='hq'?'<span class="askt">편성을 지울까요?</span><button class="danger" data-hq="clear-yes">지우기</button><button data-hq="clear-no">취소</button>':'<button data-hq="clear">편성 지우기</button>'):'');
   const np=hqNP();
-  return `<div class="pv-sec"><h3>시간 지정 <span>${np!==3?hqModeName(np)+' 모드('+np+'포스) · 본캐 서폿은 1포스부터 치유→호법 순 · ':''}자동은 가능한 사람이 가장 많은 요일·시간입니다 · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label><label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label></div></div><div class="pbar">${btns}</div>`;
+  const dm=isDay();   /* 요일만 투표: 시간 지정 없이 요일만 고른다(시간은 요일 위 칸에서 정한 요일별 시간) */
+  return `<div class="pv-sec"><h3>${dm?'요일 지정':'시간 지정'} <span>${np!==3?hqModeName(np)+' 모드('+np+'포스) · 본캐 서폿은 1포스부터 치유→호법 순 · ':''}자동은 가능한 사람이 가장 많은 요일${dm?'입니다 · 시간은 투표 화면의 요일별 시간입니다':'·시간입니다'} · 10명이 넘으면 캐릭터가 많은 사람부터 편성하고 나머지는 대기</span></h3><div class="lead"><label>요일<select id="hq-d" aria-label="본부 요일">${dsel}</select></label>${dm?'':`<label>시간<select id="hq-t" aria-label="본부 시간">${tsel}</select></label>`}</div></div><div class="pbar">${btns}</div>`;
 }
 function hqOutHTML(){
   const h=plan&&plan.hq,ed=hqCanEdit()&&view==='hq';
@@ -3040,7 +3062,7 @@ function hqOutHTML(){
     const at=(p,k)=>{const n=p.chars.concat(p.extra).find(x=>h.g[k].includes(x));return n?hqDescName(n,h):null};
     body+='<div class="pv-sec"><h3>포스 구성</h3><div class="hqtw"><table class="hqt hqe hqe-p"><thead><tr><th>구분</th>'+h.g.map((_,k)=>`<th>${k+1}포스<button type="button" class="hqcp" data-hq="cpk" data-k="${k}">복사하기</button></th>`).join('')+'</tr></thead><tbody>'+
       ppl.map((p,i)=>`<tr><td title="${esc(dn(p.main))}"><span class="rno">${i+1}</span>${esc(dn(p.main))}</td>${h.g.map((_,k)=>`<td>${jpHTML(at(p,k))}</td>`).join('')}</tr>`).join('')+'</tbody></table></div></div>';
-    const i=idxOf(h.d,h.s);
+    const i=idxOf(h.d,isDay()?48:h.s);
     const waitAll=ppl0.filter(p=>anyVis(p.b)&&!p.chars.concat(p.extra).some(n=>inG.has(n)));
     const days=p=>D.filter((_,d)=>hasDay(p.b,d)).join('·');
     const removed=ed?ppl.flatMap(p=>p.chars.filter(n=>!inG.has(n))):[];
@@ -3175,7 +3197,9 @@ const canEdit=()=>admin&&plan&&plan.parties&&!plan.confirmed;
 const curNP=()=>plan&&plan.np===1?1:2;
 /* 포스별 요일·시간(포스 번호 순서, 없으면 null) */
 function pDays(){
-  if(plan&&plan.parties&&plan.days)return [0,1].map(i=>plan.days[i]!=null&&plan.slots[i]!=null?{d:plan.days[i],s:plan.slots[i]}:null);
+  /* 요일만 투표로 바꾼 투표에 시간 기준으로 저장된 편성이 남아 있으면, 표시와 가능 여부 확인을 요일 칸(48) 기준으로 맞춘다 */
+  const sl=s=>isDay()?48:s;
+  if(plan&&plan.parties&&plan.days)return [0,1].map(i=>plan.days[i]!=null&&plan.slots[i]!=null?{d:plan.days[i],s:sl(plan.slots[i])}:null);
   const r=getRec();return [0,1].map(i=>r.days[i]?{d:r.days[i].d,s:r.days[i].s}:null);
 }
 function availAt(name,day){const b=ents.get(name);return !!(b&&day&&b[idxOf(day.d,day.s)])}
@@ -3238,6 +3262,10 @@ function renderPartyAdmin(){
     const sel=$('pv-d'+i);
     sel.innerHTML='<option value="">자동</option>'+D.map((d,k)=>`<option value="${k}"${p.override[i]===k?' selected':''}>${d}요일</option>`).join('');
   });
+  /* 요일만 투표에는 시간 지정이 없다(시간은 투표 화면의 요일별 시간) */
+  const dm=isDay();
+  [0,1].forEach(i=>{const sel=$('pv-t'+i),lb=sel&&sel.closest('label');if(lb)lb.hidden=dm});
+  $('pv-th').innerHTML=dm?'요일 지정 <span>자동은 추천 요일을 따릅니다 · 시간은 투표 화면의 요일별 시간입니다</span>':'시간 지정 <span>자동은 추천 요일·시간을 따릅니다</span>';
   fillTimeOpts();
   renderPartyLeaders();
   renderPartyBtns();
@@ -3532,7 +3560,7 @@ function planText(){
     for(let k=cells.filter(n=>n&&jobOf(n)==='치유성').length;k<2;k++)need.push('[치유공석]');
     const lab2=cells.map(n=>n||need.shift()||'[공석]');
     const rows=[lab2.slice(0,5),lab2.slice(5,10)].map(r=>r.join(' ')).filter(Boolean);
-    out.push([`${pi+1}포스${day?` ${D[day.d]}요일 ${lab(day.s)}`:''}`].concat(rows).join('\n'));
+    out.push([`${pi+1}포스${day?` ${D[day.d]}요일${whenSp(day.d,day.s)}`:''}`].concat(rows).join('\n'));
   });
   return out.join('\n\n');
 }
@@ -3616,14 +3644,14 @@ function renderParty(){
       const day=days[pi];
       const n=plan.parties[pi].length;
       if(!day&&!n)return '';
-      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,npShow===2?days[1-pi]:null)}</div>`;
+      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일${whenSp(day.d,day.s)}`:'요일 미정'}</span>${badge}<span class="cnt">${n}명</span></div>${forceCells(pi,false,day,npShow===2?days[1-pi]:null)}</div>`;
     }).join('');
     return;
   }
   // 상단 안내
   let top='';
   if(rec.days.length){
-    top+=`<p class="plan" style="margin:0 0 8px">추천 요일: ${rec.days.map((x,i)=>`${i+1}포스 ${D[x.d]}요일 ${lab(x.s)} (가능 ${x.c}명)`).join(' · ')}</p>`;
+    top+=`<p class="plan" style="margin:0 0 8px">추천 요일: ${rec.days.map((x,i)=>`${i+1}포스 ${D[x.d]}요일${whenSp(x.d,x.s)} (가능 ${x.c}명)`).join(' · ')}</p>`;
     top+=recBanner(rec).replace('class="plan"','class="plan" style="margin:0 0 10px"');
   }else top+='<p class="plan" style="margin:0 0 10px">아직 투표한 사람이 없습니다</p>';
   if(composed){
@@ -3640,12 +3668,12 @@ function renderParty(){
     if(!composed){
       const cand=[];ents.forEach((b,n)=>{if(b[idxOf(day.d,day.s)])cand.push(n)});
       cand.sort((x,y)=>x.localeCompare(y,'ko'));
-      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${D[day.d]}요일 ${lab(day.s)}</span><span class="cnt">가능 ${cand.length}명</span></div><p class="cand" style="margin:0 0 6px">편성 전입니다. 이 시간에 가능한 캐릭터:</p><div class="chips">${cand.map(n=>`<span class="nm" style="background:var(--surface2)">${esc(dn(n))}</span>`).join('')}</div></div>`;
+      return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${D[day.d]}요일${whenSp(day.d,day.s)}</span><span class="cnt">가능 ${cand.length}명</span></div><p class="cand" style="margin:0 0 6px">편성 전입니다. 이 ${isDay()?'요일':'시간'}에 가능한 캐릭터:</p><div class="chips">${cand.map(n=>`<span class="nm" style="background:var(--surface2)">${esc(dn(n))}</span>`).join('')}</div></div>`;
     }
     const mem=plan.parties[pi];
     const other=npShow===2?days[1-pi]:null;
     const lack=RAID-mem.length;
-    return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일 ${lab(day.s)}`:'요일 미정'}</span>${plan.confirmed?'<span class="lock">확정</span>':''}<span class="cnt">${mem.length}/${RAID}명</span></div>${cardChecks(pi,mem)}<div class="sep"></div>${forceCells(pi,editable,day,other)}${lack>0?`<div class="cand" style="color:var(--danger);margin:6px 0 0">${lack}명 부족</div>`:''}</div>`;
+    return `<div class="pcard" data-pi="${pi}"><div class="ph pf"><b>${pi+1}포스</b><span class="dt">${day?`${D[day.d]}요일${whenSp(day.d,day.s)}`:'요일 미정'}</span>${plan.confirmed?'<span class="lock">확정</span>':''}<span class="cnt">${mem.length}/${RAID}명</span></div>${cardChecks(pi,mem)}<div class="sep"></div>${forceCells(pi,editable,day,other)}${lack>0?`<div class="cand" style="color:var(--danger);margin:6px 0 0">${lack}명 부족</div>`:''}</div>`;
   });
   $('pv-cards').innerHTML=cards.join('');
   // 대기
@@ -3878,10 +3906,10 @@ function voteDetailHtml(t){
    h+='<p class="lbl">참여 코드는 숫자 1~4자리이고, 비우고 [코드 변경]을 누르면 해제되어 누구나 참여할 수 있습니다.</p></div>';
   }
   if(ck==='hq'){const np=hqNPOf(t);h+=`<div class="ab"><h4>본부 모드<small>캐릭터 한도와 포스 수가 함께 바뀝니다</small></h4><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
-  {const gk=ck==='vote'||ck==='day',dm=ck==='day';   /* 요일만 투표는 일반 투표(시간표·요일만)에서만. 포스 편성·본부 투표는 시간 칸이 꼭 필요하다 */
-   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row vfr"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">시작 시각 <select id="vf" aria-label="시작 시각">'+(gk?`<option value="day"${dm?' selected':''}>요일만 투표</option>`:'')+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${!dm&&sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label>'+(gk?`<button type="button" class="calbtn dyb${dm?' on':''}" data-act="dayonly" aria-pressed="${dm}">${dm?'✓ ':''}요일만 투표</button>`:'')+'</div><p class="lbl">'+(dm
-     ?'요일만 투표 중입니다. 시간표 없이 가능한 요일만 체크하고, 요일별 시간은 투표 화면의 요일 위 칸에서 정합니다. 시작 시각을 고르거나 버튼을 다시 누르면 시간표 투표로 바뀌며, 요일 체크와 시간표 체크는 각각 그대로 남아 있습니다.'
-     :'기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.'+(gk?' 시간표 없이 요일만 받으려면 [요일만 투표]를 고르세요.':''))+'</p></div>';}
+  {const dm=dayOf(t),hf=ck==='force'||ck==='hq';   /* 요일만 투표는 모든 유형에서 투표마다 켜고 끈다 */
+   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row vfr"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">시작 시각 <select id="vf" aria-label="시작 시각">'+`<option value="day"${dm?' selected':''}>요일만 투표</option>`+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${!dm&&sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label>'+`<button type="button" class="calbtn dyb${dm?' on':''}" data-act="dayonly" aria-pressed="${dm}">${dm?'✓ ':''}요일만 투표</button>`+'</div><p class="lbl">'+(dm
+     ?'요일만 투표 중입니다. 시간표 없이 가능한 요일만 체크하고, 요일별 시간은 투표 화면의 요일 위 칸에서 정합니다. 시작 시각을 고르거나 버튼을 다시 누르면 시간표 투표로 바뀌며, 요일 체크와 시간표 체크는 각각 그대로 남아 있습니다.'+(hf?' 포스·본부 편성도 요일 체크로 하며, 편성 결과의 시간에는 요일별 시간이 표시됩니다.':'')
+     :'기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.'+' 시간표 없이 요일만 받으려면 [요일만 투표]를 고르세요.')+'</p></div>';}
   h+='<div class="ab"><h4>초기화<small>새 주 시작</small></h4><div class="row">';
   if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성(저장한 1~3번 포함)을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
   else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${mcal?' on':''}" data-act="wk-toggle" aria-expanded="${mcal}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
@@ -3922,7 +3950,7 @@ function renderAdmin(soft){
   h+='<div class="asec"><div class="row" style="margin:0"><button data-act="tadd-toggle" class="calbtn'+(tabAddOpen?' on':'')+'" aria-expanded="'+tabAddOpen+'">+ 투표 추가</button></div>';
   if(tabAddOpen){
     h+='<div class="vadd"><div class="vadd-g"><input id="tn" type="text" maxlength="20" placeholder="투표 이름" aria-label="새 투표 이름" value="'+esc(tnVal)+'" autocomplete="off"><input id="tjc" type="text" inputmode="numeric" maxlength="4" placeholder="코드(선택)" aria-label="참여 코드(선택)" autocomplete="off" value="'+esc(tjcVal)+'"><select id="tk" aria-label="투표 유형">'+Object.keys(KINDS).map(k=>`<option value="${k}"${tkVal===k?' selected':''}>${KINDS[k]}</option>`).join('')+'</select></div>'+
-      '<div class="vadd-go"><button data-act="tadd-go" class="small">추가</button><span class="lbl">코드를 비우면 누구나 참여합니다 · 일반 투표는 요일만 투표로 시작합니다</span></div></div>';
+      '<div class="vadd-go"><button data-act="tadd-go" class="small">추가</button><span class="lbl">코드를 비우면 누구나 참여합니다 · 새 투표는 요일만 투표로 시작합니다</span></div></div>';
   }
   h+='</div>';
   h+=`<div class="asec"><div class="ahd"><b>투표 목록</b><span class="lbl">${tabs.length}개 · 투표를 누르면 이름·유형·참여 코드·참여자 등을 관리합니다${tabs.length<2?' · 투표는 최소 1개가 필요합니다':''}</span></div><div class="vl">`;
@@ -3962,23 +3990,23 @@ function admChange(e){
   if(e.target.value==='day'){setDayOnly(true);return}   /* 선택창의 '요일만 투표'는 [요일만 투표] 버튼과 같다 */
   const v=+e.target.value;
   if(!(v>=18&&v<=44))return;
-  const t=curTab(),wasDay=!!t&&kindOf(t)==='day';
+  const t=curTab(),wasDay=!!t&&dayOf(t);
   if(v!==VIS0){VIS0=v;bump();buildGrid();saveRulesSoon()}
   const msg=v===36?'표시 시간을 기본(18:00~24:00)으로 바꿨습니다.':`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`;
   if(wasDay){setDayOnly(false,msg);return}   /* 요일만 투표에서 시작 시각을 고르면 시간표 투표로 바뀐다 */
   done(msg);
 }
-/* 요일만 투표 켜기/끄기: 투표 유형을 day ↔ vote로 바꾼다(참여자·체크 기록은 그대로, 요일 체크와 시간표 체크는 저장 칸이 달라 서로 남아 있다) */
+/* 요일만 투표 켜기/끄기. 일반 투표(vote/day)는 투표 유형을 day ↔ vote 로 바꾸고, 포스 편성·본부 투표는 hue 표시(DAYHUE)를 켜고 끈다.
+   참여자·체크 기록은 그대로이며, 요일 체크와 시간표 체크는 저장 칸이 달라 서로 남아 있다 */
 async function setDayOnly(on,msg){
   const t=curTab();
   if(!admin||!t)return;
   const ck=kindOf(t);
-  if(ck!=='vote'&&ck!=='day')return;
-  const nk=on?'day':'vote';
-  if(ck===nk){done(msg||'');return}
+  if(dayOf(t)===on){done(msg||'');return}
   try{
     flushAll();
-    await ad.setTabKind(t.id,nk);
+    if(ck==='vote'||ck==='day')await ad.setTabKind(t.id,on?'day':'vote');
+    else await ad.setTabFields(t.id,{hue:hueWith(t,on)});
     done(msg||(on?`"${t.title}" 투표를 요일만 투표로 바꿨습니다. 시간표 체크는 그대로 남아 있습니다.`:`"${t.title}" 투표를 시간표 투표로 바꿨습니다. 요일 체크는 그대로 남아 있습니다.`));
   }catch(err){
     setErrMsg('처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
@@ -4016,7 +4044,8 @@ async function admClick(e){
         const code=tjcVal.trim();
         if(code&&!/^[0-9]{1,4}$/.test(code)){setErrMsg('참여 코드는 숫자 1~4자리로 입력하세요.');return}
         const order=Math.max(0,...tabs.map(x=>x.order||0))+1;
-        const id=await ad.addTab(v,order,tabs.length,tkVal==='vote'?'day':tkVal,code||undefined);   /* 일반 투표는 요일만 투표(day)로 시작 */
+        /* 새 투표는 유형과 관계없이 요일만 투표로 시작: 일반 투표는 kind=day, 포스 편성·본부 투표는 hue 표시 */
+        const id=await ad.addTab(v,order,tabs.length+(tkVal==='force'||tkVal==='hq'?DAYHUE:0),tkVal==='vote'?'day':tkVal,code||undefined);
         tnVal='';tjcVal='';tabAddOpen=false;selectTab(id);done(code?`투표를 추가했습니다. 참여 코드는 ${code}입니다.`:'투표를 추가했습니다. 참여 코드가 없어 누구나 참여할 수 있습니다.');
       }else{
         await ad.renameTab(t.id,v);trnVal='';done('투표 이름을 바꿨습니다.');
@@ -4029,12 +4058,16 @@ async function admClick(e){
       pendKind=k;status='';renderAdmin();return;
     }
     if(act==='tk-no'){pendKind=null;renderAdmin();return}
-    if(act==='dayonly'){await setDayOnly(kindOf(t)!=='day');return}
+    if(act==='dayonly'){await setDayOnly(!dayOf(t));return}
     if(act==='tk-yes'){
       const k=pendKind;
       if(!KINDS[k]||k===selKind(kindOf(t))){pendKind=null;renderAdmin();return}
       flushAll();
-      await ad.setTabKind(t.id,k);   /* 일반 투표로 바꾸면 시간표 투표(vote): 포스 편성·본부 투표의 시간 체크가 그대로 보인다 */
+      /* 일반 투표로 바꾸면 시간표 투표(vote)가 되어 포스 편성·본부 투표의 시간 체크가 그대로 보인다. 요일만 투표 중이었다면 유형을 바꿔도 요일만 투표가 이어진다
+         (일반 투표는 kind=day, 포스 편성·본부 투표는 hue 표시) */
+      const wasDay=dayOf(t),upd={kind:k==='vote'&&wasDay?'day':k};
+      if((k==='force'||k==='hq')&&hueDay(t)!==wasDay)upd.hue=hueWith(t,wasDay);
+      await ad.setTabFields(t.id,upd);
       pendKind=null;tk2Val=null;
       done('"'+t.title+'" 투표를 "'+KINDS[k]+'" 유형으로 바꿨습니다. 참여자와 체크 기록은 그대로입니다.');
       return;
@@ -4586,7 +4619,7 @@ function hhOutHTML(){
   return hhMsgHTML()+top+hhCopyBar()+HQ_HINT+body;
 }
 /* 상단 복사하기: 포스별 복사하기(“N포스 / 닉1,  닉2…”, 서버 제외)를 포스 순서대로 빈 줄을 두고 이어 붙인 것 */
-const hhCopyEntries=(P,cells)=>P.map(p=>{const c=p.chars.find(c=>cells.includes(c.id));return {at:p.row,nick:c?c.nick:''}});
+const hhCopyEntries=(P,cells)=>P.map(p=>{const c=p.chars.find(c=>cells.includes(c.id));return {at:p.row,nick:c?c.nick:'',job:c?c.job:''}});
 function hhText(){
   const r=HH.res;if(!r)return '';
   const P=hqmPeople(r.rows,5),out=[];
