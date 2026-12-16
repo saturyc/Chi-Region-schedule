@@ -537,12 +537,17 @@ input.cpin{width:64px;min-width:0;min-height:30px;padding:3px 6px;text-align:cen
 .hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle;color:#fff;border:1px solid var(--accent);background:var(--surface)}
 .hqe th .hqcp:hover{background:var(--accent-bg);color:#fff}
 /* 포스 구성 표: 캐릭터 칸이 셀을 꽉 채우고, 본/부 표시는 칸 안쪽 오른쪽 끝 */
-.hqe td:not(:first-child){padding:3px}
+/* 포스 구성 표: 머리글(N포스)·첫 칸(순서/번호)만 표 선을 두고, 캐릭터 칸 사이는 선 없이 간격으로 구분한다 */
+.hqe td:not(:first-child){border:0;padding:5px 6px}
+.hqe th:not(:first-child){text-align:center;white-space:nowrap}
 .hqe .jq{display:flex;width:100%;max-width:none;box-sizing:border-box}
 .hqe .jq>span[data-nick]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hqe .jq .cpw{flex:0 0 auto}
 .hqe .jq>.mt{flex:0 0 auto;margin-left:6px;vertical-align:baseline}
 .hqe .jq.main>.mt{background:rgba(124,92,230,.92);color:#fff}
+/* 성역(본부) 투표·본부 계산기 포스 편성 결과의 닉네임은 노토 산스 볼드 */
+.cell.hq .cn,.hqe .jq>span[data-nick],.hqe-p td:first-child,.hqwait .wchip{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700}
+.hqwait .wchip .cpw,.hqwait .wchip .mt,.hqwait .wchip small,.hqe-p td:first-child .rno{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .ckh h3{flex:1 1 auto;min-width:0;margin:0}
 .ckall{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:600;padding:5px 12px;white-space:nowrap}
