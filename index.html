@@ -511,7 +511,7 @@ body.widep .wrap{max-width:1120px}
 .cell.hq .cs{flex-wrap:wrap}
 .cell.hq .cpc{flex:0 0 auto;align-self:center;margin:0 0 0 auto;padding-left:2px}
 .cell.hq .cpc+.mt{margin-left:0}
-.jq .cpw{margin-left:auto;padding-left:8px}
+.jq .cpw{margin-left:auto;padding-left:8px}   /* 포스 구성 표: 전투력은 칸 안 오른쪽 */
 .wchip .cpw{margin-left:5px}
 .pi .cpw{margin-left:5px;font-size:11px}
 .cpavg{margin:0 0 6px;font-size:11px;color:var(--text3)}
@@ -536,8 +536,13 @@ input.cpin{width:64px;min-width:0;min-height:30px;padding:3px 6px;text-align:cen
 .rno{display:inline-block;min-width:20px;margin-right:6px;text-align:right;font-weight:600;color:var(--text3)}
 .hqe th .hqcp{margin-left:6px;min-height:0;padding:1px 7px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;vertical-align:middle;color:#fff;border:1px solid var(--accent);background:var(--surface)}
 .hqe th .hqcp:hover{background:var(--accent-bg);color:#fff}
-.hqe .jq{max-width:calc(100% - 28px);width:var(--jqw,auto)}
-.hqe .jq>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* 포스 구성 표: 캐릭터 칸이 셀을 꽉 채우고, 본/부 표시는 칸 안쪽 오른쪽 끝 */
+.hqe td:not(:first-child){padding:3px}
+.hqe .jq{display:flex;width:100%;max-width:none;box-sizing:border-box}
+.hqe .jq>span[data-nick]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hqe .jq .cpw{flex:0 0 auto}
+.hqe .jq>.mt{flex:0 0 auto;margin-left:6px;vertical-align:baseline}
+.hqe .jq.main>.mt{background:rgba(124,92,230,.92);color:#fff}
 .ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .ckh h3{flex:1 1 auto;min-width:0;margin:0}
 .ckall{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:600;padding:5px 12px;white-space:nowrap}
@@ -2826,7 +2831,7 @@ function hqSplit(items,m4){
 }
 function hqOptions(nc){
   const out=[];
-  /* 캐릭터가 3개보다 적으면 앞 순번 포스부터 채우고 맨 뒷 순번 포스는 빈칸(쉼) */
+  /* 캐릭터가 3개보다 적으면 앞 순번 포스부터 채우고 맨 뒷 순번 포스는 빈칸(없음) */
   if(nc>=3){[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].forEach(a=>out.push(a))}
   else if(nc===2){out.push([0,1,-1],[1,0,-1])}
   else if(nc===1){out.push([0,-1,-1])}
@@ -3199,9 +3204,9 @@ function hqChipHTML(id,d,ed,tag,off){
 }
 const HQ_HINT='<p class="hintline" style="margin:0 0 8px">칸 어디든 끌어서 옮기거나, 눌러서 선택한 뒤 옮길 칸(빈칸 포함)이나 바꿀 사람을 누르세요. 포스 밖으로 빼려면 대기·제외 칸으로 옮기세요. 터치 화면은 0.25초 길게 누르면 끌립니다.</p>';
 const jpHTML=d=>{
-  if(!d)return '<span class="lbl">쉼</span>';
+  if(!d)return '<span class="lbl">없음</span>';
   const ok=JOBS.includes(d.job);
-  return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''} title="${esc(hqFull(d))}">${jmHTML(ok?d.job:'')}<span data-nick="${esc(d.name||d.label)}">${esc(hqFull(d))}</span>${d.cp?`<small class="cpw">${cpTxt(d.cp)}</small>`:''}</span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
+  return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''} title="${esc(hqFull(d))}">${jmHTML(ok?d.job:'')}<span data-nick="${esc(d.name||d.label)}">${esc(hqFull(d))}</span>${d.cp?`<small class="cpw">${cpTxt(d.cp)}</small>`:''}<em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em></span>`;
 };
 /* 본부 복사(본부 투표·본부계산기 공통): 포스 구성 표의 사람 줄 순서대로 그 포스의 닉네임을 적는다. 직업은 적지 않고, 치유성 캐릭터만 닉네임 뒤에 (치)를 붙인다.
    빈칸은 자리 표시로 채운다: 사람은 있는데 그 포스에 캐릭터가 없으면 [부캐없음], 10자리 중 사람이 없는 자리는 [공석1], [공석2]…(앞 순번부터, 모든 포스에 같은 번호) */
@@ -4723,19 +4728,6 @@ const PAGES=['vote','hqh','arcana','jobs'];
 let page='vote';
 const PAGE_HOOKS={},PAGE_LEAVE={};
 const pageFromHash=()=>{const h=(location.hash||'').replace(/^#\/?/,'');return PAGES.includes(h)?h:'vote'};
-/* 포스 구성 표: 닉네임 칸 폭을 표 안에서 가장 긴 이름에 맞춰 모두 같게 한다(본·부 표시가 세로로 정렬됨) */
-function hqEq(){
-  document.querySelectorAll('table.hqe').forEach(t=>{
-    const cs=t.querySelectorAll('.jq');if(!cs.length)return;
-    t.style.removeProperty('--jqw');
-    let w=0;cs.forEach(e=>{w=Math.max(w,e.getBoundingClientRect().width)});
-    if(w>0)t.style.setProperty('--jqw',Math.ceil(w)+'px');
-  });
-}
-let hqEqT=0;const hqEqLater=()=>{cancelAnimationFrame(hqEqT);hqEqT=requestAnimationFrame(hqEq)};
-new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&(n.matches('table.hqe')||n.querySelector('table.hqe'))){hqEqLater();return}}}).observe(document.body,{childList:true,subtree:true});
-addEventListener('resize',hqEqLater);
-try{document.fonts&&document.fonts.ready.then(hqEqLater)}catch(e){}
 function showPage(p){
   if(!PAGES.includes(p))p='vote';
   const changed=p!==page,prev=page;
@@ -4746,7 +4738,6 @@ function showPage(p){
   document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.pg===p;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(changed){selHq=null;try{window.scrollTo(0,0)}catch(e){}}
   const hook=PAGE_HOOKS[p];if(hook)hook(changed);
-  hqEqLater();
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.nav button[data-pg]');if(!b)return;
@@ -4844,28 +4835,35 @@ let HH=hhLoad();
 let hhMsgO={t:'',k:''},hhTimer=null,pendHH=false,hhPend=null;
 const hhSave=()=>{ls.set(HH_KEY,JSON.stringify(HH));if(typeof hhRenderSaves==='function')hhRenderSaves()};   /* 입력이 바뀌면 저장 칸의 "N번에 저장됩니다" 안내도 맞춘다 */
 const hhNP=()=>[2,3,4,5].includes(HH.m)?HH.m:3;
-/* ---- 본부 계산기 입력값 저장 1·2·3번 (탭마다 따로, 이 기기에만 저장) ----
+/* ---- 본부 계산기 입력값 저장 1~5번 (모든 탭 공용, 이 기기에만 저장) ----
    저장: [저장] 버튼을 누르고 → 저장할 번호를 누르면 확인 없이 그 번호에 저장(이미 있으면 덮어씀).
-   저장된 번호를 누르면 불러오고, 그 번호가 선택되면 삭제 버튼이 나온다. */
-const HH_SV_KEY='regi_hqh_sv_v1';
+   저장 내용은 입력 전체(캐릭터 입력·서버·전투력·인원체크). 저장된 번호를 누르면 선택되어 [불러오기]·[삭제] 버튼이 나오고,
+   불러오기를 누르면 그 내용으로 되돌린 뒤 선택이 풀린다(삭제는 작은 확인 한 번).
+   예전(탭마다 3칸, regi_hqh_sv_v1)에 저장한 것은 최근 것 5개를 골라 새 저장칸으로 옮긴다. */
+const HH_SV_KEY='regi_hqh_sv_v2',HH_SV_OLD='regi_hqh_sv_v1',HH_SV_N=5;
 let hhSvSel=null,hhSvAsk=false,hhSvSaving=false,hhSvKeyShown=null,hhSvNote='',hhSvTimer=null;
-const hhSvKey=()=>String(HH.m);
-function hhSvAll(){
-  let o=null;try{o=JSON.parse(ls.get(HH_SV_KEY,'null'))}catch(e){}
-  return o&&typeof o==='object'&&!Array.isArray(o)?o:{};
-}
+const hhSvKey=()=>String(HH.m);   /* 탭이 바뀌면 선택·저장 대기 상태만 처음으로 돌린다(저장칸은 공용) */
+const hhSvItem=x=>x&&typeof x==='object'&&x.d&&typeof x.d==='object'?{sv:+x.sv||0,d:x.d}:null;
 function hhSvSlots(){
-  const a=hhSvAll()[hhSvKey()],out=[null,null,null];
-  if(Array.isArray(a))for(let i=0;i<3;i++){const x=a[i];if(x&&typeof x==='object'&&x.d&&typeof x.d==='object')out[i]={sv:+x.sv||0,d:x.d}}
+  let a=null;try{a=JSON.parse(ls.get(HH_SV_KEY,'null'))}catch(e){}
+  if(Array.isArray(a))return [...Array(HH_SV_N)].map((_,i)=>hhSvItem(a[i]));
+  /* 새 저장칸이 아직 없으면 예전 탭별 저장분을 최근 순으로 최대 5개 가져온다 */
+  let o=null;try{o=JSON.parse(ls.get(HH_SV_OLD,'null'))}catch(e){}
+  const old=[];
+  if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).forEach(k=>{if(Array.isArray(o[k]))o[k].slice(0,3).forEach(x=>{const it=hhSvItem(x);if(it)old.push(it)})});
+  old.sort((x,y)=>x.sv-y.sv);
+  const pick=old.slice(-HH_SV_N),out=[...Array(HH_SV_N)].fill(null);
+  pick.forEach((it,i)=>{out[i]=it});
   return out;
 }
-const hhSvPut=slots=>{const o=hhSvAll();o[hhSvKey()]=slots;ls.set(HH_SV_KEY,JSON.stringify(o))};
+const hhSvPut=slots=>ls.set(HH_SV_KEY,JSON.stringify(slots));
 function hhSnap(){
-  return HH.m==='chk'?{chk:normChk(HH.chk)}:{in:normRows(HH.in),sv:normSv(HH.sv),cp:normCp(HH.cp)};
+  return {in:normRows(HH.in),sv:normSv(HH.sv),cp:normCp(HH.cp),chk:normChk(HH.chk)};
 }
 function hhSnapEmpty(d){
-  if(HH.m==='chk')return normChk(d.chk).every(r=>!r[0]&&!r[1]&&!r[2]);
-  return normRows(d.in).every(r=>r.every(x=>!x))&&normSv(d.sv).every(x=>!x)&&normCp(d.cp).every(r=>r.every(x=>!x));
+  const gridEmpty=!d.in||(normRows(d.in).every(r=>r.every(x=>!x))&&normSv(d.sv).every(x=>!x)&&normCp(d.cp).every(r=>r.every(x=>!x)));
+  const chkEmpty=!d.chk||normChk(d.chk).every(r=>!r[0]&&!r[1]&&!r[2]);
+  return gridEmpty&&chkEmpty;
 }
 function hhSvSay(t){hhSvNote=t;clearTimeout(hhSvTimer);if(t)hhSvTimer=setTimeout(()=>{hhSvNote='';hhRenderSaves()},3000);hhRenderSaves()}
 function hhRenderSaves(){
@@ -4873,18 +4871,18 @@ function hhRenderSaves(){
   const k=hhSvKey();if(hhSvKeyShown!==k){hhSvKeyShown=k;hhSvSel=null;hhSvAsk=false;hhSvSaving=false;hhSvNote=''}
   const slots=hhSvSlots();
   if(hhSvSel&&!slots[hhSvSel-1]){hhSvSel=null;hhSvAsk=false}
-  const btns=[1,2,3].map(n=>{
+  const btns=[1,2,3,4,5].map(n=>{
     const s=slots[n-1],d=s&&s.sv?new Date(s.sv):null,on=!hhSvSaving&&hhSvSel===n&&!!s;
     const when=s?(d?`${d.getMonth()+1}.${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())} 저장`:'저장됨'):'비어 있음';
-    const tt=hhSvSaving?`${n}번에 저장${s?' (덮어씀) · '+when:''}`:`${n}번 · ${when}${s?' · 누르면 불러오기':''}`;
-    return `<button type="button" class="sv${on?' on':''}${hhSvSaving?' pick':''}" data-hsv="${n}"${s||hhSvSaving?'':' disabled'} aria-pressed="${on}" aria-label="${hhSvSaving?`${n}번에 저장`:`저장된 입력 ${n}번 불러오기${s?'':' (비어 있음)'}`}" title="${tt}">${n}</button>`;
+    const tt=hhSvSaving?`${n}번에 저장${s?' (덮어씀) · '+when:''}`:`${n}번 · ${when}${s?' · 누르면 불러오기·삭제 선택':''}`;
+    return `<button type="button" class="sv${on?' on':''}${hhSvSaving?' pick':''}" data-hsv="${n}"${s||hhSvSaving?'':' disabled'} aria-pressed="${on}" aria-label="${hhSvSaving?`${n}번에 저장`:`저장된 입력 ${n}번 선택${s?'':' (비어 있음)'}`}" title="${tt}">${n}</button>`;
   }).join('');
   let h=btns+`<button type="button" class="sm${hhSvSaving?' on':''}" data-hsv="save" aria-pressed="${hhSvSaving}" title="지금 입력한 내용을 저장합니다">저장</button>`;
   if(hhSvSaving)h+='<span class="svh" role="status">저장할 번호를 눌러주세요.</span>';
   else{
     if(hhSvSel&&slots[hhSvSel-1]){
       h+=hhSvAsk?`<span class="askt">${hhSvSel}번을 삭제할까요?</span><button type="button" class="sm danger" data-hsv="del-yes">삭제</button><button type="button" class="sm" data-hsv="del-no">취소</button>`
-        :`<button type="button" class="sm" data-hsv="del">${hhSvSel}번 삭제</button>`;
+        :`<button type="button" class="sm" data-hsv="load">불러오기</button><button type="button" class="sm" data-hsv="del">삭제</button>`;
     }
     if(hhSvNote)h+=`<span class="svh" role="status">${esc(hhSvNote)}</span>`;
   }
@@ -4895,7 +4893,7 @@ function hhSvDo(a){
   if(a==='save'){
     if(hhSvSaving){hhSvSaving=false;hhRenderSaves();return}
     if(hhSnapEmpty(hhSnap())){hhSvSay('저장할 입력이 없습니다');return}
-    hhSvSaving=true;hhSvAsk=false;hhSvNote='';hhRenderSaves();return;
+    hhSvSaving=true;hhSvSel=null;hhSvAsk=false;hhSvNote='';hhRenderSaves();return;
   }
   if(a==='del'){hhSvAsk=true;hhRenderSaves();return}
   if(a==='del-no'){hhSvAsk=false;hhRenderSaves();return}
@@ -4903,18 +4901,23 @@ function hhSvDo(a){
     if(hhSvSel&&slots[hhSvSel-1]){slots[hhSvSel-1]=null;try{hhSvPut(slots)}catch(e){}}
     hhSvSel=null;hhSvAsk=false;hhRenderSaves();return;
   }
-  const n=+a;if(!(n>=1&&n<=3))return;
+  if(a==='load'){
+    const sl=hhSvSel&&slots[hhSvSel-1];if(!sl)return;
+    const d=sl.d;
+    if(d.in){HH.in=normRows(d.in);HH.sv=normSv(d.sv);HH.cp=normCp(d.cp)}
+    if(d.chk)HH.chk=normChk(d.chk);
+    hhSvSel=null;hhSvAsk=false;hhSvNote='';hhPend=null;selHq=null;hhSave();hhRender(true);   /* 불러온 뒤에는 번호 선택을 풀어 준다 */
+    return;
+  }
+  const n=+a;if(!(n>=1&&n<=HH_SV_N))return;
   if(hhSvSaving){
     slots[n-1]={sv:Date.now(),d:hhSnap()};
     hhSvSaving=false;
     try{hhSvPut(slots)}catch(e){hhSvSay('저장하지 못했습니다');return}
-    hhSvSel=n;hhSvAsk=false;hhSvNote='';hhRenderSaves();return;
+    hhSvSel=null;hhSvAsk=false;hhSvNote='';hhRenderSaves();return;   /* 저장한 뒤에도 번호 선택은 풀린다 */
   }
   if(!slots[n-1])return;
-  const d=slots[n-1].d;
-  if(HH.m==='chk')HH.chk=normChk(d.chk);
-  else{HH.in=normRows(d.in);HH.sv=normSv(d.sv);HH.cp=normCp(d.cp)}
-  hhSvSel=n;hhSvAsk=false;hhSvNote='';hhPend=null;selHq=null;hhSave();hhRender(true);
+  hhSvSel=hhSvSel===n?null:n;hhSvAsk=false;hhSvNote='';hhRenderSaves();   /* 저장된 번호를 누르면 선택(다시 누르면 해제) → 불러오기·삭제 버튼 */
 }
 function hhSay(t,k){hhMsgO={t,k:k||''};clearTimeout(hhTimer);if(t)hhTimer=setTimeout(()=>{hhMsgO={t:'',k:''};hhRender()},5000);hhRender()}
 const hhMsgHTML=()=>hhMsgO.t?`<p class="pmsg${hhMsgO.k==='err'?' err':''}" style="margin:0 0 8px">${esc(hhMsgO.t)}</p>`:'';
