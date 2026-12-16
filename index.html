@@ -5196,7 +5196,7 @@ function jbLinkify(t){
   return out+esc(s.slice(last));
 }
 // 직업 탭 하단에 붙는 안내 이미지 (탭 이름 → 이미지 목록). 누르면 크게 보기
-const JB_IMGS={'공통':{setting:[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}]},'궁성':{macro:[{src:'img/archer-3kkuk.webp',w:1390,h:1640,alt:'인게임 매크로 3꾹 (저격·스킬매크로·조준화살, 스킬 배치와 매크로 설정)'}]}};
+const JB_IMGS={'공통':{setting:[{src:'img/common-impact-release.webp',w:1684,h:1059,alt:'충격해제 마매 사용 방법 (인게임 키설정·레이저·로지텍)'}]},'궁성':{macro:[{src:'img/archer-macro.webp',w:626,h:1113,alt:'인게임 매크로 수동 (저격·스킬매크로·조준화살, 스킬 배치, 마매x·로지텍·레이저 설정)'}]}};
 let jbImgKey=null,lbxOpener=null;
 function jbRenderImgs(){
   const key=jbJob+'|'+jbMenu;if(jbImgKey===key)return;jbImgKey=key;
