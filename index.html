@@ -176,7 +176,7 @@ body.adm-open{overflow:hidden}
 .vadd-g{display:grid;grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr);gap:8px}
 .vadd-g input,.vadd-g select{width:100%;min-width:0}
 .vadd-go{display:flex;align-items:center;gap:10px;margin:10px 0 0}
-.vadd-go button{font-size:12px;min-height:30px;padding:3px 18px}
+.vadd-go button{font-size:12px;min-height:30px;padding:3px 18px;flex:none;white-space:nowrap}
 .vl{display:flex;flex-direction:column;gap:8px}
 .vc{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
 .vc.open{border-color:var(--accent)}
@@ -201,6 +201,9 @@ body.adm-open{overflow:hidden}
 .ab h4 small{font-weight:400;color:var(--text2);margin-left:6px;font-size:12px}
 .ab .row{margin:0 0 8px}
 .ab .row:last-child{margin:0}
+.ab .row.vfr{justify-content:space-between}
+.ab .row .dyb{margin-left:auto;white-space:nowrap;font-size:13px;min-height:34px;padding:6px 10px}
+.ab .row .dyb.on{font-weight:600;color:var(--accent-btn)}
 .ab .row.nw{flex-wrap:nowrap}
 .ab .row.nw>input[type=text],.ab .row.nw>select{flex:1 1 0;min-width:0}
 .ab .row.nw>button{flex:none;white-space:nowrap;padding-left:10px;padding-right:10px}
@@ -1477,7 +1480,7 @@ const addedAt=new Map();
 let view='me';
 let paint=null,dragging=false,touchStart=null;
 let admin=ls.get('regi_admin','')==='1'||ss.get('regi_admin')==='1';
-let pendReset=null,pendTabDel=false,pendKind=null,tk2Val=null,curKind='force',status='',tnVal='',trnVal='',tabAddOpen=false,vfold=false,tkVal='force',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
+let pendReset=null,pendTabDel=false,pendKind=null,tk2Val=null,curKind='force',status='',tnVal='',trnVal='',tabAddOpen=false,vfold=false,tkVal='vote',seeded=false,pendMy=false,pendCharDel=false,jobEdit=false,addAuto=false;
 let profiles=new Map(),profilesLoaded=false;
 let profOwners=new Map();
 /* 프로필의 기존 owner 를 그대로 쓴다(직업이 비어 profiles 에 없는 문서도 포함). 모르면 fb */
@@ -1491,8 +1494,12 @@ let dataVer=0,recCache=null;
 const dirty=new Map();
 const grid=$('grid');
 const curTab=()=>tabs.find(t=>t.id===tabId);
-/* 탭 유형(투표 방식): force=일반 투표(포스 편성)(기본, 기존 탭), vote=일반 투표(시간: 내 체크·전체 현황만), day=일반 투표(요일: 요일만 체크), hq=본부 투표 */
-const KINDS={force:'일반 투표(포스 편성)',vote:'일반 투표(시간)',day:'일반 투표(요일)',hq:'본부 투표'};
+/* 탭 유형(투표 방식): force=일반 투표(포스 편성)(기존 탭), vote=일반 투표(시간표: 내 체크·전체 현황만), day=일반 투표(요일만 투표: 요일만 체크), hq=본부 투표.
+   선택 목록(KINDS)에는 vote·day를 '일반 투표' 하나로 보여 준다. 시간표/요일만 투표는 관리자 창 '시간표 표시 시간'에서 고르며 저장값은 그대로 vote/day이다.
+   새 투표를 '일반 투표'로 만들면 요일만 투표(day)로 시작한다 */
+const KINDS={vote:'일반 투표',force:'일반 투표(포스 편성)',hq:'본부 투표'};
+const KIND_CHIP={force:'일반 투표(포스 편성)',vote:'일반 투표(시간표)',day:'일반 투표(요일만)',hq:'본부 투표'};
+const selKind=k=>k==='day'?'vote':k;
 const kindOf=t=>t&&(t.kind==='vote'||t.kind==='hq'||t.kind==='day')?t.kind:'force';
 const isVote=()=>kindOf(curTab())==='vote';
 const isDay=()=>kindOf(curTab())==='day';
@@ -2960,14 +2967,30 @@ const jpHTML=d=>{
   const ok=JOBS.includes(d.job);
   return `<span class="jq${d.main?' main':''}${!d.main&&ok&&hqSup(d.job)?' sup':''}"${ok?` data-j="${d.job}"`:''} title="${esc(hqFull(d))}">${jmHTML(ok?d.job:'')}<span data-nick="${esc(d.name||d.label)}">${esc(hqFull(d))}</span></span><em class="mt${d.main?'':' sub'}">${d.main?'본':'부'}</em>`;
 };
+/* 본부 복사(본부 투표·본부계산기 공통): 포스 구성 표의 사람 줄 순서대로 그 포스의 닉네임을 적고 직업은 적지 않는다.
+   빈칸은 자리 표시로 채운다: 사람은 있는데 그 포스에 캐릭터가 없으면 [부캐없음], 10자리 중 사람이 없는 자리는 [공석1], [공석2]…(앞 순번부터, 모든 포스에 같은 번호) */
+function hqSlotNames(es,total){
+  const at=new Map(es.map(e=>[e.at,e.nick||'']));
+  const n=Math.max(total,...es.map(e=>e.at+1));
+  const out=[];let v=0;
+  for(let i=0;i<n;i++){
+    if(at.has(i))out.push(at.get(i)||'[부캐없음]');
+    else out.push('[공석'+(++v)+']');
+  }
+  return out;
+}
+const hqCopyLine=(k,es)=>`${k+1}포스 / ${hqSlotNames(es,HQ_P).join(',  ')}`;
+/* 본부 투표: 포스 구성 표와 같은 사람 순서로, 포스마다 [{at:줄 번호, nick}] (사람이 없는 자리는 목록에서 빠짐) */
+function hqCopyRows(){
+  const h=plan&&plan.hq;if(!h)return null;
+  const inG=new Set(h.g.flat().filter(Boolean));
+  const ppl=people().filter(p=>p.chars.concat(p.extra).some(n=>inG.has(n)));
+  return h.g.map(cells=>ppl.map((p,i)=>({at:i,nick:p.chars.concat(p.extra).find(x=>cells.includes(x))||''})));
+}
 function hqText(){
   const h=plan&&plan.hq;if(!h)return '';
-  const title=`본부 ${D[h.d]}요일 ${lab(h.s)}`,g=h.g,desc=hqDescName;
-  const out=[title];
-  g.forEach((cells,k)=>{
-    const ds=cells.map(c=>c?desc(c).label:'');
-    out.push(`${k+1}포스\n1파티: ${ds.slice(0,5).filter(Boolean).join(' ')}\n2파티: ${ds.slice(5,10).filter(Boolean).join(' ')}`);
-  });
+  const out=[`본부 ${D[h.d]}요일 ${lab(h.s)}`];
+  hqCopyRows().forEach((es,k)=>{if(es.some(e=>e.nick))out.push(hqCopyLine(k,es))});
   return out.join('\n\n');
 }
 function hqMsgHTML(){
@@ -3127,10 +3150,10 @@ $('hqview').addEventListener('click',e=>{
   const a=b.dataset.hq;
   if(a==='cpk'){
     const k=+b.dataset.k,lab=b.textContent;
-    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?(n.dataset.nick!=null?n.dataset.nick:n.textContent).trim():''}).filter(Boolean);
-    if(!names.length)return;
+    const rows=hqCopyRows(),es=rows&&rows[k];
+    if(!es||!es.some(e=>e.nick))return;
     const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
-    copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
+    copyPlan(hqCopyLine(k,es),msg);
     return;
   }
   if(a==='copy'){
@@ -3831,7 +3854,7 @@ function calHTML(){
   }
   return `<div class="cal" id="cal"><div class="cal-h"><select id="cal-y" aria-label="년도">${yo}</select><select id="cal-m" aria-label="월">${mo}</select><span class="sp"></span><button type="button" data-act="cal-prev" aria-label="이전 달">▲</button><button type="button" data-act="cal-next" aria-label="다음 달">▼</button></div><div class="cal-g">${cells}</div><p class="cal-n">날짜를 누르면 그 날짜가 속한 수요일~화요일 주차로 설정됩니다. 지금 열린 투표에만 적용됩니다.${ws==null?'':`<br>현재 설정: ${wkText(false)}`}</p><div class="cal-f"><button type="button" data-act="cal-today">오늘</button>${ws==null?'':'<button type="button" data-act="cal-clear">표시 해제</button>'}<button type="button" data-act="cal-close">닫기</button></div></div>`;
 }
-const kindChip=t=>`<span class="chip k">${esc(KINDS[kindOf(t)])}</span>`;
+const kindChip=t=>`<span class="chip k">${esc(KIND_CHIP[kindOf(t)])}</span>`;
 const codeChip=t=>{const c=tabCode(t);return c?`<span class="chip c on">참여 코드 : ${esc(c)}</span>`:'<span class="chip c">참여 코드 : 없음</span>'};
 function openAdm(){
   vfold=true;pendTabDel=false;pendReset=null;calOpen=false;status='';
@@ -3845,7 +3868,7 @@ function closeAdm(){
 }
 /* 열려 있는 투표(=지금 선택된 투표)의 관리 항목. 이름·유형 / 참여 코드 / (본부 모드) / 표시 시간 / 초기화 / 참여자 */
 function voteDetailHtml(t){
-  const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:ck,asking=!!(pendKind&&pendKind!==ck),mcal=calOpen&&!$('adm').hidden;
+  const ck=kindOf(t),sk=KINDS[tk2Val]?tk2Val:selKind(ck),asking=!!(pendKind&&pendKind!==selKind(ck)),mcal=calOpen&&!$('adm').hidden;
   let h='<div class="vd"><div class="ablocks">';
   {const jc=tabCode(t);
    h+=`<div class="ab"><h4>이름 · 참여 코드 · 유형</h4><div class="row nw"><span class="rl">이름</span><input id="trn" type="text" maxlength="20" placeholder="새 투표 이름" aria-label="투표 이름 변경" value="${esc(trnVal)}" autocomplete="off"><button data-act="tren">이름 변경</button></div>`+
@@ -3855,7 +3878,10 @@ function voteDetailHtml(t){
    h+='<p class="lbl">참여 코드는 숫자 1~4자리이고, 비우고 [코드 변경]을 누르면 해제되어 누구나 참여할 수 있습니다.</p></div>';
   }
   if(ck==='hq'){const np=hqNPOf(t);h+=`<div class="ab"><h4>본부 모드<small>캐릭터 한도와 포스 수가 함께 바뀝니다</small></h4><div class="seg" role="group" aria-label="본부 모드"><button class="${np===2?'on':''}" data-act="hp2" aria-pressed="${np===2}">본1·부1</button><button class="${np===3?'on':''}" data-act="hp3" aria-pressed="${np===3}">본1·부2</button><button class="${np===4?'on':''}" data-act="hp4" aria-pressed="${np===4}">본1·부3</button><button class="${np===5?'on':''}" data-act="hp5" aria-pressed="${np===5}">본1·부4</button></div></div>`}
-  h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">표시 시작 시각 <select id="vf" aria-label="표시 시작 시각">'+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label></div><p class="lbl">기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.</p></div>';
+  {const gk=ck==='vote'||ck==='day',dm=ck==='day';   /* 요일만 투표는 일반 투표(시간표·요일만)에서만. 포스 편성·본부 투표는 시간 칸이 꼭 필요하다 */
+   h+='<div class="ab"><h4>시간표 표시 시간</h4><div class="row vfr"><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">시작 시각 <select id="vf" aria-label="시작 시각">'+(gk?`<option value="day"${dm?' selected':''}>요일만 투표</option>`:'')+[...Array(14)].map((_,k)=>{const sv=18+2*k;return `<option value="${sv}"${!dm&&sv===VIS0?' selected':''}>${lab(sv)}${sv===36?' (기본)':''}</option>`}).join('')+'</select> ~ 24:00</label>'+(gk?`<button type="button" class="calbtn dyb${dm?' on':''}" data-act="dayonly" aria-pressed="${dm}">${dm?'✓ ':''}요일만 투표</button>`:'')+'</div><p class="lbl">'+(dm
+     ?'요일만 투표 중입니다. 시간표 없이 가능한 요일만 체크하고, 요일별 시간은 투표 화면의 요일 위 칸에서 정합니다. 시작 시각을 고르거나 버튼을 다시 누르면 시간표 투표로 바뀌며, 요일 체크와 시간표 체크는 각각 그대로 남아 있습니다.'
+     :'기본은 18:00~24:00이며 09:00~22:00 중에서 고를 수 있습니다. 더 이르게 열면 모든 참여자의 시간표에 함께 표시되고 추천·편성에도 반영됩니다. 더 늦게 열면 그 이전 시간은 숨겨지고 추천·편성에서도 빠집니다. 숨겨진 시간의 체크는 지워지지 않습니다.'+(gk?' 시간표 없이 요일만 받으려면 [요일만 투표]를 고르세요.':''))+'</p></div>';}
   h+='<div class="ab"><h4>초기화<small>새 주 시작</small></h4><div class="row">';
   if(pendReset==='tab')h+=`<span class="askt">"${esc(t.title)}" 투표의 모든 체크, 메모, 포스 편성(저장한 1~3번 포함)을 지울까요?</span><button class="danger" data-act="reset-yes">예, 지우기</button><button data-act="reset-no">취소</button>`;
   else h+=`<button data-act="reset-tab">이 투표 전체 초기화</button><button class="calbtn${mcal?' on':''}" data-act="wk-toggle" aria-expanded="${mcal}">주차 선택${WK?` (${wkText(true)})`:''}</button>`;
@@ -3896,7 +3922,7 @@ function renderAdmin(soft){
   h+='<div class="asec"><div class="row" style="margin:0"><button data-act="tadd-toggle" class="calbtn'+(tabAddOpen?' on':'')+'" aria-expanded="'+tabAddOpen+'">+ 투표 추가</button></div>';
   if(tabAddOpen){
     h+='<div class="vadd"><div class="vadd-g"><input id="tn" type="text" maxlength="20" placeholder="투표 이름" aria-label="새 투표 이름" value="'+esc(tnVal)+'" autocomplete="off"><input id="tjc" type="text" inputmode="numeric" maxlength="4" placeholder="코드(선택)" aria-label="참여 코드(선택)" autocomplete="off" value="'+esc(tjcVal)+'"><select id="tk" aria-label="투표 유형">'+Object.keys(KINDS).map(k=>`<option value="${k}"${tkVal===k?' selected':''}>${KINDS[k]}</option>`).join('')+'</select></div>'+
-      '<div class="vadd-go"><button data-act="tadd-go" class="small">추가</button><span class="lbl">코드를 비우면 누구나 참여합니다</span></div></div>';
+      '<div class="vadd-go"><button data-act="tadd-go" class="small">추가</button><span class="lbl">코드를 비우면 누구나 참여합니다 · 일반 투표는 요일만 투표로 시작합니다</span></div></div>';
   }
   h+='</div>';
   h+=`<div class="asec"><div class="ahd"><b>투표 목록</b><span class="lbl">${tabs.length}개 · 투표를 누르면 이름·유형·참여 코드·참여자 등을 관리합니다${tabs.length<2?' · 투표는 최소 1개가 필요합니다':''}</span></div><div class="vl">`;
@@ -3925,7 +3951,7 @@ $('adm').addEventListener('input',e=>{
   else if(i==='tjc'||i==='jcv'){const v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;if(i==='tjc')tjcVal=v;else jcVal=v}
 });
 function admChange(e){
-  if(e.target.id==='tk'){tkVal=['vote','day','hq'].includes(e.target.value)?e.target.value:'force';return}
+  if(e.target.id==='tk'){tkVal=['force','hq'].includes(e.target.value)?e.target.value:'vote';return}
   if(e.target.id==='tk2'){tk2Val=KINDS[e.target.value]?e.target.value:null;if(pendKind){pendKind=null;renderAdmin()}return}
   if(admin&&(e.target.id==='cal-y'||e.target.id==='cal-m')){
     const y=+$('cal-y').value,m=+$('cal-m').value;
@@ -3933,10 +3959,30 @@ function admChange(e){
     return;
   }
   if(e.target.id!=='vf'||!admin)return;
+  if(e.target.value==='day'){setDayOnly(true);return}   /* 선택창의 '요일만 투표'는 [요일만 투표] 버튼과 같다 */
   const v=+e.target.value;
   if(!(v>=18&&v<=44))return;
-  VIS0=v;bump();buildGrid();saveRulesSoon();
-  done(v===36?'표시 시간을 기본(18:00~24:00)으로 바꿨습니다.':`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`);
+  const t=curTab(),wasDay=!!t&&kindOf(t)==='day';
+  if(v!==VIS0){VIS0=v;bump();buildGrid();saveRulesSoon()}
+  const msg=v===36?'표시 시간을 기본(18:00~24:00)으로 바꿨습니다.':`표시 시간을 ${lab(v)}~24:00으로 바꿨습니다.`;
+  if(wasDay){setDayOnly(false,msg);return}   /* 요일만 투표에서 시작 시각을 고르면 시간표 투표로 바뀐다 */
+  done(msg);
+}
+/* 요일만 투표 켜기/끄기: 투표 유형을 day ↔ vote로 바꾼다(참여자·체크 기록은 그대로, 요일 체크와 시간표 체크는 저장 칸이 달라 서로 남아 있다) */
+async function setDayOnly(on,msg){
+  const t=curTab();
+  if(!admin||!t)return;
+  const ck=kindOf(t);
+  if(ck!=='vote'&&ck!=='day')return;
+  const nk=on?'day':'vote';
+  if(ck===nk){done(msg||'');return}
+  try{
+    flushAll();
+    await ad.setTabKind(t.id,nk);
+    done(msg||(on?`"${t.title}" 투표를 요일만 투표로 바꿨습니다. 시간표 체크는 그대로 남아 있습니다.`:`"${t.title}" 투표를 시간표 투표로 바꿨습니다. 요일 체크는 그대로 남아 있습니다.`));
+  }catch(err){
+    setErrMsg('처리하지 못했습니다. 연결을 확인하고 다시 시도하세요.');
+  }
 }
 $('adm').addEventListener('change',admChange);
 $('admcal').addEventListener('change',admChange);
@@ -3970,7 +4016,7 @@ async function admClick(e){
         const code=tjcVal.trim();
         if(code&&!/^[0-9]{1,4}$/.test(code)){setErrMsg('참여 코드는 숫자 1~4자리로 입력하세요.');return}
         const order=Math.max(0,...tabs.map(x=>x.order||0))+1;
-        const id=await ad.addTab(v,order,tabs.length,tkVal,code||undefined);
+        const id=await ad.addTab(v,order,tabs.length,tkVal==='vote'?'day':tkVal,code||undefined);   /* 일반 투표는 요일만 투표(day)로 시작 */
         tnVal='';tjcVal='';tabAddOpen=false;selectTab(id);done(code?`투표를 추가했습니다. 참여 코드는 ${code}입니다.`:'투표를 추가했습니다. 참여 코드가 없어 누구나 참여할 수 있습니다.');
       }else{
         await ad.renameTab(t.id,v);trnVal='';done('투표 이름을 바꿨습니다.');
@@ -3978,16 +4024,17 @@ async function admClick(e){
       return;
     }
     if(act==='tk-ask'){
-      const k=KINDS[tk2Val]?tk2Val:kindOf(t);
-      if(k===kindOf(t)){setErrMsg('이미 "'+KINDS[k]+'" 유형입니다. 바꿀 유형을 먼저 선택하세요.');return}
+      const cur=selKind(kindOf(t)),k=KINDS[tk2Val]?tk2Val:cur;
+      if(k===cur){setErrMsg('이미 "'+KINDS[k]+'" 유형입니다. 바꿀 유형을 먼저 선택하세요.');return}
       pendKind=k;status='';renderAdmin();return;
     }
     if(act==='tk-no'){pendKind=null;renderAdmin();return}
+    if(act==='dayonly'){await setDayOnly(kindOf(t)!=='day');return}
     if(act==='tk-yes'){
       const k=pendKind;
-      if(!KINDS[k]||k===kindOf(t)){pendKind=null;renderAdmin();return}
+      if(!KINDS[k]||k===selKind(kindOf(t))){pendKind=null;renderAdmin();return}
       flushAll();
-      await ad.setTabKind(t.id,k);
+      await ad.setTabKind(t.id,k);   /* 일반 투표로 바꾸면 시간표 투표(vote): 포스 편성·본부 투표의 시간 체크가 그대로 보인다 */
       pendKind=null;tk2Val=null;
       done('"'+t.title+'" 투표를 "'+KINDS[k]+'" 유형으로 바꿨습니다. 참여자와 체크 기록은 그대로입니다.');
       return;
@@ -4539,12 +4586,13 @@ function hhOutHTML(){
   return hhMsgHTML()+top+hhCopyBar()+HQ_HINT+body;
 }
 /* 상단 복사하기: 포스별 복사하기(“N포스 / 닉1,  닉2…”, 서버 제외)를 포스 순서대로 빈 줄을 두고 이어 붙인 것 */
+const hhCopyEntries=(P,cells)=>P.map(p=>{const c=p.chars.find(c=>cells.includes(c.id));return {at:p.row,nick:c?c.nick:''}});
 function hhText(){
   const r=HH.res;if(!r)return '';
   const P=hqmPeople(r.rows,5),out=[];
   r.g.forEach((cells,k)=>{
-    const names=P.map(p=>{const c=p.chars.find(c=>cells.includes(c.id));return c?c.nick:''}).filter(Boolean);
-    if(names.length)out.push(`${k+1}포스 / ${names.join(',  ')}`);
+    const es=hhCopyEntries(P,cells);
+    if(es.some(e=>e.nick))out.push(hqCopyLine(k,es));
   });
   return out.join('\n\n');
 }
@@ -4680,10 +4728,11 @@ $('hhview').addEventListener('click',e=>{
   const a=b.dataset.hh;
   if(a==='cpk'){
     const k=+b.dataset.k,lab=b.textContent;
-    const names=[...b.closest('table').querySelectorAll('tbody tr')].map(tr=>{const c=tr.children[k+1],n=c&&c.querySelector('.jq>span:last-child');return n?(n.dataset.nick!=null?n.dataset.nick:n.textContent).trim():''}).filter(Boolean);
-    if(!names.length)return;
+    const r=HH.res;if(!r||!r.g[k])return;
+    const es=hhCopyEntries(hqmPeople(r.rows,5),r.g[k]);
+    if(!es.some(e=>e.nick))return;
     const msg={set textContent(v){clearTimeout(b._t);b.textContent=v?(/^복사했/.test(v)?'복사됨':'복사창 열림'):lab;if(v)b._t=setTimeout(()=>{b.textContent=lab},2200)},set className(v){}};
-    copyPlan(`${k+1}포스 / ${names.join(',  ')}`,msg);
+    copyPlan(hqCopyLine(k,es),msg);
     return;
   }
   if(a==='copy'){const t=hhText();if(!t)return;copyPlan(t,b.parentElement.querySelector('.pmsg'));return}
@@ -4955,7 +5004,7 @@ showPage(pageFromHash());
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 })();
-if(DEMO)window.__regi={layoutForce,layoutCells,planText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqSplit,hqChecks,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
+if(DEMO)window.__regi={layoutForce,layoutCells,planText,hqSlotNames,hqText,hhText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqSplit,hqChecks,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
 </script>
 </body>
 </html>
