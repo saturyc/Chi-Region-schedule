@@ -2913,15 +2913,40 @@ function hqEval(P,assign,withParts,NP,cpOn){
 /* ---- 전투력 균형(전투력 입력 모드) ----
    규칙 점수를 우선하고, 규칙 점수가 같은 배치끼리만 전투력으로 가린다. 규칙(서폿·탱커·중복 등)은 절대 나빠지지 않는다.
    전투력이 빈 캐릭터는 입력된 값들의 평균(본캐는 본캐 평균, 부캐는 부캐 평균)으로 계산한다(hqCpFill).
-   편차 = ① 본캐끼리 · 부캐끼리 따로, 포스별 전투력 평균의 (최대-최소)/전체 평균이 HQ_CPTOL(5%)보다 벌어진 만큼(범위 안이면 0 = 더 맞추지 않음)
-        + ② 포스 전체(본캐+부캐) 평균의 (최대-최소)/전체 평균이 HQ_CPTOL2(2%)보다 벌어진 만큼 × HQ_CPCW(0.5).
+   편차 = ① 본캐끼리 · 부캐끼리 따로, 포스별 전투력 평균의 (최대-최소)/전체 평균이 HQ_CPTOL(10%)보다 벌어진 만큼(범위 안이면 0 = 더 맞추지 않음)
+        + ② 포스 전체(본캐+부캐) 평균의 (최대-최소)/전체 평균이 HQ_CPTOL2(10%)보다 벌어진 만큼 × HQ_CPCW(0.5).
           본캐가 조금 낮은 포스는 부캐를 평균보다 조금 높게 보내게 된다
         + ③ 방향 보정(HQ_CPDW): 본캐 개수가 평균보다 많은 포스의 전체 평균이 전체 평균보다 높으면 높은 만큼 × (본캐 개수 차) × 1.5, 본캐가 적은 포스는 반대로 낮을 때 같은 식으로 더한다 → 본캐가 많은 포스는 범위 안에서 낮은 쪽으로 간다
    1) 탐색 점수에 HQ_CPW(0.004)×편차를 더한다. 규칙 점수는 1/30 단위로만 달라지므로 규칙이 한 단계라도 나은 배치가 항상 이긴다.
    2) 찾은 배치에서 규칙 점수가 나빠지지 않는 이동(캐릭터 1~2명의 포스 바꾸기) 중 편차가 줄어드는 것을 한 번 더 적용한다(hqBalanceCp).
       편차 계산은 가볍고 규칙 점수 계산은 무거우므로, 편차가 줄어드는 후보를 편차 순으로 늘어놓고 앞에서부터 규칙 점수를 확인한다.
    3) 서폿 구성(포스별 본캐/부캐 치유·호법 수)은 규칙 편성 그대로 고정한다. 그 안에서 같은 구성의 캐릭터끼리만 자리를 바꾼다. */
-const HQ_CPW=0.004,HQ_CPTOL=0.05,HQ_CPTOL2=0.02,HQ_CPCW=0.5,HQ_CPDW=1.5,HQ_CPMS=260;
+const HQ_CPW=0.004,HQ_CPTOL=0.10,HQ_CPTOL2=0.10,HQ_CPCW=0.5,HQ_CPDW=1.5,HQ_CPMS=260;
+/* ④ 고-저 짝짓기(보조): 본캐끼리 · 부캐끼리 따로, 전투력 순위로 가장 높은 캐릭터가 가장 낮은 캐릭터와 같은 포스가 되도록(1등-꼴찌, 2등-꼴찌 앞 …) 가중 HQ_PRW 로 더한다.
+   순위를 가운데 0 기준으로 환산(1등=+(n-1)/2 … 꼴찌=-(n-1)/2)해서 포스별 합이 0에 가까울수록 좋게 본다. 같은 사람이거나 규칙 때문에 못 묶으면 자동으로 그다음 순위와 묶이는 배치가 가장 좋게 나온다.
+   규칙 점수·서폿 구성은 그대로 지키고, 범위(HQ_CPTOL) 안에서 평균이 같은 배치끼리 가릴 때 쓰이는 보조 기준이라 가중이 작다 */
+const HQ_PRW=0.3;
+/* ⑤ 평균 위 가중: 평균(본캐·부캐 각각)보다 50 올라갈 때마다 그 구간 차이에 더하는 비율이 10%, 12%, 14% … 로 2%p씩 커진다. 평균 1000: 1050→1055, 1100→1111, 1150→1168. 평균 이하는 그대로. 판정에만 쓰고 화면 숫자는 그대로 */
+function hqCpEff(cp,avg){
+  let d=cp-avg;if(!(d>0))return cp;
+  let add=0,r=0.10;
+  while(d>0){const s=d>50?50:d;add+=s*r;d-=s;r+=0.02}
+  return cp+add;
+}
+/* 본캐 라인·부캐 라인 각각의 전투력 순위를 가운데 0 으로 환산한 값 Z[p][c] (동점은 평균 순위)와 라인별 절댓값 합 T[g]. P 마다 한 번만 계산 */
+const hqZMemo=new WeakMap();
+function hqZOf(P){
+  let R=hqZMemo.get(P);if(R)return R;
+  const Z=P.map(pp=>pp.chars.map(()=>0)),T=[0,0];
+  for(let g=0;g<2;g++){
+    const L=[];
+    P.forEach((pp,p)=>pp.chars.forEach((ch,c)=>{const v=ch.cp||0;if(v<=0)return;if(((ch.main===undefined?c===0:!!ch.main)?1:0)===g)L.push([v,p,c])}));
+    L.sort((a,b)=>b[0]-a[0]);
+    const n=L.length;
+    for(let i=0;i<n;){let j=i;while(j<n&&L[j][0]===L[i][0])j++;const z=(n+1)/2-(i+1+j)/2;for(let t=i;t<j;t++){Z[L[t][1]][L[t][2]]=z;T[g]+=Math.abs(z)}i=j}
+  }
+  R={Z,T};hqZMemo.set(P,R);return R;
+}
 /* 전투력 빈칸(0)을 채울 값: 입력된 값들의 그룹별(본캐/부캐) 평균, 그 그룹에 입력이 하나도 없으면 입력된 전체 평균. 반환 [부캐값, 본캐값] */
 function hqCpMeans(list){
   const s=[0,0],n=[0,0];
@@ -2930,9 +2955,10 @@ function hqCpMeans(list){
   return [n[0]?s[0]/n[0]:all,n[1]?s[1]/n[1]:all];
 }
 function hqImbAs(P,as,NP){
-  const sm=[new Float64Array(NP),new Float64Array(NP)],sn=[new Int16Array(NP),new Int16Array(NP)];
+  const sm=[new Float64Array(NP),new Float64Array(NP)],sn=[new Int16Array(NP),new Int16Array(NP)],sz=[new Float64Array(NP),new Float64Array(NP)];
+  const ZR=hqZOf(P),Z=ZR.Z;
   let tot=[0,0],cnt=[0,0];
-  for(let p=0;p<P.length;p++){const a=as[p],cs=P[p].chars;for(let k=0;k<NP;k++){const c=a[k];if(c<0)continue;const ch=cs[c],v=ch.cp||0;if(v<=0)continue;const g=(ch.main===undefined?c===0:!!ch.main)?1:0;sm[g][k]+=v;sn[g][k]++;tot[g]+=v;cnt[g]++}}
+  for(let p=0;p<P.length;p++){const a=as[p],cs=P[p].chars,zp=Z[p];for(let k=0;k<NP;k++){const c=a[k];if(c<0)continue;const ch=cs[c],v=ch.cp||0;if(v<=0)continue;const g=(ch.main===undefined?c===0:!!ch.main)?1:0;sm[g][k]+=v;sn[g][k]++;sz[g][k]+=zp[c];tot[g]+=v;cnt[g]++}}
   let imb=0;
   for(let g=0;g<2;g++){
     if(cnt[g]<2)continue;
@@ -2941,6 +2967,8 @@ function hqImbAs(P,as,NP){
     if(c<2)continue;
     const sp=(mx-mn)/(tot[g]/cnt[g]);
     if(sp>HQ_CPTOL)imb+=sp-HQ_CPTOL;
+    /* ④ 고-저 짝짓기: 포스별 순위 합의 절댓값을 순위 절댓값 전체 합으로 나눈 값(0=짝이 모두 맞음) */
+    if(ZR.T[g]>0){let q=0;for(let k=0;k<NP;k++)q+=Math.abs(sz[g][k]);imb+=HQ_PRW*q/ZR.T[g]}
   }
   /* 포스 전체 평균(본캐+부캐): 본캐가 많은 포스는 합이 커지므로 본캐·부캐 평균을 범위 안에서 낮은 쪽으로, 본캐가 적은 포스는 높은 쪽으로 보내 포스 전체 평균을 맞춘다.
      본캐가 조금 낮은 포스는 부캐를 평균보다 조금 높게 보내는 보정도 같은 식으로 이뤄진다 */
@@ -2996,13 +3024,43 @@ function hqBalanceCp(P,as0,NP,R0,rng,opts){
   }
   return as;
 }
+/* 규칙 점수·서폿 구성이 그대로인 배치들 사이를 오가며(점수가 같은 배치끼리는 옆으로도 이동, 가끔은 조금 나빠지는 쪽으로도 갔다가) 편차(범위·고-저 짝짓기·평균)를 더 줄인다.
+   규칙이 허락하는 자리 바꿈이 아주 적어서(한두 명 바꿔서 규칙 점수가 그대로인 경우가 드물다) 줄어드는 이동만 고르면 금방 막히기 때문에 쓴다. 규칙 점수는 R0 보다 절대 나빠지지 않는다 */
+const HQ_WALKMS=400,HQ_WSLACK=3;   /* 탐색 도중에만 규칙 점수가 R0 보다 조금(HQ_WSLACK) 나빠진 배치를 거쳐 갈 수 있다. 결과로 고르는 배치는 항상 R0 이하 */
+function hqWalk(P,as0,NP,R0,rng,opts){
+  const n=P.length,as=as0.map(a=>a.slice());
+  const sig0=hqSupSig(P,as,NP);
+  const same=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true};
+  const mv=[];for(let p=0;p<n;p++)if(opts[p].length>1)mv.push(p);
+  if(!mv.length)return as;
+  let cur=hqImbAs(P,as,NP),best=as.map(a=>a.slice()),bv=cur;
+  const IT=NP===2?3000:12000,t0=Date.now(),T0=HQ_PRW*0.1,T1=HQ_PRW*0.004;
+  for(let it=0;it<IT;it++){
+    if((it&127)===127&&Date.now()-t0>HQ_WALKMS)break;
+    const T=T0*Math.pow(T1/T0,it/IT);
+    const p=mv[Math.floor(rng()*mv.length)];
+    let q=-1;if(mv.length>1&&rng()<0.5){do{q=mv[Math.floor(rng()*mv.length)]}while(q===p)}
+    const o1=opts[p][Math.floor(rng()*opts[p].length)],k1=as[p];
+    if(q<0&&same(o1,k1))continue;
+    let o2=null,k2=null;
+    if(q>=0){o2=opts[q][Math.floor(rng()*opts[q].length)];k2=as[q]}
+    as[p]=o1;if(q>=0)as[q]=o2;
+    const v=hqImbAs(P,as,NP),d=v-cur;
+    let ok=d<=0||rng()<Math.exp(-d/T);
+    let feas=false;
+    if(ok){ok=hqSupSig(P,as,NP)===sig0;if(ok){const rv=hqEval(P,as,false,NP);feas=rv<=R0+1e-9;ok=rv<=R0+HQ_WSLACK+1e-9}}
+    if(ok){cur=v;if(feas&&v<bv-1e-12){bv=v;best=as.map(a=>a.slice())}}
+    else{as[p]=k1;if(q>=0)as[q]=k2}
+  }
+  return best;
+}
 function hqSolve(P0,seed,NP,cpOn){
   NP=hqNPn(NP);cpOn=!!cpOn&&P0.some(pp=>pp.chars.some(c=>c.cp>0));
   /* 전투력 빈칸은 입력된 값들의 평균(본캐/부캐 따로)으로 계산한다. 규칙 계산은 job·main 만 보므로 복사본을 써도 결과가 같다 */
   let P=P0;
   if(cpOn){
     const mm=hqCpMeans(P0.flatMap(pp=>pp.chars.map((c,i)=>({main:c.main===undefined?i===0:!!c.main,cp:c.cp||0}))));
-    P=P0.map(pp=>({chars:pp.chars.map((c,i)=>{const m=c.main===undefined?i===0:!!c.main;return Object.assign({},c,{main:m,cp:c.cp>0?c.cp:mm[m?1:0]})})}));
+    P=P0.map(pp=>({chars:pp.chars.map((c,i)=>{const m=c.main===undefined?i===0:!!c.main;return Object.assign({},c,{main:m,cp:hqCpEff(c.cp>0?c.cp:mm[m?1:0],mm[m?1:0])})})}));   /* 빈칸은 평균이라 가중 없음 */
   }
   const rng=mulberry(hashStr('hq|'+(seed||0)));
   const n=P.length;
@@ -3042,7 +3100,7 @@ function hqSolve(P0,seed,NP,cpOn){
       const x=climb(true),im=hqImbAs(P,x.as,NP);
       if(im<bi-1e-9&&hqSupSig(P,x.as,NP)===sig0&&hqEval(P,x.as,false,NP)<=R0+1e-9){bi=im;bas=x.as.map(a=>a.slice())}
     }
-    best={sc:R0,as:hqBalanceCp(P,bas,NP,R0,rng,opts),base:baseAs,rule0:R0};
+    best={sc:R0,as:hqWalk(P,hqBalanceCp(P,bas,NP,R0,rng,opts),NP,R0,rng,opts),base:baseAs,rule0:R0};
   }
   const ev=hqEval(P,best.as,true,NP);
   const key=o=>[o.main?0:1,hqRank(o.job),o.p];
@@ -4955,7 +5013,7 @@ function hhInputHTML(){
   const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td><td class="hqsvc"><input type="text" class="hqsv" data-r="${ri}" maxlength="3" autocomplete="off" placeholder="서버" aria-label="${ri+1}번 서버" value="${esc(sv[ri])}"></td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!HH.res;
   const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(hhPend==='rows'?`<span class="askt">${has?'입력과 편성 결과를':'입력한 내용을'} 모두 초기화할까요?</span><button class="danger" data-hh="mrows-yes">초기화</button><button data-hh="clear-no">취소</button>`:'<button data-hh="mrows">초기화</button>');   /* 초기화 = 입력과 편성 결과를 함께 지움(저장 1~5번은 그대로). 결과만 따로 지우는 버튼은 없다 */
-  return `<div class="pv-sec"><h3>직접 구성</h3><div class="hqtw"><table class="hqt hqm c${NC}${HH.pm?' cp':''}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div><p class="hintline" style="margin:8px 0 0">캐릭터가 ${NC}개보다 적은 사람은 맨 뒷 순번 포스부터 빠집니다.</p></div><div class="pbar">${btns}</div>`;
+  return `<div class="pv-sec"><h3>직접 구성</h3><div class="hqtw"><table class="hqt hqm c${NC}${HH.pm?' cp':''}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div></div><div class="pbar">${btns}</div>`;
 }
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
@@ -5386,7 +5444,7 @@ showPage(pageFromHash());
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   }
 })();
-if(DEMO)window.__regi={layoutForce,layoutCells,planText,hqSlotNames,hqText,hhText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqImbAs,hqSplit,hqChecks,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
+if(DEMO)window.__regi={layoutForce,layoutCells,planText,hqSlotNames,hqText,hhText,get ents(){return ents},anyVis,get profiles(){return profiles},get VIS0(){return VIS0},compose,composeBest,computeRec,evalRes,peopleFor,hqSolve,hqEval,hqImbAs,hqCpEff,hqCpMeans,hqWalk,hqSplit,hqChecks,hqNPOf,normRows,JOBS,GROUPS,D,idxOf,N,toBits,toStr,get plan(){return plan},get rules(){return rules},get ad(){return ad},gate,guard,tabCode,get okSet(){return okSet},get JV(){return JV},get members(){return members},get tabs(){return tabs},get chars(){return chars}};
 </script>
 </body>
 </html>
