@@ -340,7 +340,7 @@ details p{margin:8px 0 0}
 .hqm{table-layout:fixed}
 .hqm th:first-child,.hqm td:first-child{width:30px;text-align:center;padding-left:2px;padding-right:2px}
 .hqm th:nth-child(2),.hqm td:nth-child(2){width:46px;padding-left:3px;padding-right:3px;text-align:center}
-input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px 1px;text-align:center;font-size:13px;text-overflow:ellipsis}   /* 4글자 서버는 칸에 다 안 보이면 … 로 줄여 보인다 */
+input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px var(--svpad,5px);text-align:center;font-size:13px;text-overflow:clip}   /* 보이는 글자는 2글자까지(… 표시 없음), 3~4글자 서버도 값은 그대로 저장 */
 .hqsv::placeholder{font-size:11px}
 .hqm .hqsv::placeholder,.hqm .hhcp::placeholder{color:rgba(117,117,117,.9);opacity:1}
 .hqm .hqin::placeholder{color:rgba(117,117,117,.62);opacity:1}
@@ -5196,7 +5196,7 @@ function hhInputHTML(){
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
   const r=HH.res;
-  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다. 예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br>로지텍/800/수<br>레이저/치유/700<br>커세어/호법성/1000</p>';
+  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다.<br>예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br><br>로지텍/800/수<br>레이저/치유/700<br>커세어/호법성/1000</p>';
   let top='';
   const P=hqmPeople(r.rows),np=hhNP();
   if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
@@ -5242,6 +5242,21 @@ function hhChkHTML(){
   const clr=hhPend==='chk'?'<span class="askt">닉네임·서버·체크를 모두 초기화할까요?</span><button class="danger" data-hh="crows-yes">초기화</button><button data-hh="clear-no">취소</button>':'<button data-hh="crows">초기화</button>';
   return `<div class="pv-sec"><div class="ckh"><h3>인원체크 <span>체크 ${n}/10</span></h3>${btn}</div><div class="ckg">${part(0)}${part(1)}</div></div><div class="pbar">${clr}</div>`;
 }
+/* 서버 칸: 보이는 폭을 한글 2글자에 딱 맞춤(… 표시 없음, 3~4글자 서버도 값은 그대로 저장). 글꼴마다 한글 폭이 달라 실제 폭을 재서 좌우 여백으로 맞춘다 */
+let hhSvCv=null;
+function hhSvPad(){
+  try{
+    const e=document.querySelector('#hh-in .hqsv');if(!e)return;
+    const cs=getComputedStyle(e);
+    if(!hhSvCv)hhSvCv=document.createElement('canvas').getContext('2d');
+    hhSvCv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const w=hhSvCv.measureText('무닌').width,cw=e.getBoundingClientRect().width-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth);
+    if(!(w>0&&cw>0))return;
+    const p=Math.max(1,Math.min(9,(cw-w-0.5)/2));
+    document.documentElement.style.setProperty('--svpad',p.toFixed(2)+'px');
+  }catch(x){}
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>hhSvPad());
 function hhRender(force){
   if(page!=='hqh')return;
   if(dg&&dg.cfg===hhDragCfg&&Date.now()-dg.t0<20000){pendHH=true;return}
@@ -5257,6 +5272,7 @@ function hhRender(force){
     if(force||!busy)inEl.innerHTML=hhInputHTML();
     $('hh-out').innerHTML=hhOutHTML();
     if(hhSel)hhSelPaint();
+    hhSvPad();
   }
   hhRenderSaves();
 }
