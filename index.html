@@ -349,7 +349,7 @@ input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px var(--svpad,5px);t
 body.hhselecting,body.hhselecting *{user-select:none!important;-webkit-user-select:none!important;cursor:cell}
 #hh-selbox{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none}   /* 닉네임 칸 안내 글자("닉네임")는 서버·전투력(.9)보다 더 흐리게 */
 .hqm.c2{min-width:290px}.hqm.c3{min-width:390px}.hqm.c4{min-width:500px}.hqm.c5{min-width:610px}
-.hqm.c4 .hqc .hqin{flex-basis:80px}
+@media (min-width:641px){.hqm.c4 .hqc .hqin{flex-basis:80px}}   /* 모바일은 세로 배치라 flex-basis 가 높이로 먹혀 닉네임 칸이 80px 로 커졌음 → 넓은 화면에서만 적용 */
 .hqc .hqn{display:flex;gap:4px;align-items:center;flex:1 1 96px;min-width:0}
 .hqc .hqn .hqin{flex:1 1 0;min-width:0;width:auto}
 .hqc .hqn .hhcp,.hqj2 .hhcp{min-height:32px;padding:4px 2px;font-size:13px}
