@@ -23,8 +23,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }
 </script>
 <style>
-/* Noto Sans KR Bold (SIL Open Font License 1.1) - 한글 2350자·라틴 서브셋 */
+/* Noto Sans KR Bold·Medium (SIL Open Font License 1.1) - 한글 2350자·라틴 서브셋 */
 @font-face{font-family:'NotoSansKR Bold';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/NotoSansKR-Bold.woff2) format('woff2')}
+@font-face{font-family:'NotoSansKR Medium';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/NotoSansKR-Medium.woff2) format('woff2')}
 :root{
   color-scheme:dark;
   --bg:#13151d;--surface:#1b1e29;--surface2:#262a38;--text:#eceef4;--text2:#a9adbb;--text3:#767b8c;
@@ -351,6 +352,9 @@ input.hqsv{width:100%;min-width:0;min-height:32px;padding:4px var(--svpad,5px);t
 .hhsh h3{margin:0}
 .hhselbar{font-size:12px;color:var(--text2);margin-left:auto;gap:6px}
 .svs button.sm:disabled{opacity:.35;cursor:default}
+.hhselbar button.ul{padding:0 3px}
+.hhselbar button.ul:disabled{opacity:.35;cursor:default}
+.hhselbar button.ul:not(:disabled){color:var(--text);font-weight:600}   /* 켜져 있을 때는 조금 더 흰색·굵게 */
 .hqm td.ag{box-shadow:inset 4px 0 0 var(--agc)}   /* 계정 묶음: 같은 번호(색)끼리 한 계정 */
 .hqm td.ag0{--agc:#facc15;background:rgba(250,204,21,.11)}
 .hqm td.ag1{--agc:#22c55e;background:rgba(34,197,94,.11)}
@@ -573,8 +577,8 @@ input.cpin{width:64px;min-width:0;min-height:30px;padding:3px 6px;text-align:cen
 .hqe .jq .cpw{flex:0 0 auto}
 .hqe .jq>.mt{flex:0 0 auto;margin-left:6px;vertical-align:baseline}
 .hqe .jq.main>.mt{background:rgba(124,92,230,.92);color:#fff}
-/* 성역(본부) 투표·본부 계산기 포스 편성 결과의 닉네임은 노토 산스 볼드 */
-.cell.hq .cn,.hqe .jq>span[data-nick],.hqe-p td:first-child,.hqwait .wchip{font-family:'NotoSansKR Bold','Noto Sans KR',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700}
+/* 성역(본부) 투표·본부 계산기 포스 편성 결과의 닉네임은 노토 산스 미디엄(볼드보다 한 단계 얇게) */
+.cell.hq .cn,.hqe .jq>span[data-nick],.hqe-p td:first-child,.hqwait .wchip{font-family:'NotoSansKR Medium','Noto Sans KR',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:500}
 .hqwait .wchip .cpw,.hqwait .wchip .mt,.hqwait .wchip small,.hqe-p td:first-child .rno{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .ckh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .ckh h3{flex:1 1 auto;min-width:0;margin:0}
@@ -5291,7 +5295,7 @@ function hhInputHTML(){
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
   const r=HH.res;
-  if(!r)return hhMsgHTML()+'<div class="hhguide"><div><p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다.<br>예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br>or<br>로지텍[루미]/800/수<br>레이저700치유<br>커세어[무닌]/호법성/1000</p></div><div class="hhkeys"><p class="lbl">• 같은 계정의 캐릭터는 해당 캐릭터 선택(드래그) 후 계정 묶기<br>• 캐릭터(해당 셀) 선택 후 복사하여 다른 칸에 붙여넣기 가능</p></div></div>';
+  if(!r)return hhMsgHTML()+'<div class="hhguide"><div><p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다.<br>예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br>or<br>로지텍[루미]/800/수<br>레이저700치유<br>커세어[무닌]/호법성/1000</p></div><div class="hhkeys"><p class="lbl">• 같은 계정의 캐릭터는 해당 캐릭터 선택(드래그 또는 Ctrl+클릭) 후 계정 묶기<br>• 캐릭터(해당 셀) 선택 후 복사하여 다른 칸에 붙여넣기 가능</p></div></div>';
   let top='';
   const P=hqmPeople(r.rows),np=hhNP();
   if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
@@ -5440,7 +5444,7 @@ $('hhview').addEventListener('input',e=>{
   const rows=normRows(HH.in);
   rows[r][c]=hqmJoin(nick,js?js.value:'');
   HH.in=rows;
-  if(!nick&&HH.ag&&normAg(HH.ag)[r][c]){const g=normAg(HH.ag);g[r][c]=0;HH.ag=g;hhAgPaint()}   /* 닉네임을 지우면 그 칸의 계정 묶음도 푼다 */
+  if(!nick&&HH.ag&&normAg(HH.ag)[r][c]){const g=normAg(HH.ag);g[r][c]=0;HH.ag=g;hhAgPaint();hhSelBar()}   /* 닉네임을 지우면 그 칸의 계정 묶음도 푼다 */
   hhSave();
   $('hh-out').innerHTML=hhOutHTML();
 });
@@ -5452,7 +5456,7 @@ $('hhview').addEventListener('change',e=>{   /* 소수로 쓴 전투력은 입�
 $('hhview').addEventListener('click',e=>{
   if(hhNoClick)return;
   const ag=e.target.closest('button[data-hag]');
-  if(ag){hhAgDo(ag.dataset.hag==='set');return}
+  if(ag){if(!ag.disabled)hhAgDo(ag.dataset.hag);return}
   const ck=e.target.closest('button[data-ck]');
   if(ck){
     const r=HH.chk=normChk(HH.chk);
@@ -5568,30 +5572,66 @@ function hhAgPaint(){
     else td.removeAttribute('title');
   });
 }
-/* 제목줄 오른쪽에 항상 보이는 [계정 묶기]·[묶기 해제]: 칸을 고르면 켜지고(선택 N칸 표시), 고르지 않으면 흐리게 꺼져 있다 */
+/* 커서가 있는 표 칸(닉네임·전투력·직업 칸 안). [묶기 해제] 버튼을 키보드로 눌러도 직전 칸을 기억해 쓴다 */
+let hhCurLast=null;
+function hhCurCell(){
+  const a=document.activeElement,w=$('hh-in');
+  const td=a&&a.closest?a.closest('td[data-sc]'):null;
+  if(td&&w&&w.contains(td)){const c=+td.dataset.sc;hhCurLast=c>=0?{r:+td.dataset.sr,c}:null;return hhCurLast}
+  if(a&&a.closest&&a.closest('#hh-selbar'))return hhCurLast;
+  hhCurLast=null;return null;
+}
+/* 고른 칸·커서가 있는 칸 중 묶인 칸이 속한 묶음들 [{r,g}] (한 줄 안에서 같은 번호끼리가 한 묶음) */
+function hhAgBundles(){
+  const ags=normAg(HH.ag),cells=hhSel?hhSelCells().filter(x=>x.c>=0):[],cur=hhCurCell();
+  if(cur)cells.push(cur);
+  const m=new Map();cells.forEach(x=>{const g=ags[x.r][x.c];if(g)m.set(x.r+'.'+g,{r:x.r,g})});
+  return [...m.values()];
+}
+/* 제목줄 오른쪽에 항상 보이는 [계정 묶기]·[묶기 해제]·[전체 해제]
+   · 계정 묶기: 칸을 고르면 켜짐(선택 N칸 표시)
+   · 묶기 해제: 고른 칸이나 커서가 있는 칸이 묶여 있으면 켜짐 → 그 칸이 속한 묶음은 모두 풀림
+   · 전체 해제: 묶음이 하나라도 있으면 켜짐 */
 function hhSelBarHTML(){
   const cs=hhSel?hhSelCells().filter(x=>x.c>=0):[];
   const rows=normRows(HH.in),ags=normAg(HH.ag);
-  const filled=cs.filter(x=>rows[x.r][x.c]).length,marked=cs.filter(x=>ags[x.r][x.c]).length;
+  const filled=cs.filter(x=>rows[x.r][x.c]).length,bun=hhAgBundles().length,any=ags.some(r=>r.some(Boolean));
   const none='칸을 드래그하거나 Ctrl+클릭으로 고른 뒤 누르세요';
-  return `${cs.length?`<span>선택 ${cs.length}칸</span>`:''}<button type="button" class="sm" data-hag="set"${filled?'':' disabled'} title="${filled?'고른 칸(같은 줄끼리)을 한 계정으로 묶습니다. 묶은 칸은 포스 순번에서 이어서 배정됩니다':none}">계정 묶기</button><button type="button" class="sm" data-hag="clr"${marked?'':' disabled'} title="${marked?'고른 칸의 계정 묶음을 풀어 대표 계정으로 되돌립니다':cs.length?'고른 칸 중 묶인 칸이 없습니다':none}">묶기 해제</button>`;
+  return `${cs.length?`<span>선택 ${cs.length}칸</span>`:''}<button type="button" class="sm" data-hag="set"${filled?'':' disabled'} title="${filled?'고른 칸(같은 줄끼리)을 한 계정으로 묶습니다. 묶은 칸은 포스 순번에서 이어서 배정됩니다':none}">계정 묶기</button><button type="button" class="ul" data-hag="clr"${bun?'':' disabled'} title="${bun?'고른 칸·커서가 있는 칸이 속한 묶음을 모두 풀어 대표 계정으로 되돌립니다':'묶인 칸을 고르거나 그 칸에 커서를 두면 켜집니다'}">묶기 해제</button><button type="button" class="ul" data-hag="all"${any?'':' disabled'} title="${any?'모든 계정 묶음을 풀어 모두 대표 계정으로 되돌립니다':'묶인 칸이 없습니다'}">전체 해제</button>`;
 }
-function hhSelBar(){const w=$('hh-selbar');if(w)w.innerHTML=hhSelBarHTML()}
-/* 계정 묶기: 고른 칸을 줄(사람)마다 새 번호로 묶는다(한 칸만 골라도 대표 계정과 다른 계정으로 표시). 해제: 번호를 지운다 */
-function hhAgDo(on){
-  const cs=hhSelCells().filter(x=>x.c>=0);if(!cs.length)return;
+function hhSelBar(){
+  const w=$('hh-selbar');if(!w)return;
+  if(w.contains(document.activeElement)){   /* 키보드로 버튼에 와 있을 때는 버튼을 새로 만들지 않고 켜짐·꺼짐만 바꾼다 */
+    const t=document.createElement('div');t.innerHTML=hhSelBarHTML();
+    w.querySelectorAll('button').forEach(b=>{const n=t.querySelector(`button[data-hag="${b.dataset.hag}"]`);if(n){b.disabled=n.disabled;b.title=n.title}});
+    return;
+  }
+  w.innerHTML=hhSelBarHTML();
+}
+/* 계정 묶기: 고른 칸을 줄(사람)마다 새 번호로 묶는다(한 칸만 골라도 대표 계정과 다른 계정으로 표시).
+   묶기 해제: 고른 칸·커서가 있는 칸이 속한 묶음 전체의 번호를 지운다. 전체 해제: 모든 묶음의 번호를 지운다 */
+function hhAgDo(mode){
   const rows=normRows(HH.in),ags=normAg(HH.ag);
-  const by=new Map();cs.forEach(x=>{if(on&&!rows[x.r][x.c])return;if(!by.has(x.r))by.set(x.r,[]);by.get(x.r).push(x.c)});
-  let n=0;
-  by.forEach((list,r)=>{
-    if(on){
+  let n=0,k=0,msg='';
+  if(mode==='all'){
+    ags.forEach(r=>r.forEach((g,c)=>{if(g){r[c]=0;n++}}));
+    msg='계정 묶음을 모두 풀었습니다.';
+  }else if(mode==='clr'){
+    const bs=hhAgBundles();
+    bs.forEach(b=>{k++;ags[b.r].forEach((g,c)=>{if(g===b.g){ags[b.r][c]=0;n++}})});
+    msg=`계정 묶음 ${k}개(${n}칸)를 풀었습니다.`;
+  }else{
+    const cs=hhSelCells().filter(x=>x.c>=0);if(!cs.length)return;
+    const by=new Map();cs.forEach(x=>{if(!rows[x.r][x.c])return;if(!by.has(x.r))by.set(x.r,[]);by.get(x.r).push(x.c)});
+    by.forEach((list,r)=>{
       const used=new Set(ags[r].filter(Boolean));let id=1;while(used.has(id)&&id<9)id++;
       list.forEach(c=>{ags[r][c]=id;n++});
-    }else list.forEach(c=>{if(ags[r][c]){ags[r][c]=0;n++}});
-  });
+    });
+    msg=`${n}칸을 계정 묶음으로 표시했습니다.`;
+  }
   if(!n)return;
-  hhUPush();HH.ag=ags;hhSelClear();hhSave();hhRender(true);
-  hhSay(on?`${n}칸을 계정 묶음으로 표시했습니다.`:`${n}칸의 계정 묶음을 풀었습니다.`,'ok');
+  hhUPush();HH.ag=ags;hhSelClear();hhCurLast=null;hhSave();hhRender(true);
+  hhSay(msg,'ok');
 }
 function hhSelSet(a,b){
   const n={r1:Math.min(a.r,b.r),r2:Math.max(a.r,b.r),c1:Math.min(a.c,b.c),c2:Math.max(a.c,b.c)};
@@ -5622,7 +5662,7 @@ function hhSelClear(){
 $('hhview').addEventListener('mousedown',e=>{
   if(e.button!==0||HH.m==='chk')return;
   const t=e.target;
-  if(t.closest&&t.closest('#hh-selbar'))return;   /* [계정 묶기] 버튼을 누를 때는 선택을 풀지 않는다 */
+  if(t.closest&&t.closest('#hh-selbar')){e.preventDefault();return}   /* 버튼을 눌러도 고른 칸·커서 위치를 그대로 둔다(누르는 순간 풀리면 안 됨) */
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&!(t.closest&&t.closest('button,a,textarea'))){
     const cc=hhCellOf(t);
     if(cc){
@@ -5670,6 +5710,8 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();hhUndoDo();
 });
 document.addEventListener('focusin',e=>{hhTypeKey=null});
+$('hhview').addEventListener('focusin',e=>{if(HH.m!=='chk'&&!(e.target.closest&&e.target.closest('#hh-selbar')))hhSelBar()});   /* 커서가 묶인 칸에 오면 [묶기 해제]가 켜진다 */
+$('hhview').addEventListener('focusout',()=>{setTimeout(()=>{if(page==='hqh'&&HH.m!=='chk')hhSelBar()},0)});
 PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
 
 /* ---------- 직업 세팅 및 팁: 직업 선택 + 직업별 팁 (보기는 로그인 없이, 쓰기는 아이디·암호 입력) ---------- */
