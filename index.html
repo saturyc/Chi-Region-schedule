@@ -4948,6 +4948,8 @@ function hhSnapEmpty(d){
    · 서버(최대 4글자): 맨 앞 칸이 "/ 없이 3글자 이하"이고 뒤에 칸이 더 있으면 서버로 읽는다. "[카이]"처럼 대괄호로 적으면 4글자까지 서버.
      닉네임만 있는 3글자 이하 칸이 맨 앞이면 서버와 구분이 안 되므로 복사할 때 서버가 없으면 맨 앞에 "-"(서버 없음 표시)를 붙이고,
      서버만 있는 줄은 "[카이]", 4글자 서버는 "[무닌이둘] 닉/…"으로 적는다.
+   · 소괄호 안 글자가 직업(첫 1·2·3글자 중 하나가 직업 목록과 같음)이면 직업으로 읽는다: "김씨(수호성)/1250"·"닉(궁)500"·"네임800(호)"·"크로[둅] (치유)/1250"
+     직업이 아니면 서버로 읽어 "닉(카이)"를 "닉[카이]"와 똑같이 처리(최대 4글자). 같은 칸에 [대괄호] 서버가 이미 있으면 소괄호는 직업으로만 읽는다.
    · 빈 줄(전부 빈 사람)은 "-". 줄 사이 빈 칸은 앞으로 당겨 적는다(편성은 칸 위치가 아니라 캐릭터 순서만 본다).
    · 닉네임 뒤 대괄호 "한울[무닌]"은 붙여넣을 때만 서버로 읽는다: 본캐 칸(첫 캐릭터)이면 [무닌]이 서버 칸으로 들어가고 닉네임은 "한울",
      그 줄 서버 칸이 비어 있으면 어느 칸이든 그 [서버]가 서버 칸으로 들어가며, 그 줄 서버와 같은 [서버]는 닉네임에서 빼고,
@@ -5018,9 +5020,33 @@ function hhGlue(t){
   }
   return null;
 }
+/* 소괄호 "(치유)": 안의 글자가 직업(첫 1·2·3글자 중 하나가 직업 목록과 같음)이면 직업으로 읽고 닉네임에서 뺀다.
+   직업이 아니면 서버로 읽는다("닉(카이)" = "닉[카이]", 최대 4글자). 같은 칸에 [대괄호] 서버가 이미 있으면 소괄호는 직업으로만 읽고, 직업이 아니면 닉네임에 그대로 둔다.
+   "닉(궁)500"·"네임800(호)"처럼 괄호 바로 앞뒤에 이어 붙은 전투력(세 자리 이상·소수·K/M)도 함께 읽는다. 괄호 앞 공백·괄호 안 공백은 없앤다("크로[둅] (치유)" → "크로[둅](치유)")
+   반환: t = 괄호를 뺀 글자, tp = 서버 괄호를 그대로 둔 글자(서버로 못 쓸 때 닉네임에 남길 글자), job, sv */
+const hhParenNorm=t=>t.replace(/\s*\(([^()]*)\)/g,(m,x)=>'('+x.trim().replace(/\s+/g,'')+')');
+function hhParen(s){
+  s=String(s);
+  const hasBr=/\[[^\[\]\/\s]{1,4}\]/.test(s);
+  let job='',sv='';
+  const t=s.replace(/\(([^()]*)\)/g,(m,x)=>{
+    if(job||sv)return m;
+    x=x.trim();const j=HH_PJOB(x);
+    if(j){job=j;return '\u0002'}
+    if(!hasBr&&/^[^\[\]\/\s]{1,4}$/.test(x)&&!/^[\d.,]+[kKmM]?$/.test(x)){sv=x;return '\u0002'}
+    return m;
+  });
+  if(!job&&!sv)return {t:s,tp:s,job:'',sv:'',cp:0};
+  const i=t.indexOf('\u0002');let a=t.slice(0,i),b=t.slice(i+1),cp=0;
+  const ok=x=>cpNum(x)>0&&(/^\d{3,4}[kK]?$/.test(x)||/[mM]$|\.|^\d{3,4}$/.test(x));
+  if(b&&ok(b)){cp=cpNum(b);b=''}
+  else if(!b){const m=/^(.+?)(\d+(?:\.\d+)?[kKmM]?)$/.exec(a);if(m&&ok(m[2])){cp=cpNum(m[2]);a=m[1]}}
+  if(sv&&b)return {t:s,tp:s,job:'',sv:'',cp:0};   /* "한(카이)울"처럼 괄호 뒤에 글자가 더 있으면 서버로 보지 않는다 */
+  return {t:a+b,tp:a+(sv?'('+sv+')':'')+b,job,sv,cp};
+}
 /* 한 줄 → {sv, mark, cells}. mark = 서버·"-" 표시가 있는 줄(줄바꿈 한 사람 합치기에서 제외) */
 function hhParseLine(line){
-  const norm=hhSpacedSlash(line.replace(/[|\t]/g,' ')).trim();
+  const norm=hhSpacedSlash(hhParenNorm(line.replace(/[|\t]/g,' '))).trim();
   const tk=norm.split(/[\s\u0001]+/).filter(Boolean),slashFirst=/^[^\s\u0001]+\u0001/.test(norm);   /* "닉A / 닉B"처럼 슬래시로 나눈 맨 앞 칸은 서버가 아니라 닉네임 */
   let sv=null,mark=false;
   if(tk.length>=2&&tk[0]==='-'){tk.shift();mark=true}   /* "- 한 노을이" = 서버 없음 표시 */
@@ -5030,13 +5056,16 @@ function hhParseLine(line){
   const cells=[];
   tk.forEach(t=>{
     const q=t.split('/').map(x=>x.trim());
-    const g=q.length===1?hhGlue(q[0]):null;
-    const q0=g?g.nick:(q[0]||''),nick=q0.slice(0,20);
+    const pn=hhParen(q[0]||'');   /* 닉네임 칸 소괄호: 직업이면 직업 "김씨(수호성)", 아니면 서버 "닉(카이)" */
+    const g=q.length===1&&!pn.job?hhGlue(pn.t):null;
+    const q0=g?g.nick:pn.t;
+    let nick=q0.slice(0,20),base=nick,br=null;
     if(!nick)return;
-    const bm=/^(.+?)\[([^\[\]\/\s]{1,4})\]$/.exec(q0);   /* 닉네임[서버] */
-    let job=g?g.job:'',cp=g?g.cp:0;
-    q.slice(1).forEach(x=>{if(!x)return;const j=HH_PJOB(x);if(j){job=j;return}const n=cpNum(x);if(n)cp=n});
-    cells.push({nick,base:bm?bm[1].slice(0,20):nick,br:bm?bm[2]:null,job,cp});
+    if(pn.sv){nick=(q0+'('+pn.sv+')').slice(0,20);br=pn.sv}   /* 서버로 못 쓰면 닉네임에는 괄호째 남긴다 */
+    else{const bm=/^(.+?)\[([^\[\]\/\s]{1,4})\]$/.exec(q0);if(bm){base=bm[1].slice(0,20);br=bm[2]}}   /* 닉네임[서버] */
+    let job=g?g.job:pn.job,cp=g?g.cp:pn.cp;
+    q.slice(1).forEach(x=>{if(!x)return;x=x.replace(/^\(([^()]*)\)$/,'$1').trim();const j=HH_PJOB(x);if(j){job=j;return}const n=cpNum(x);if(n)cp=n});
+    cells.push({nick,base,br,job,cp});
   });
   return {sv,mark,cells};
 }
@@ -5410,7 +5439,7 @@ $('hhview').addEventListener('paste',e=>{
   if(!(isSv||t.classList.contains('hqin')||t.classList.contains('hhcp')))return;
   const r=+t.dataset.r,c=isSv?-1:+t.dataset.c;if(!(r>=0&&r<10&&c>=-1&&c<5))return;
   const txt=(e.clipboardData||window.clipboardData).getData('text')||'';
-  if(!/[\s|/]|\S\[[^\[\]\/\s]{1,4}\]/.test(txt.trim())&&!hhGlue(txt.trim()))return;
+  if(!/[\s|/]|\S\[[^\[\]\/\s]{1,4}\]/.test(txt.trim())&&!hhGlue(txt.trim())&&!(p=>p.job||p.sv)(hhParen(txt.trim())))return;
   e.preventDefault();hhPasteAt(txt,r,c,false);
 });
 /* ---- 표 칸 범위 선택(엑셀 셀 선택처럼): 칸 안에서 글자를 끌다가 다른 칸으로 넘어가면 칸 선택으로 바뀐다. 선택한 채 Ctrl+C = 복사 글자 형식으로 복사 ---- */
