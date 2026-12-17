@@ -5099,7 +5099,7 @@ function hhUndoDo(){
   const o=JSON.parse(x);
   HH.m=o.m;HH.pm=o.pm===true;HH.in=normRows(o.in);HH.sv=normSv(o.sv);HH.cp=normCp(o.cp);HH.res=o.res;
   hhPend=null;selHq=null;hhTypeKey=null;hhSave();
-  hhSay(`입력을 되돌렸습니다. (더 되돌릴 수 있는 횟수 ${hhUndo.length}번)`,'ok');
+  hhSay('');   /* 되돌린 뒤 안내 문구는 띄우지 않고, 앞선 붙여넣기 안내만 지운다 */
   hhRender(true);return true;
 }
 function hhSvSay(t){hhSvNote=t;clearTimeout(hhSvTimer);if(t)hhSvTimer=setTimeout(()=>{hhSvNote='';hhRenderSaves()},3000);hhRenderSaves()}
