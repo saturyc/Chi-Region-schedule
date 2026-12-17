@@ -443,6 +443,12 @@ button.mini{padding:3px 10px;min-height:28px;font-size:12.5px}
 .svs button.sv.pick{border-color:var(--accent);border-style:dashed}
 .svs button.sm.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-btn)}
 .svs button.sm{min-height:0;height:26px;padding:0 10px;font-size:12px}
+.svs button.ul{min-height:0;height:26px;padding:0 5px;font-size:12px;border:0;background:none;color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.svs button.ul:hover{background:none;color:var(--text)}
+.svs button.ul.danger{color:var(--danger-text)}
+.pbar .pbr{display:flex;gap:8px;margin-left:auto}
+.pbar button.fill{background:rgba(91,147,245,.16)}
+.pbar button.fill:hover{background:rgba(91,147,245,.26)}
 .lockhint[hidden]{display:none}
 .cbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .cbx[hidden]{display:none}
@@ -4930,62 +4936,100 @@ function hhSnapEmpty(d){
   return gridEmpty&&chkEmpty;
 }
 /* ---- 입력 복사·붙여넣기: 서버·닉네임·직업·전투력을 글자로 옮김(다른 기기·다른 칸에 그대로 채우기) ----
-   한 줄 = 한 사람, 칸은 " | "(또는 탭)로 나눔 →  서버 | 본캐 | 부캐1 | …   각 칸은 "닉네임/직업/전투력"(직업·전투력은 있을 때만).
-   예)  카이 | 한울/검성/1520 | 노을/치유성/1480 | 달빛/궁성
-   첫 줄 머리글("서버 | 본캐 | 부캐1")은 있어도 없어도 된다. 머리글이 없으면 칸이 둘 이상인 줄의 맨 앞 칸을 서버로 보고,
-   칸이 하나뿐인 줄(닉네임만 줄줄이 붙여넣은 경우)은 본캐로 본다. 직업은 "검성"·"검"처럼 줄여 써도 되고 숫자는 전투력(K)으로 읽는다.
-   엑셀·구글시트에서 복사한 표(탭 구분)도 같은 방식이다. 붙여넣으면 지금 입력(서버·캐릭터·전투력)은 모두 이 내용으로 바뀐다. */
+   한 줄 = 한 사람, 칸(캐릭터 1개)은 띄어쓰기로 나눔 →  [서버] 본캐 부캐1 부캐2 …   각 칸은 "닉네임/직업/전투력"(직업·전투력은 있을 때만, 순서 무관).
+   예)  카이 한울/검성/1520 노을/치유성/1480 달빛/궁성          (슬래시 앞뒤 띄어쓰기는 붙여 읽음: "태묘랑 / 정령 / 655" = "태묘랑/정령/655")
+   · 직업은 "검성"·"검"처럼 앞글자만 써도 되고, 전투력은 K 단위 정수(800) 또는 M 단위 소수(1.24 → 1240, "1.24M"도 같음)
+   · 서버: 맨 앞 칸이 "/ 없이 3글자 이하"이고 뒤에 칸이 더 있으면 서버로 읽는다(닉네임만 있는 3글자 이하 칸이 맨 앞이면 서버와 구분이 안 되므로
+     복사할 때 서버가 없으면 맨 앞에 "-"를 붙여 "서버 없음"을 표시하고, 서버만 있는 줄은 "[카이]"로 적는다). "[카이]"처럼 대괄호로 적어도 서버.
+   · 빈 줄(전부 빈 사람)은 "-". 줄 사이 빈 칸은 앞으로 당겨 적는다(편성은 칸 위치가 아니라 캐릭터 순서만 본다).
+   붙여넣기: 표 칸에서 Ctrl+V → 그 칸(캐릭터 1개 = 한 칸)부터 채움(엑셀처럼 붙여넣은 범위만 바뀌고 나머지는 그대로).
+   [붙여넣기] 입력창 → [채우기]는 입력 전체를 이 내용으로 바꾼다. */
 const HH_PJOB=t=>JOBS.find(j=>j===t||j.slice(0,-1)===t||jshort(j)===t)||'';
+/* 전투력 글자 → K 정수. "800"·"800K"·"1,520" → 그대로, 소수 "1.24"·"1.24M"·"2M" → ×1000(M 단위), 1~9999 밖이면 0 */
+function cpNum(v){
+  let s=String(v==null?'':v).replace(/[,\s]/g,'');
+  const m=/[mM]$/.test(s);s=s.replace(/[kKmM]$/,'');
+  let x=NaN;
+  if(/^\d+\.\d*$|^\.\d+$/.test(s)||(m&&/^\d+$/.test(s)))x=Math.round(parseFloat(s)*1000);
+  else if(/^\d{1,4}$/.test(s))x=parseInt(s,10);
+  return Number.isFinite(x)&&x>0&&x<=9999?x:0;
+}
 function hhExport(d){
   const rows=normRows(d&&d.in),sv=normSv(d&&d.sv),cp=normCp(d&&d.cp);
   const lines=rows.map((r,ri)=>{
-    const cs=r.map((v,ci)=>{const s=hqmSplit(v);return s.nick?[s.nick,s.job,cp[ri][ci]?String(cp[ri][ci]):''].filter(Boolean).join('/'):''});
-    while(cs.length&&!cs[cs.length-1])cs.pop();
+    const cs=[];
+    r.forEach((v,ci)=>{const s=hqmSplit(v);if(s.nick)cs.push([s.nick,s.job,cp[ri][ci]?String(cp[ri][ci]):''].filter(Boolean).join('/'))});
     return {sv:sv[ri],cs};
   });
-  let last=-1;lines.forEach((l,i)=>{if(l.cs.length||l.sv)last=i});   /* 서버만 적은 줄도 살린다 */
   if(!lines.some(l=>l.cs.length))return '';
-  const nc=Math.max(...lines.map(l=>l.cs.length));
-  const head=['서버','본캐'];for(let i=1;i<nc;i++)head.push('부캐'+i);
-  return [head.join(' | ')].concat(lines.slice(0,last+1).map(l=>l.cs.length?[l.sv].concat(l.cs).join(' | '):l.sv?l.sv+' |':'|')).join('\n');
+  let last=-1;lines.forEach((l,i)=>{if(l.cs.length||l.sv)last=i});   /* 서버만 적은 줄도 살린다 */
+  return lines.slice(0,last+1).map(l=>{
+    if(!l.cs.length)return l.sv?`[${l.sv}]`:'-';
+    const cs=l.cs.slice();
+    const guard=!l.sv&&cs.length>1&&!cs[0].includes('/')&&cs[0].length<=3;   /* 닉네임만 있는 짧은 첫 칸이 서버로 오해되지 않게 "-"(서버 없음)를 앞에 붙인다 */
+    return (l.sv?[l.sv]:guard?['-']:[]).concat(cs).join(' ');
+  }).join('\n');
 }
-function hhParse(txt){
-  const lines=String(txt||'').replace(/\r\n?/g,'\n').split('\n');
-  while(lines.length&&!lines[lines.length-1].trim())lines.pop();
-  while(lines.length&&!lines[0].trim())lines.shift();
-  const split=l=>(l.includes('\t')?l.split('\t'):l.split('|')).map(x=>x.trim());
-  let hasSv=null;
-  if(lines.length){const h=split(lines[0]);if(h.length>=2&&h.every(x=>/^(서버|본캐|부캐\d*)$/.test(x))){hasSv=h[0]==='서버';lines.shift()}}
-  const rows=normRows(null),sv=normSv(null),cp=normCp(null);
-  let n=0,chars=0,maxc=0,hasCp=false,cut=0;
-  lines.forEach((l,i)=>{
-    if(i>=10){if(l.replace(/[|\t\s]/g,''))cut++;return}
-    const multi=/[|\t]/.test(l);let cells=split(l);
-    if(multi&&(hasSv===null||hasSv)){sv[i]=String(cells[0]).replace(/[\[\]\/\s]/g,'').slice(0,3);cells=cells.slice(1)}
+/* 붙여넣은 글자 → 줄 목록(머리글 줄·앞뒤 빈 줄 제거) */
+function hhLines(txt){
+  const L=String(txt||'').replace(/\r\n?/g,'\n').split('\n');
+  while(L.length&&!L[L.length-1].trim())L.pop();
+  while(L.length&&!L[0].trim())L.shift();
+  if(L.length){const h=L[0].replace(/[|\t]/g,' ').trim().split(/\s+/);if(h.length>=2&&h.every(x=>/^(서버|본캐|부캐\d*)$/.test(x)))L.shift()}   /* 예전 복사 형식의 머리글 */
+  return L;
+}
+const hhEmptyLine=l=>/^[\s|\-]*$/.test(l);
+/* 한 줄 → {sv, cells}. svMode: 'auto' 맨 앞 칸이 서버인지 판별 / 'force' 서버 칸에서 붙여넣음(맨 앞 칸을 서버로) */
+function hhParseLine(line,svMode){
+  const tk=line.replace(/[|\t]/g,' ').replace(/\s*\/\s*/g,'/').trim().split(/\s+/).filter(Boolean);
+  let sv=null;
+  if(tk.length>=2&&tk[0]==='-')tk.shift();   /* "- 한 노을이" = 서버 없음 표시 */
+  else if(tk.length&&/^\[.*\]$/.test(tk[0]))sv=tk.shift().slice(1,-1);
+  else if(tk.length>=2&&!tk[0].includes('/')&&(svMode==='force'||tk[0].length<=3))sv=tk.shift();
+  if(sv!==null)sv=sv.replace(/[\[\]\/\s]/g,'').slice(0,3);
+  const cells=[];
+  tk.forEach(t=>{
+    const q=t.split('/').map(x=>x.trim()),nick=(q[0]||'').slice(0,20);
+    if(!nick)return;
+    let job='',cp=0;
+    q.slice(1).forEach(x=>{if(!x)return;const j=HH_PJOB(x);if(j){job=j;return}const n=cpNum(x);if(n)cp=n});
+    cells.push({nick,job,cp});
+  });
+  return {sv,cells};
+}
+let hhPaste=false,hhPasteTxt='';
+/* r0 줄·c0 칸(-1 = 서버 칸)부터 붙여넣기. full=true 면 입력 전체를 이 내용으로 바꾼다([붙여넣기] 입력창) */
+function hhPasteAt(txt,r0,c0,full){
+  const L=hhLines(txt);
+  const rows=full?normRows(null):normRows(HH.in),sv=full?normSv(null):normSv(HH.sv),cp=full?normCp(null):normCp(HH.cp);
+  const col0=Math.max(c0,0),mode=c0<0?'force':'auto';
+  let n=0,chars=0,svN=0,need=0,hasCp=false,cutR=0,cutC=0;
+  L.forEach((l,i)=>{
+    const r=r0+i,empty=hhEmptyLine(l);
+    if(r>=10){if(!empty)cutR++;return}
+    if(empty)return;
+    const p=hhParseLine(l,mode);
+    if(p.sv!==null&&col0===0){sv[r]=p.sv;svN++}   /* 서버는 맨 앞 칸·서버 칸에서 붙여넣을 때만 넣는다(부캐 칸부터 붙여넣으면 서버 값은 버린다) */
     let any=false;
-    cells.slice(0,5).forEach((t,ci)=>{
-      const tk=t.split('/').map(x=>x.trim()),nick=(tk[0]||'').slice(0,20);
-      if(!nick)return;
-      let job='',pw=0;
-      tk.slice(1).forEach(x=>{const j=HH_PJOB(x);if(j){job=j;return}const d=x.replace(/[,\s]/g,'').replace(/k$/i,'');if(/^\d{1,4}$/.test(d)&&+d>0)pw=+d});
-      rows[i][ci]=hqmJoin(nick,job);cp[i][ci]=pw;chars++;any=true;maxc=Math.max(maxc,ci+1);if(pw)hasCp=true;
+    p.cells.forEach((c,k)=>{
+      const cc=col0+k;
+      if(cc>=5){cutC++;return}
+      rows[r][cc]=hqmJoin(c.nick,c.job);cp[r][cc]=c.cp;chars++;any=true;need=Math.max(need,cc+1);if(c.cp)hasCp=true;
     });
     if(any)n++;
   });
-  return {rows,sv,cp,n,chars,maxc,hasCp,cut};
-}
-let hhPaste=false,hhPasteTxt='';
-function hhPasteApply(txt){
-  const r=hhParse(txt);
-  if(!r.chars){hhSay('붙여넣은 내용에서 캐릭터를 찾지 못했습니다. [입력 복사]로 복사한 글자나 "서버 | 본캐 | 부캐" 모양의 표를 붙여넣으세요.','err');return false}
-  HH.in=r.rows;HH.sv=r.sv;HH.cp=r.cp;
+  if(!chars&&!svN){hhSay('붙여넣은 내용에서 캐릭터를 찾지 못했습니다. 예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000','err');return false}
+  HH.in=rows;HH.sv=sv;HH.cp=cp;
   const note=[];
-  if(r.maxc>hhNP()){HH.m=Math.min(5,r.maxc);note.push(`본1·부${HH.m-1} 모드로 바꿨습니다`)}   /* 칸이 모자라 잘리지 않게 모드를 맞춘다 */
-  if(r.hasCp&&!HH.pm){HH.pm=true;note.push('전투력 입력을 켰습니다')}   /* 붙여넣은 전투력이 숨겨지지 않게 */
+  if(need>hhNP()){HH.m=Math.min(5,need);note.push(`본1·부${HH.m-1} 모드로 바꿨습니다`)}   /* 칸이 모자라 잘리지 않게 모드를 맞춘다 */
+  if(hasCp&&!HH.pm){HH.pm=true;note.push('전투력 입력을 켰습니다')}   /* 붙여넣은 전투력이 숨겨지지 않게 */
   hhPaste=false;hhPasteTxt='';hhPend=null;selHq=null;hhSave();
-  hhSay(`${r.n}명 · 캐릭터 ${r.chars}개를 채웠습니다.${r.cut?` (11번째 줄부터 ${r.cut}줄은 넣지 못했습니다)`:''}${note.length?' '+note.join(' · '):''}`,'ok');
+  const where=full?'':` ${r0+1}번 줄 ${c0<0?'서버 칸':c0===0?'본캐':'부캐'+c0}부터`;
+  hhSay(full?`${n}명 · 캐릭터 ${chars}개를 채웠습니다.`:`캐릭터 ${chars}개를${where} 채웠습니다.`
+    +(cutR?` (${cutR}줄은 10번 줄을 넘어 넣지 못했습니다)`:'')+(cutC?` (5칸을 넘는 캐릭터 ${cutC}개는 넣지 못했습니다)`:'')+(note.length?' '+note.join(' · '):''),'ok');
   hhRender(true);return true;
 }
+const hhPasteApply=txt=>hhPasteAt(txt,0,0,true);
 function hhSvSay(t){hhSvNote=t;clearTimeout(hhSvTimer);if(t)hhSvTimer=setTimeout(()=>{hhSvNote='';hhRenderSaves()},3000);hhRenderSaves()}
 function hhRenderSaves(){
   const w=$('hh-saves');if(!w||page!=='hqh')return;
@@ -5002,8 +5046,8 @@ function hhRenderSaves(){
   if(hhSvSaving)h+='<span class="svh" role="status">저장할 번호를 눌러주세요.</span>';
   else{
     if(hhSvSel&&slots[hhSvSel-1]){
-      h+=hhSvAsk?`<span class="askt">${hhSvSel}번을 삭제할까요?</span><button type="button" class="sm danger" data-hsv="del-yes">삭제</button><button type="button" class="sm" data-hsv="del-no">취소</button>`
-        :`<button type="button" class="sm" data-hsv="load">불러오기</button><button type="button" class="sm" data-hsv="copy" title="이 번호의 입력을 글자로 복사합니다(다른 기기에서 [붙여넣기])">복사</button><button type="button" class="sm" data-hsv="del">삭제</button>`;
+      h+=hhSvAsk?`<span class="askt">${hhSvSel}번을 삭제할까요?</span><button type="button" class="ul danger" data-hsv="del-yes">삭제</button><button type="button" class="ul" data-hsv="del-no">취소</button>`
+        :`<button type="button" class="ul" data-hsv="load">불러오기</button><button type="button" class="ul" data-hsv="copy" title="이 번호의 입력을 글자로 복사합니다(다른 기기에서 붙여넣기)">복사</button><button type="button" class="ul" data-hsv="del">삭제</button>`;
     }
     if(hhSvNote)h+=`<span class="svh" role="status">${esc(hhSvNote)}</span>`;
   }
@@ -5068,19 +5112,19 @@ function hhInputHTML(){
     const s=hqmSplit(v);
     const opts='<option value="">직업</option>'+JOBS.map(j=>`<option value="${j}"${s.job===j?' selected':''}>${j}</option>`).join('');
     const nick=`<input type="text" class="hqin" data-r="${ri}" data-c="${ci}" maxlength="20" autocomplete="off" placeholder="${ri+1}번-캐릭터${ci+1}" aria-label="${ri+1}번 ${nm[ci]} 닉네임" value="${esc(s.nick)}">`;
-    const pw=HH.pm?`<input type="text" class="cpin hhcp" inputmode="numeric" data-r="${ri}" data-c="${ci}" autocomplete="off" placeholder="전투력" aria-label="${ri+1}번 ${nm[ci]} 전투력(K, 숫자만)" value="${cps[ri][ci]||''}">`:'';
+    const pw=HH.pm?`<input type="text" class="cpin hhcp" inputmode="decimal" data-r="${ri}" data-c="${ci}" autocomplete="off" placeholder="전투력" aria-label="${ri+1}번 ${nm[ci]} 전투력(K, 숫자만)" value="${cps[ri][ci]||''}">`:'';
     return `<td><div class="hqc">${HH.pm?(NC===5?`${nick}<div class="hqj2">${pw}<select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select></div>`:`<div class="hqn">${nick}${pw}</div><select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select>`):`${nick}<select class="hqjob" data-r="${ri}" data-c="${ci}" aria-label="${ri+1}번 ${nm[ci]} 직업">${opts}</select>`}</div></td>`;
   };
   const sv=normSv(HH.sv);
   const body=rows.map((r,ri)=>`<tr><td>${ri+1}</td><td class="hqsvc"><input type="text" class="hqsv" data-r="${ri}" maxlength="3" autocomplete="off" placeholder="서버" aria-label="${ri+1}번 서버" value="${esc(sv[ri])}"></td>${r.slice(0,NC).map((v,ci)=>cellH(v,ri,ci)).join('')}</tr>`).join('');
   const has=!!HH.res;
-  const btns='<button id="hh-go" data-hh="mgo">포스 편성</button>'+(hhPend==='rows'?`<span class="askt">${has?'입력과 편성 결과를':'입력한 내용을'} 모두 초기화할까요?</span><button class="danger" data-hh="mrows-yes">초기화</button><button data-hh="clear-no">취소</button>`:'<button data-hh="mrows">초기화</button><button data-hh="mcopy" title="서버·닉네임·직업·전투력을 글자로 복사합니다(다른 기기에서 [붙여넣기])">입력 복사</button><button data-hh="mpaste" aria-pressed="'+hhPaste+'" title="복사한 글자를 붙여 넣어 입력을 한 번에 채웁니다">붙여넣기</button>');   /* 초기화 = 입력과 편성 결과를 함께 지움(저장 1~5번은 그대로). 결과만 따로 지우는 버튼은 없다 */
+  const btns='<button id="hh-go" class="fill" data-hh="mgo">포스 편성</button>'+(hhPend==='rows'?`<span class="askt">${has?'입력과 편성 결과를':'입력한 내용을'} 모두 초기화할까요?</span><button class="danger" data-hh="mrows-yes">초기화</button><button data-hh="clear-no">취소</button>`:'<button class="fill" data-hh="mrows">초기화</button><span class="pbr"><button data-hh="mcopy" title="서버·닉네임·직업·전투력을 글자로 복사합니다(다른 기기에서 붙여넣기)">입력 복사</button><button data-hh="mpaste" aria-pressed="'+hhPaste+'" title="복사한 글자를 붙여 넣어 입력을 한 번에 채웁니다">붙여넣기</button></span>');   /* 초기화 = 입력과 편성 결과를 함께 지움(저장 1~5번은 그대로). 결과만 따로 지우는 버튼은 없다 */
   return `<div class="pv-sec"><h3>직접 구성</h3><div class="hqtw"><table class="hqt hqm c${NC}${HH.pm?' cp':''}"><thead><tr><th>#</th><th>서버</th><th>본캐</th>${'<th>부캐</th>'.repeat(NC-1)}</tr></thead><tbody>${body}</tbody></table></div></div><div class="pbar">${btns}</div>${hhPaste?`<div style="margin:0 0 10px"><textarea class="hhpt" rows="6" spellcheck="false" autocomplete="off" aria-label="붙여넣을 입력" placeholder="[입력 복사]로 복사한 글자를 여기에 붙여넣으세요" style="margin:0 0 8px">${esc(hhPasteTxt)}</textarea><div class="pbar" style="margin:0"><button data-hh="mfill">채우기</button><button data-hh="mpclose">닫기</button></div></div>`:''}`;
 }
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
   const r=HH.res;
-  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p>';
+  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 Ctrl+v로 입력하세요. 예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000</p>';
   let top='';
   const P=hqmPeople(r.rows),np=hhNP();
   if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
@@ -5182,8 +5226,9 @@ $('hhview').addEventListener('input',e=>{
   }
   if(t.classList.contains('hhcp')){
     const r=+t.dataset.r,c=+t.dataset.c;if(!(r>=0&&r<10&&c>=0&&c<5))return;
-    const v=t.value.replace(/\D/g,'').slice(0,4);if(v!==t.value)t.value=v;
-    const cps=normCp(HH.cp);cps[r][c]=cpParse(v);HH.cp=cps;hhSave();
+    let v=t.value.replace(/[^\d.]/g,'');const di=v.indexOf('.');if(di>=0)v=v.slice(0,di+1)+v.slice(di+1).replace(/\./g,'');
+    v=v.includes('.')?v.slice(0,6):v.slice(0,4);if(v!==t.value)t.value=v;   /* 1.24 처럼 소수로 쓰면 M 단위 → ×1000(1240K) */
+    const cps=normCp(HH.cp);cps[r][c]=cpNum(v);HH.cp=cps;hhSave();
     $('hh-out').innerHTML=hhOutHTML();
     return;
   }
@@ -5206,6 +5251,11 @@ $('hhview').addEventListener('input',e=>{
   rows[r][c]=hqmJoin(nick,js?js.value:'');
   HH.in=rows;hhSave();
   $('hh-out').innerHTML=hhOutHTML();
+});
+$('hhview').addEventListener('change',e=>{   /* 소수로 쓴 전투력은 입력을 마치면 K 정수로 바꿔 보여 준다 */
+  const t=e.target;if(!t.classList||!t.classList.contains('hhcp'))return;
+  const r=+t.dataset.r,c=+t.dataset.c;if(!(r>=0&&r<10&&c>=0&&c<5))return;
+  const x=normCp(HH.cp)[r][c];t.value=x?String(x):'';
 });
 $('hhview').addEventListener('click',e=>{
   const ck=e.target.closest('button[data-ck]');
@@ -5257,13 +5307,15 @@ $('hhview').addEventListener('click',e=>{
   if(a==='clear-no'){hhPend=null;hhRender(true);return}
   if(a==='mrows-yes'){HH.in=normRows(null);HH.sv=normSv(null);HH.cp=normCp(null);HH.res=null;hhPend=null;hhSave();hhRender(true);return}
 });
-/* 표 칸에서 Ctrl+V: 여러 줄·표(탭)·"|" 로 나뉜 글자는 입력 전체를 채운다. 닉네임 한 개를 붙여넣는 평범한 경우는 그대로 둔다 */
+/* 표 칸에서 Ctrl+V: 그 칸부터(캐릭터 1개 = 한 칸, 줄바꿈은 다음 줄) 채운다. 서버 칸에서는 서버부터. 닉네임 한 개를 붙여넣는 평범한 경우는 그대로 둔다 */
 $('hhview').addEventListener('paste',e=>{
   const t=e.target;if(HH.m==='chk'||!t||!t.classList)return;
-  if(!(t.classList.contains('hqin')||t.classList.contains('hqsv')||t.classList.contains('hhcp')))return;
+  const isSv=t.classList.contains('hqsv');
+  if(!(isSv||t.classList.contains('hqin')||t.classList.contains('hhcp')))return;
+  const r=+t.dataset.r,c=isSv?-1:+t.dataset.c;if(!(r>=0&&r<10&&c>=-1&&c<5))return;
   const txt=(e.clipboardData||window.clipboardData).getData('text')||'';
-  if(!/[\n\t|]/.test(txt.replace(/\s+$/,'')))return;
-  e.preventDefault();hhPasteApply(txt);
+  if(!/[\s|/]/.test(txt.trim()))return;
+  e.preventDefault();hhPasteAt(txt,r,c,false);
 });
 PAGE_HOOKS.hqh=()=>{hhPend=null;hhRender(true)};
 
