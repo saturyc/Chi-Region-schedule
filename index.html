@@ -5196,7 +5196,7 @@ function hhInputHTML(){
 function hhCopyBar(){return `<div class="copybar"><span class="pmsg"></span><button data-hh="copy" style="font-weight:600;background:var(--accent-bg);color:var(--accent-btn);border-color:var(--accent)">복사하기</button></div>`}
 function hhOutHTML(){
   const r=HH.res;
-  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다.<br>예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br><br>로지텍/800/수<br>레이저/치유/700<br>커세어/호법성/1000</p>';
+  if(!r)return hhMsgHTML()+'<p class="plan" style="margin:0 0 8px">입력을 마치고 "포스 편성"을 누르세요.</p><p class="lbl" style="margin:0 0 8px">닉네임 칸에 복사한 값을 입력할 수 있습니다.<br>예) 로지텍/800/수 레이저/치유/700 커세어/호법성/1000<br>or<br>로지텍[루미]/800/수<br>레이저700치유<br>커세어[무닌]/호법성/1000</p>';
   let top='';
   const P=hqmPeople(r.rows),np=hhNP();
   if(r.g.length!==np)top+='<div class="warnline">모드가 바뀌었습니다. "포스 편성"을 다시 누르면 '+np+'개 포스로 편성됩니다.</div>';
